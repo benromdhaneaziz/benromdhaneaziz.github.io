@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CurvaTrip — Concierge de voyage IA | Mohamed Aziz Ben Romdhane</title>
+  <meta name="description" content="CurvaTrip est l'IA conversationnelle derrière les écrans de chat et de voix de l'application de réservation de vols CurvaTrip. Un visiteur formule sa demande en langage naturel — «" />
+  <link rel="canonical" href="https://benromdhaneaziz-github-io.vercel.app/projects/fr/curvatrip.html" />
+  <link rel="alternate" hreflang="en" href="https://benromdhaneaziz-github-io.vercel.app/projects/curvatrip.html" />
+  <link rel="alternate" hreflang="fr" href="https://benromdhaneaziz-github-io.vercel.app/projects/fr/curvatrip.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="CurvaTrip — Concierge de voyage IA" />
+  <meta property="og:description" content="CurvaTrip est l'IA conversationnelle derrière les écrans de chat et de voix de l'application de réservation de vols CurvaTrip. Un visiteur formule sa demande en langage naturel — «" />
+  <meta property="og:url" content="https://benromdhaneaziz-github-io.vercel.app/projects/fr/curvatrip.html" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='.5' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='32' font-weight='800' fill='%23fff' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      var CANONICAL_ORIGIN = 'https://benromdhaneaziz-github-io.vercel.app';
+      if (location.hostname.indexOf('github.io') !== -1) {
+        location.replace(CANONICAL_ORIGIN + location.pathname + location.search + location.hash);
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="../../projects/project.css" />
+</head>
+<body>
+  <header class="navbar page-nav">
+    <div class="nav-container">
+      <a href="../../index.html#projects" class="back-link">&#8592; Tous les projets</a>
+      <nav>
+        <a href="../../index.html" class="nav-logo">AZ.</a>
+        <div class="lang-switch" role="group" aria-label="Language / Langue">
+          <a class="lang-btn" href="../curvatrip.html" hreflang="en">EN</a>
+          <a class="lang-btn active" href="curvatrip.html" hreflang="fr">FR</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <section class="project-hero">
+    <div class="container">
+      <div class="hero-badges">
+        <span class="project-badge company">Worldsoft</span>
+        <span class="project-badge wip">En développement</span>
+      </div>
+      <p class="hero-meta">2026</p>
+      <h1><span class="hero-icon">🧭</span>CurvaTrip</h1>
+      <p class="tagline">Concierge de voyage IA</p>
+      <p class="repo-note">Dépôt privé — le code n'est pas public.</p>
+      <div class="metrics-strip">
+        <div class="metric-box"><b>32</b><span>Outils d'agent</span></div>
+        <div class="metric-box"><b>28</b><span>Routes API</span></div>
+        <div class="metric-box"><b>~26K</b><span>Lignes de Python</span></div>
+        <div class="metric-box"><b>16</b><span>Instances autoscalées</span></div>
+      </div>
+    </div>
+  </section>
+  <main class="project-body">
+    <div class="container">
+      <section class="project-section">
+        <h2>Aperçu</h2>
+        <p>CurvaTrip est l'IA conversationnelle derrière les écrans de chat et de voix de l'application de réservation de vols CurvaTrip. Un visiteur formule sa demande en langage naturel — « le vol le moins cher pour Paris le week-end prochain, pour deux » — et l'agent interroge un GDS en direct, filtre selon les préférences apprises, calcule le tarif et accompagne l'utilisateur jusqu'au paiement.</p>
+        <p>L'agent expose 32 outils couvrant les vols, les réservations, la planification de voyage et les notifications. La gestion des langues est un enjeu de premier plan : un classifieur LLM choisit la langue de réponse entre anglais, français, arabe et derja tunisien, ce dernier étant rédigé à partir d'un vrai lexique plutôt que traduit automatiquement depuis l'arabe standard.</p>
+        <p>La voix passe par un pont Gemini Live avec interruption possible : l'utilisateur peut couper la parole à l'assistant. Les réponses vocales portent les mêmes cartes de vol et plans de voyage que le chat et sont enregistrées dans le même historique.</p>
+      </section>
+      <section class="project-section">
+        <h2>Ce que ça fait</h2>
+        <ul class="highlight-list">
+          <li>32 outils d'agent : recherche et affinage de vols, conditions tarifaires, tarifs de marque, dates les moins chères, réservation, annulation, alertes de prix, planification, météo, devises et support</li>
+          <li>La réservation est conditionnée au paiement — l'API émet un événement de checkout pour que l'application ouvre la passerelle SATIM, et une réservation non émise se dégrade en PNR maintenu plutôt que d'échouer</li>
+          <li>Plans de voyage jour par jour avec photos, gammes de prix, distances et conseils, construits à partir de catalogues mis en cache sur disque pour rester réactifs</li>
+          <li>Voix en temps réel via un pont Gemini Live (PCM16, 16 kHz en entrée / 24 kHz en sortie) avec interruption</li>
+          <li>SQLite en développement, Oracle 11g en production, reliés par une couche de données qui traduit les dialectes SQL à la main</li>
+          <li>17 scénarios de référence exécutés comme banc d'essai — choix de langue, conditionnement au paiement, isolation des invités, allers-retours, multi-destinations et plus</li>
+        </ul>
+      </section>
+      <section class="project-section">
+        <h2>Architecture</h2>
+        <div class="diagram"><pre class="mermaid">
+flowchart TD
+  A["Flutter app&lt;br/&gt;chat + voice screens"] --&gt;|HTTPS / SSE| B["nginx&lt;br/&gt;sticky routing"]
+  A --&gt;|WebSocket| B
+  B --&gt; C["FastAPI instances&lt;br/&gt;2-16, autoscaled"]
+  C --&gt; D["Chat handler&lt;br/&gt;intent + language routing"]
+  D --&gt; E["Agent runtime&lt;br/&gt;32 tools"]
+  E --&gt; F["WorldSoft GDS&lt;br/&gt;flights + fares"]
+  E --&gt; G["Trip planner&lt;br/&gt;catalogs + photos"]
+  E --&gt; H["OpenRouter&lt;br/&gt;Gemini"]
+  D --&gt; I["Voice bridge&lt;br/&gt;Gemini Live"]
+  C --&gt; J[("Oracle 11g&lt;br/&gt;SQLite in dev")]
+  E --&gt; K["SATIM&lt;br/&gt;payment checkout"]
+        </pre></div>
+        <p class="diagram-note">Diagramme établi à partir du code source réel.</p>
+      </section>
+      <section class="project-section">
+        <h2>Stack technique</h2>
+        <div class="stack-groups">
+          <div class="stack-group">
+            <h3>Backend</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Python 3.11</span>
+              <span class="skill-tag">FastAPI</span>
+              <span class="skill-tag">Uvicorn</span>
+              <span class="skill-tag">Pydantic</span>
+              <span class="skill-tag">WebSockets</span>
+              <span class="skill-tag">SSE</span>
+            </div>
+          </div>
+          <div class="stack-group">
+            <h3>IA</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">OpenRouter</span>
+              <span class="skill-tag">Gemini 2.5 Flash Lite</span>
+              <span class="skill-tag">Gemini Live (native audio)</span>
+              <span class="skill-tag">Edge TTS</span>
+            </div>
+          </div>
+          <div class="stack-group">
+            <h3>Données</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Oracle 11g</span>
+              <span class="skill-tag">SQLite</span>
+              <span class="skill-tag">Custom dialect-translating DAL</span>
+            </div>
+          </div>
+          <div class="stack-group">
+            <h3>Mobile</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Flutter</span>
+              <span class="skill-tag">Riverpod</span>
+              <span class="skill-tag">go_router</span>
+              <span class="skill-tag">Dio</span>
+              <span class="skill-tag">Hive</span>
+            </div>
+          </div>
+          <div class="stack-group">
+            <h3>Infrastructure</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">nginx load balancer</span>
+              <span class="skill-tag">systemd template units</span>
+              <span class="skill-tag">custom autoscaler</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="project-section">
+        <h2>Notes &amp; décisions</h2>
+        <div class="note-card">
+          <h3>Le routage persistant n'était pas optionnel</h3>
+          <p>Les catalogues de vols vivent en RAM entre deux tours : une requête qui atterrit sur une autre instance perd le contexte de l'utilisateur. nginx applique un hachage sur l'identifiant utilisateur et l'adresse distante pour épingler la session. Une première configuration limitait les reprises à 3 alors que 16 instances tournaient — les utilisateurs dirigés vers un port arrêté échouaient tant que ce nombre ne correspondait pas à la taille du pool.</p>
+        </div>
+        <div class="note-card">
+          <h3>Le derja est un dialecte, pas une traduction</h3>
+          <p>Traduire automatiquement l'arabe standard produit un texte que les Tunisiens ne parlent pas. La langue de réponse est choisie par un classifieur LLM et les réponses en derja s'appuient sur un lexique dédié, aussi bien à l'écrit qu'à l'oral.</p>
+        </div>
+        <div class="note-card">
+          <h3>Bâti sur un runtime open-source</h3>
+          <p>La boucle d'agent, le registre d'outils et la mémoire viennent de Hermes Agent (NousResearch, MIT). Le produit voyage — outils, planificateur, couche linguistique, pont vocal, serveur et application — est mon propre code par-dessus.</p>
+        </div>
+      </section>
+      <nav class="project-footer-nav">
+        <span></span>
+        <a class="btn btn-secondary" href="hotel-contract-saas.html">Hotel Contract SaaS &#8594;</a>
+      </nav>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p>Conçu &amp; développé par <strong>Mohamed Aziz Ben Romdhane</strong> &middot; <span id="footerYear">2026</span></p>
+      <div class="footer-links">
+        <a href="../../index.html">Portfolio</a>
+        <a href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:Benromdhane.Aziz@esprit.tn">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="../../projects/project.js"></script>
+</body>
+</html>
