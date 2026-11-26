@@ -4,15 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DevOps Project — Service Spring Boot avec chaîne complète | Mohamed Aziz Ben Romdhane</title>
-  <meta name="description" content="Un microservice Spring Boot conçu pour porter une chaîne DevOps complète plutôt que pour être une grosse application. Tout l'intérêt de l'exercice tient à ce qui entoure le code : " />
+  <meta name="description" content="Un microservice Spring Boot conçu pour porter une chaîne DevOps complète plutôt que pour être une grosse application. Tout l&#x27;intérêt de l&#x27;exercice tient à ce qui entoure le code : " />
   <link rel="canonical" href="https://benromdhaneaziz-github-io.vercel.app/projects/fr/devops-project.html" />
   <link rel="alternate" hreflang="en" href="https://benromdhaneaziz-github-io.vercel.app/projects/devops-project.html" />
   <link rel="alternate" hreflang="fr" href="https://benromdhaneaziz-github-io.vercel.app/projects/fr/devops-project.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="DevOps Project — Service Spring Boot avec chaîne complète" />
-  <meta property="og:description" content="Un microservice Spring Boot conçu pour porter une chaîne DevOps complète plutôt que pour être une grosse application. Tout l'intérêt de l'exercice tient à ce qui entoure le code : " />
+  <meta property="og:description" content="Un microservice Spring Boot conçu pour porter une chaîne DevOps complète plutôt que pour être une grosse application. Tout l&#x27;intérêt de l&#x27;exercice tient à ce qui entoure le code : " />
   <meta property="og:url" content="https://benromdhaneaziz-github-io.vercel.app/projects/fr/devops-project.html" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/94076528?v=4" />
+  <meta name="theme-color" content="#0a0b10" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='.5' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='32' font-weight='800' fill='%23fff' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
@@ -24,128 +25,272 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
   <link rel="stylesheet" href="../../projects/project.css" />
 </head>
 <body>
-  <header class="navbar page-nav">
-    <div class="nav-container">
-      <a href="../../index.html#projects" class="back-link">&#8592; Tous les projets</a>
-      <nav>
-        <a href="../../index.html" class="nav-logo">AZ.</a>
-        <div class="lang-switch" role="group" aria-label="Language / Langue">
-          <a class="lang-btn" href="../devops-project.html" hreflang="en">EN</a>
-          <a class="lang-btn active" href="devops-project.html" hreflang="fr">FR</a>
-        </div>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-        </button>
-      </nav>
+  <script>
+    try {
+      if (localStorage.getItem('theme') !== 'light') document.body.classList.add('dark');
+      if (localStorage.getItem('explorer') === 'closed') document.body.classList.add('sb-collapsed');
+    } catch (e) { document.body.classList.add('dark'); }
+  </script>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="titlebar">
+    <div class="tb-left">
+      <span class="tb-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button type="button" class="tb-icon tb-menu" id="hamburger" aria-label="Toggle explorer" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="../../index.html" class="tb-brand" data-home>aziz<span>@</span>worldsoft<span class="tb-brand-path">: ~/portfolio/projects/esprit</span></a>
+    </div>
+    <button type="button" class="tb-search" id="paletteOpen" aria-haspopup="dialog" aria-controls="palette">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="tb-search-label">Rechercher projets, sections, commandes…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="tb-right">
+      <a href="../../assets/cv/Mohamed_Aziz_Ben_Romdhane_CV_FR.pdf" class="tb-cv cv-link" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>CV</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <a class="lang-btn" href="../devops-project.html" hreflang="en">EN</a>
+        <a class="lang-btn active" href="devops-project.html" hreflang="fr">FR</a>
+      </div>
+      <button type="button" class="tb-icon theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
     </div>
   </header>
-  <section class="project-hero">
-    <div class="container">
-      <div class="hero-badges">
+  <nav class="activitybar" aria-label="Workspace">
+    <button type="button" class="ab-btn is-active" id="explorerToggle" aria-label="Toggle explorer" aria-pressed="true" data-tip="Explorer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg>
+    </button>
+    <button type="button" class="ab-btn" data-action="palette" aria-label="Search" data-tip="Search  Ctrl K">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <a class="ab-btn" href="../../index.html#projects" aria-label="Portfolio" data-tip="projects/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </a>
+    <a class="ab-btn" href="https://github.com/benromdhaneaziz/Devops-Project" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+    </a>
+    <span class="ab-spacer"></span>
+    <a class="ab-btn ab-avatar" href="../../index.html#about" aria-label="Mohamed Aziz Ben Romdhane" data-tip="about.md">
+      <img src="https://avatars.githubusercontent.com/u/94076528?v=4" alt="" width="28" height="28" />
+    </a>
+  </nav>
+  <aside class="sidebar" id="sidebar" aria-label="Explorer">
+    <div class="sb-title">Explorateur</div>
+    <details class="tree-group" open>
+      <summary>devops-project</summary>
+      <ul class="tree" id="navLinks">
+        <li><a href="#overview" class="fi fi-md">README.md</a></li>
+        <li><a href="#architecture" class="fi fi-viz">architecture.viz</a></li>
+        <li><a href="#notes" class="fi fi-md">notes.md</a></li>
+        <li><a href="#stack" class="fi fi-json">stack.json</a></li>
+      </ul>
+    </details>
+    <details class="tree-group" open>
+      <summary>case-studies</summary>
+      <ul class="tree">
+        <li><details class="tree-dir" open><summary class="fi fi-folder">worldsoft</summary><ul>
+          <li><a class="fi fi-py" href="curvatrip.html" data-case="curvatrip" title="CurvaTrip">curvatrip.py</a></li>
+          <li><a class="fi fi-py" href="hotel-contract-saas.html" data-case="hotel-contract-saas" title="Hotel Contract SaaS">hotel-contract-saas.py</a></li>
+          <li><a class="fi fi-py" href="travel-crm.html" data-case="travel-crm" title="Travel CRM &amp; Analytics Platform">travel-crm.py</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">internships</summary><ul>
+          <li><a class="fi fi-cs" href="pharmareport.html" data-case="pharmareport" title="PharmaReport">pharmareport.cs</a></li>
+          <li><a class="fi fi-cs" href="dotnet-core-training.html" data-case="dotnet-core-training" title=".NET Core Training Project">dotnet-core-training.cs</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">esprit</summary><ul>
+          <li><a class="fi fi-py" href="bvmt-analytics.html" data-case="bvmt-analytics" title="BVMT Analytics Platform">bvmt-analytics.py</a></li>
+          <li><a class="fi fi-py" href="anomaly-detection.html" data-case="anomaly-detection" title="Anomaly &amp; Intrusion Detection">anomaly-detection.py</a></li>
+          <li><a class="fi fi-r" href="time-series-fred.html" data-case="time-series-fred" title="Time Series — Federal Reserve (FRED)">time-series-fred.r</a></li>
+          <li><a class="fi fi-py" href="knowledge-graph.html" data-case="knowledge-graph" title="Knowledge Graph for Project Management">knowledge-graph.py</a></li>
+          <li><a aria-current="page" class="fi fi-java active" href="devops-project.html" data-case="devops-project" title="DevOps Project">devops-project.java</a></li>
+          <li><a class="fi fi-cpp" href="smart-real-estate.html" data-case="smart-real-estate" title="Smart Real Estate Agency">smart-real-estate.cpp</a></li>
+          <li><a class="fi fi-php" href="pidev.html" data-case="pidev" title="PiDev Full-Stack Web App">pidev.php</a></li>
+          <li><a class="fi fi-php" href="eschool.html" data-case="eschool" title="eSchool">eschool.php</a></li>
+          <li><a class="fi fi-java" href="javafx-sustainable.html" data-case="javafx-sustainable" title="Sustainable Development App">javafx-sustainable.java</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">personal</summary><ul>
+          <li><a class="fi fi-py" href="simple-api-logger.html" data-case="simple-api-logger" title="Simple API Logger">simple-api-logger.py</a></li>
+          <li><a class="fi fi-py" href="hotel-nearest-places.html" data-case="hotel-nearest-places" title="Hotel Nearest Places">hotel-nearest-places.py</a></li>
+          <li><a class="fi fi-py" href="flight-rag-chatbot.html" data-case="flight-rag-chatbot" title="Flight Invoice RAG Chatbot">flight-rag-chatbot.py</a></li>
+          <li><a class="fi fi-py" href="minecraft-llm-bot.html" data-case="minecraft-llm-bot" title="Minecraft LLM Bot">minecraft-llm-bot.py</a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+    <details class="tree-group" open>
+      <summary>portfolio</summary>
+      <ul class="tree">
+        <li><a class="fi fi-md" href="../../index.html#hero">README.md</a></li>
+        <li><a class="fi fi-md" href="../../index.html#about">about.md</a></li>
+        <li><a class="fi fi-log" href="../../index.html#experience">experience.log</a></li>
+        <li><a class="fi fi-json" href="../../index.html#skills">skills.json</a></li>
+        <li><a class="fi fi-dir" href="../../index.html#projects">projects/</a></li>
+        <li><a class="fi fi-sh" href="../../index.html#contact">contact.sh</a></li>
+      </ul>
+    </details>
+  </aside>
+  <div class="sb-backdrop" id="sbBackdrop" hidden></div>
+  <main class="editor" id="main">
+    <div class="tabs" role="navigation" aria-label="Open files">
+      <div class="tabs-row" id="tabs">
+        <a class="tab fi fi-md is-active" href="#overview">README.md</a>
+        <a class="tab fi fi-viz" href="#architecture">architecture.viz</a>
+        <a class="tab fi fi-md" href="#notes">notes.md</a>
+        <a class="tab fi fi-json" href="#stack">stack.json</a>
+      </div>
+      <div class="crumbs" aria-hidden="true">projects <span>›</span> esprit <span>›</span> devops-project <span>›</span> <b id="crumbFile">README.md</b></div>
+    </div>
+    <section class="doc doc-overview" id="overview" data-file="README.md">
+      <p class="term"><span class="t-user">aziz@worldsoft</span><span class="t-dim">:~/projects$</span> <span class="t-cmd">cat esprit/devops-project/README.md</span></p>
+      <div class="case-badges">
         <span class="project-badge contrib">Université</span>
         <span class="project-badge wip">Terminé</span>
+        <span class="case-period">2024</span>
       </div>
-      <p class="hero-meta">2024</p>
-      <h1><span class="hero-icon">⚙️</span>DevOps Project</h1>
-      <p class="tagline">Service Spring Boot avec chaîne complète</p>
-      <div class="hero-links">
-        <a class="btn btn-secondary" href="https://github.com/benromdhaneaziz/Devops-Project" target="_blank" rel="noopener">GitHub &#8599;</a>
+      <h1 class="case-title"><span class="case-icon" aria-hidden="true">⚙️</span>DevOps Project</h1>
+      <p class="case-tagline">Service Spring Boot avec chaîne complète</p>
+      <div class="case-links">
+        <a class="btn btn-run" href="https://github.com/benromdhaneaziz/Devops-Project" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg><span>GitHub</span> &#8599;</a>
       </div>
-    </div>
-  </section>
-  <main class="project-body">
-    <div class="container">
-      <section class="project-section">
-        <h2>Aperçu</h2>
-        <p>Un microservice Spring Boot conçu pour porter une chaîne DevOps complète plutôt que pour être une grosse application. Tout l'intérêt de l'exercice tient à ce qui entoure le code : tests, journalisation, conteneurs, métriques et tableaux de bord.</p>
-        <p>Le service est packagé avec un Dockerfile et docker-compose, instrumenté pour être scrapé par Prometheus et visualisé dans Grafana. Un frontend Angular 16 consomme l'API.</p>
-      </section>
-      <section class="project-section">
-        <h2>Ce que ça fait</h2>
-        <ul class="highlight-list">
-          <li>Service Spring Boot (tn.esprit.devops_project) construit avec Maven</li>
-          <li>Tests unitaires avec JUnit et Mockito</li>
-          <li>Configuration de journalisation Log4j</li>
-          <li>Dockerfile et docker-compose pour l'ensemble de la stack</li>
-          <li>Collecte de métriques Prometheus avec tableau de bord Grafana</li>
-          <li>Spécification OpenAPI versionnée dans le dépôt</li>
-          <li>Frontend Angular 16, en collaboration à deux</li>
-        </ul>
-      </section>
-      <section class="project-section">
-        <h2>Architecture</h2>
-        <div class="diagram"><pre class="mermaid">
-flowchart LR
-  A["Angular 16"] --&gt; B["Spring Boot API"]
-  B --&gt; C[("Database")]
-  B --&gt; D["/actuator metrics"]
-  D --&gt; E["Prometheus"]
-  E --&gt; F["Grafana dashboards"]
-  G["Maven build"] --&gt; H["JUnit + Mockito"]
-  H --&gt; I["Docker image"]
-  I --&gt; J["docker compose stack"]
-        </pre></div>
-        <p class="diagram-note">Diagramme établi à partir du code source réel.</p>
-      </section>
-      <section class="project-section">
-        <h2>Stack technique</h2>
-        <div class="stack-groups">
-          <div class="stack-group">
-            <h3>Backend</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Java</span>
-              <span class="skill-tag">Spring Boot</span>
-              <span class="skill-tag">Maven</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Tests</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">JUnit</span>
-              <span class="skill-tag">Mockito</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Ops</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Docker</span>
-              <span class="skill-tag">docker compose</span>
-              <span class="skill-tag">Prometheus</span>
-              <span class="skill-tag">Grafana</span>
-              <span class="skill-tag">Log4j</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Frontend</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Angular 16</span>
-            </div>
-          </div>
+      <div class="case-intro">
+        <div class="case-summary">
+          <h2 class="section-title">Aperçu</h2>
+          <p>Un microservice Spring Boot conçu pour porter une chaîne DevOps complète plutôt que pour être une grosse application. Tout l'intérêt de l'exercice tient à ce qui entoure le code : tests, journalisation, conteneurs, métriques et tableaux de bord.</p>
+          <p>Le service est packagé avec un Dockerfile et docker-compose, instrumenté pour être scrapé par Prometheus et visualisé dans Grafana. Un frontend Angular 16 consomme l'API.</p>
         </div>
-      </section>
-      <nav class="project-footer-nav">
-        <a class="btn btn-secondary" href="knowledge-graph.html">&#8592; Knowledge Graph for Project Management</a>
-        <a class="btn btn-secondary" href="simple-api-logger.html">Simple API Logger &#8594;</a>
-      </nav>
-    </div>
-  </main>
-  <footer class="footer">
-    <div class="container">
-      <p>Conçu &amp; développé par <strong>Mohamed Aziz Ben Romdhane</strong> &middot; <span id="footerYear">2026</span></p>
-      <div class="footer-links">
-        <a href="../../index.html">Portfolio</a>
-        <a href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:Benromdhane.Aziz@esprit.tn">Email</a>
+        <aside class="case-facts">
+          <div class="fact-card"><h3>Mon rôle</h3><p>Projet DevOps ESPRIT réalisé à deux. Le dépôt public se trouve sous mon compte et contient le service Spring Boot et ses fichiers de pipeline ; son historique n'indique pas qui a écrit quelle partie.</p></div>
+          <div class="fact-card"><h3>Le problème</h3><p>Le but de l'exercice est moins l'application que tout ce qui l'entoure : un service peut-il être testé, journalisé, conteneurisé, supervisé et livré de façon reproductible ? L'application est une API de gestion de stock et de factures qui donne au pipeline quelque chose de concret à transporter.</p></div>
+        </aside>
       </div>
+    </section>
+    <section class="doc" id="architecture" data-file="architecture.viz">
+      <header class="doc-head">
+        <h2 class="section-title">Architecture</h2>
+        <p class="section-subtitle">Cliquez sur un composant pour voir ce qu’il fait et pourquoi — ou lancez un parcours pour suivre une requête à travers le système.</p>
+      </header>
+      <div class="arch" data-diagram>
+        <div class="arch-toolbar" role="group" aria-label="Diagramme d’architecture"></div>
+        <div class="arch-main">
+          <div class="arch-canvas"></div>
+          <aside class="arch-inspector" aria-live="polite"></aside>
+        </div>
+        <div class="flow-controls" hidden>
+          <button type="button" data-flow="prev" aria-label="Previous step">&#9664;</button>
+          <span class="flow-count"></span>
+          <button type="button" data-flow="next" aria-label="Next step">&#9654;</button>
+          <button type="button" data-flow="play" aria-pressed="false">▶ Lecture</button>
+        </div>
+        <ol class="flow-steps" hidden></ol>
+        <div class="arch-fallback">
+          <h3>Composants</h3>
+          <dl>
+            <div><dt>REST clients &#8212; navigateur, Swagger, front-end</dt><dd>Tout ce qui appelle les contrôleurs REST : endpoints produit, stock, fournisseur, facture et opérateur, documentés avec springdoc-openapi et un fichier OpenAPI dans le dépôt.</dd></div>
+            <div><dt>Maven build &#8212; jar + tests JUnit/Mockito</dt><dd>Maven (avec son wrapper) compile le service et produit DevOps_Project-1.0.jar. Les tests unitaires des services produit et stock simulent leurs repositories avec Mockito.</dd></div>
+            <div><dt>Docker image &#8212; openjdk:17-alpine, port 8086</dt><dd>Le Dockerfile copie le jar sur une image de base Alpine JDK 17, expose le port 8086 et le lance.</dd></div>
+            <div><dt>Spring Boot service &#8212; contrôleurs, services, JPA</dt><dd>Une API de gestion de stock et de factures : cinq contrôleurs au-dessus d'interfaces de services et de repositories Spring Data. Les factures sont archivées plutôt que supprimées. Actuator et la journalisation dans un fichier sont configurés.</dd></div>
+            <div><dt>MySQL 8 &#8212; base devops</dt><dd>Le stockage relationnel, exécuté comme un conteneur avec un volume nommé. Hibernate crée et met à jour le schéma (ddl-auto update).</dd></div>
+            <div><dt>Prometheus &#8212; collecte toutes les 15 s</dt><dd>Configuré par prometheus.yml pour interroger le service sur spring-app:8086 toutes les 15 secondes, ainsi qu'une cible Jenkins sur 172.17.0.1:8080.</dd></div>
+            <div><dt>Grafana &#8212; tableaux de bord sur le port 3000</dt><dd>La couche de visualisation, démarrée après Prometheus avec son propre volume persistant.</dd></div>
+          </dl>
+          <h3>Du build aux tableaux de bord</h3>
+          <ol>
+            <li><strong>Construire le jar et l'image</strong> &#8212; Maven construit target/DevOps_Project-1.0.jar, en exécutant les tests unitaires du cycle de vie, et le Dockerfile le copie sur openjdk:17-alpine.</li>
+            <li><strong>docker compose démarre le service</strong> &#8212; Le service spring-app est construit depuis ce Dockerfile, étiqueté amenidrira/spring_app et publié sur le port 8086. Il attend MySQL grâce à depends_on.</li>
+            <li><strong>Le service rejoint sa base</strong> &#8212; Des variables d'environnement remplacent la source de données localhost de application.properties par jdbc:mysql://mysql:3306/devops, et Hibernate crée ou met à jour les tables.</li>
+            <li><strong>Prometheus commence à collecter</strong> &#8212; Prometheus démarre après le service et interroge spring-app:8086 toutes les 15 secondes selon le prometheus.yml monté.</li>
+            <li><strong>Grafana démarre en dernier</strong> &#8212; Grafana démarre après Prometheus sur le port 3000, avec un volume nommé pour que sa configuration survive aux redémarrages.</li>
+          </ol>
+        </div>
+      </div>
+      <script type="application/json" id="diagram-data">{"nodes": [{"id": "client", "label": "REST clients", "sub": "navigateur, Swagger, front-end", "kind": "client", "info": "Tout ce qui appelle les contrôleurs REST : endpoints produit, stock, fournisseur, facture et opérateur, documentés avec springdoc-openapi et un fichier OpenAPI dans le dépôt.", "layer": 0}, {"id": "build", "label": "Maven build", "sub": "jar + tests JUnit/Mockito", "kind": "infra", "info": "Maven (avec son wrapper) compile le service et produit DevOps_Project-1.0.jar. Les tests unitaires des services produit et stock simulent leurs repositories avec Mockito.", "layer": 0}, {"id": "image", "label": "Docker image", "sub": "openjdk:17-alpine, port 8086", "kind": "infra", "info": "Le Dockerfile copie le jar sur une image de base Alpine JDK 17, expose le port 8086 et le lance.", "layer": 1}, {"id": "api", "label": "Spring Boot service", "sub": "contrôleurs, services, JPA", "kind": "service", "info": "Une API de gestion de stock et de factures : cinq contrôleurs au-dessus d'interfaces de services et de repositories Spring Data. Les factures sont archivées plutôt que supprimées. Actuator et la journalisation dans un fichier sont configurés.", "layer": 2}, {"id": "db", "label": "MySQL 8", "sub": "base devops", "kind": "data", "info": "Le stockage relationnel, exécuté comme un conteneur avec un volume nommé. Hibernate crée et met à jour le schéma (ddl-auto update).", "layer": 3}, {"id": "prom", "label": "Prometheus", "sub": "collecte toutes les 15 s", "kind": "infra", "info": "Configuré par prometheus.yml pour interroger le service sur spring-app:8086 toutes les 15 secondes, ainsi qu'une cible Jenkins sur 172.17.0.1:8080.", "layer": 3}, {"id": "graf", "label": "Grafana", "sub": "tableaux de bord sur le port 3000", "kind": "infra", "info": "La couche de visualisation, démarrée après Prometheus avec son propre volume persistant.", "layer": 4}], "edges": [{"from": "client", "to": "api", "label": "REST"}, {"from": "build", "to": "image", "label": "jar"}, {"from": "image", "to": "api", "label": "conteneur"}, {"from": "api", "to": "db", "label": "JPA / Hibernate"}, {"from": "prom", "to": "api", "label": "collecte"}, {"from": "graf", "to": "prom", "label": "requêtes"}], "flows": [{"title": "Du build aux tableaux de bord", "steps": [{"nodes": ["build", "image"], "edges": [["build", "image"]], "title": "Construire le jar et l'image", "body": "Maven construit target/DevOps_Project-1.0.jar, en exécutant les tests unitaires du cycle de vie, et le Dockerfile le copie sur openjdk:17-alpine."}, {"nodes": ["image", "api"], "edges": [["image", "api"]], "title": "docker compose démarre le service", "body": "Le service spring-app est construit depuis ce Dockerfile, étiqueté amenidrira/spring_app et publié sur le port 8086. Il attend MySQL grâce à depends_on."}, {"nodes": ["api", "db"], "edges": [["api", "db"]], "title": "Le service rejoint sa base", "body": "Des variables d'environnement remplacent la source de données localhost de application.properties par jdbc:mysql://mysql:3306/devops, et Hibernate crée ou met à jour les tables."}, {"nodes": ["prom", "api"], "edges": [["prom", "api"]], "title": "Prometheus commence à collecter", "body": "Prometheus démarre après le service et interroge spring-app:8086 toutes les 15 secondes selon le prometheus.yml monté."}, {"nodes": ["graf", "prom"], "edges": [["graf", "prom"]], "title": "Grafana démarre en dernier", "body": "Grafana démarre après Prometheus sur le port 3000, avec un volume nommé pour que sa configuration survive aux redémarrages."}]}], "ui": {"explore": "Explorer", "play": "▶ Lecture", "pause": "❚❚ Pause", "step": "Étape", "of": "sur", "receives": "Reçoit de", "sends": "Envoie à", "involved": "Composants impliqués", "inspector": "Inspecteur", "hint": "Cliquez sur un composant du diagramme pour voir ce qu’il fait, pourquoi il est conçu ainsi et avec quoi il communique.", "diagramLabel": "Diagramme d’architecture", "components": "Composants", "flows": "Parcours de requêtes", "kinds": {"client": "Client", "gateway": "Passerelle", "service": "Service", "agent": "IA / agent", "data": "Stockage", "external": "Service externe", "infra": "Infrastructure"}}}</script>
+    </section>
+    <section class="doc" id="notes" data-file="notes.md">
+      <header class="doc-head">
+        <h2 class="section-title">Notes d’ingénierie</h2>
+        <p class="section-subtitle">Comment ça marche, les choix derrière, et ce qui en est sorti.</p>
+      </header>
+      <div class="notes">
+        <section class="note-section">
+          <h3>Comment ça marche</h3>
+          <ul class="bullet-list"><li>Un service Spring Boot 2.7 avec Spring Data JPA sur MySQL : entités pour les produits, stocks, fournisseurs, factures, lignes de facture et opérateurs, avec contrôleurs, interfaces de services et repositories, plus une dépendance springdoc OpenAPI et un fichier OpenAPI dans le dépôt.</li><li>Des tests unitaires JUnit 5 et Mockito couvrent les services produit et stock, en simulant les repositories pour ne pas dépendre d'une base de données.</li><li>La journalisation est configurée dans application.properties : niveaux, formats console et fichier, et sortie vers logs/app.log, avec le starter Log4j2 dans le classpath.</li><li>Un Dockerfile empaquette le jar sur openjdk:17-alpine et un fichier docker-compose lance quatre services sur un même réseau : l'application, MySQL 8, Prometheus et Grafana, ordonnés par depends_on et avec rotation des logs sur chaque conteneur.</li><li>La supervision passe par prometheus.yml, qui interroge le service toutes les 15 secondes et liste aussi une cible Jenkins ; Spring Boot Actuator est dans le classpath et Grafana tourne à côté comme couche de tableaux de bord.</li></ul>
+        </section>
+        <section class="note-section">
+          <h3>Ce que ça fait</h3>
+          <ul class="bullet-list"><li>Service Spring Boot (tn.esprit.devops_project) construit avec Maven</li><li>Tests unitaires avec JUnit et Mockito</li><li>Configuration de journalisation Log4j</li><li>Dockerfile et docker-compose pour l'ensemble de la stack</li><li>Collecte de métriques Prometheus avec tableau de bord Grafana</li><li>Spécification OpenAPI versionnée dans le dépôt</li><li>Frontend Angular 16, en collaboration à deux</li></ul>
+        </section>
+        <section class="note-section">
+          <h3>Décisions clés</h3>
+          <div class="card-grid">
+            <article class="note-card"><span class="note-id">D01</span><h4>Un seul fichier compose pour toute la pile</h4><p>Une seule commande docker compose démarre l'application, sa base, Prometheus et Grafana. Les paramètres de la source de données sont passés par variables d'environnement : application.properties garde localhost pour les exécutions locales pendant que le conteneur parle au service mysql.</p></article>
+            <article class="note-card"><span class="note-id">D02</span><h4>Tests unitaires avec repositories simulés</h4><p>Les services sont testés en isolation avec des mocks Mockito et vérifient les appels aux repositories : les tests restent rapides et n'ont besoin ni de MySQL ni d'un conteneur.</p></article>
+            <article class="note-card"><span class="note-id">D03</span><h4>Les factures sont archivées, pas supprimées</h4><p>Annuler une facture positionne son indicateur archived, et le service contient aussi une variante par mise à jour JPQL de la même opération : l'enregistrement et son historique subsistent.</p></article>
+          </div>
+        </section>
+        <section class="note-section">
+          <h3>Résultats</h3>
+          <ul class="bullet-list check-list"><li>Une pile de quatre conteneurs (service, MySQL, Prometheus, Grafana) qui démarre depuis un seul fichier compose.</li><li>Cinq contrôleurs REST adossés à des repositories JPA, avec des tests unitaires pour les services produit et stock.</li></ul>
+        </section>
+      </div>
+    </section>
+    <section class="doc" id="stack" data-file="stack.json">
+      <header class="doc-head">
+        <h2 class="section-title">Stack technique</h2>
+        <p class="section-subtitle">Bibliothèques, services et outils, regroupés par couche.</p>
+      </header>
+      <div class="code-window">
+        <div class="code-bar"><span class="fi fi-json">stack.json</span><span class="code-meta">JSON &#183; UTF-8</span></div>
+        <div class="code">
+          <div class="ln"><span class="lc"><span class="tk-p">{</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Backend"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Java"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Spring Boot"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Maven"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Tests"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"JUnit"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Mockito"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Ops"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Docker"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"docker compose"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Prometheus"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Grafana"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Log4j"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Frontend"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Angular 16"</span><span class="tk-p">]</span></span></div>
+          <div class="ln"><span class="lc"><span class="tk-p">}</span></span></div>
+        </div>
+      </div>
+    </section>
+    <footer class="doc-end">
+      <nav class="case-nav">
+        <a href="knowledge-graph.html"><small>&#8592; fichier précédent &#183; knowledge-graph.py</small><strong>Knowledge Graph for Project Management</strong></a>
+        <a class="next" href="simple-api-logger.html"><small>fichier suivant &#183; simple-api-logger.py &#8594;</small><strong>Simple API Logger</strong></a>
+      </nav>
+      <p class="eof">-- EOF --</p>
+      <p>Conçu &amp; développé par <strong>Mohamed Aziz Ben Romdhane</strong> &middot; <span id="footerYear">2026</span></p>
+    </footer>
+  </main>
+  <footer class="statusbar">
+    <div class="sbar-left">
+      <span class="sbar-item sbar-branch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>main</span>
+      <span class="sbar-item">Université</span>
+      <span class="sbar-item sbar-hide-sm">Terminé</span>
+    </div>
+    <div class="sbar-right">
+      <span class="sbar-item sbar-hide-sm" id="sbarFile">README.md</span>
+      <span class="sbar-item">FR</span>
+      <span class="sbar-item sbar-hide-sm">UTF-8</span>
     </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-  <script src="../../projects/project.js"></script>
+  <div class="palette" id="palette" hidden>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-input">
+        <span aria-hidden="true">&gt;</span>
+        <input type="text" id="paletteInput" placeholder="Tapez une commande ou cherchez…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" />
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+    </div>
+  </div>
+  <script defer src="../../ide.js"></script>
+  <script defer src="../../projects/diagram.js"></script>
+  <script defer src="../../projects/project.js"></script>
 </body>
 </html>

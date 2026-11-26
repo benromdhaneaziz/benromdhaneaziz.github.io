@@ -4,15 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Knowledge Graph for Project Management — Prédiction de liens BERT + RGCN | Mohamed Aziz Ben Romdhane</title>
-  <meta name="description" content="Système de recommandation par graphe pour la gestion des risques projet. Le graphe de connaissances est construit à partir des standards PMI, du PMBOK 6 et 7, d'un glossaire de ges" />
+  <meta name="description" content="Système de recommandation par graphe pour la gestion des risques projet. Le graphe de connaissances est construit à partir des standards PMI, du PMBOK 6 et 7, d&#x27;un glossaire de ges" />
   <link rel="canonical" href="https://benromdhaneaziz-github-io.vercel.app/projects/fr/knowledge-graph.html" />
   <link rel="alternate" hreflang="en" href="https://benromdhaneaziz-github-io.vercel.app/projects/knowledge-graph.html" />
   <link rel="alternate" hreflang="fr" href="https://benromdhaneaziz-github-io.vercel.app/projects/fr/knowledge-graph.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Knowledge Graph for Project Management — Prédiction de liens BERT + RGCN" />
-  <meta property="og:description" content="Système de recommandation par graphe pour la gestion des risques projet. Le graphe de connaissances est construit à partir des standards PMI, du PMBOK 6 et 7, d'un glossaire de ges" />
+  <meta property="og:description" content="Système de recommandation par graphe pour la gestion des risques projet. Le graphe de connaissances est construit à partir des standards PMI, du PMBOK 6 et 7, d&#x27;un glossaire de ges" />
   <meta property="og:url" content="https://benromdhaneaziz-github-io.vercel.app/projects/fr/knowledge-graph.html" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta property="og:image" content="https://benromdhaneaziz-github-io.vercel.app/assets/screenshots/knowledge-graph-1.png" />
+  <meta name="theme-color" content="#0a0b10" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='.5' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='32' font-weight='800' fill='%23fff' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
@@ -24,131 +25,302 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
   <link rel="stylesheet" href="../../projects/project.css" />
 </head>
 <body>
-  <header class="navbar page-nav">
-    <div class="nav-container">
-      <a href="../../index.html#projects" class="back-link">&#8592; Tous les projets</a>
-      <nav>
-        <a href="../../index.html" class="nav-logo">AZ.</a>
-        <div class="lang-switch" role="group" aria-label="Language / Langue">
-          <a class="lang-btn" href="../knowledge-graph.html" hreflang="en">EN</a>
-          <a class="lang-btn active" href="knowledge-graph.html" hreflang="fr">FR</a>
-        </div>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-        </button>
-      </nav>
+  <script>
+    try {
+      if (localStorage.getItem('theme') !== 'light') document.body.classList.add('dark');
+      if (localStorage.getItem('explorer') === 'closed') document.body.classList.add('sb-collapsed');
+    } catch (e) { document.body.classList.add('dark'); }
+  </script>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="titlebar">
+    <div class="tb-left">
+      <span class="tb-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button type="button" class="tb-icon tb-menu" id="hamburger" aria-label="Toggle explorer" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="../../index.html" class="tb-brand" data-home>aziz<span>@</span>worldsoft<span class="tb-brand-path">: ~/portfolio/projects/esprit</span></a>
+    </div>
+    <button type="button" class="tb-search" id="paletteOpen" aria-haspopup="dialog" aria-controls="palette">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="tb-search-label">Rechercher projets, sections, commandes…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="tb-right">
+      <a href="../../assets/cv/Mohamed_Aziz_Ben_Romdhane_CV_FR.pdf" class="tb-cv cv-link" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>CV</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <a class="lang-btn" href="../knowledge-graph.html" hreflang="en">EN</a>
+        <a class="lang-btn active" href="knowledge-graph.html" hreflang="fr">FR</a>
+      </div>
+      <button type="button" class="tb-icon theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
     </div>
   </header>
-  <section class="project-hero">
-    <div class="container">
-      <div class="hero-badges">
+  <nav class="activitybar" aria-label="Workspace">
+    <button type="button" class="ab-btn is-active" id="explorerToggle" aria-label="Toggle explorer" aria-pressed="true" data-tip="Explorer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg>
+    </button>
+    <button type="button" class="ab-btn" data-action="palette" aria-label="Search" data-tip="Search  Ctrl K">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <a class="ab-btn" href="../../index.html#projects" aria-label="Portfolio" data-tip="projects/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </a>
+    <a class="ab-btn" href="https://github.com/benromdhaneaziz/A_knowledge_graph_system_for_Project_Management" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+    </a>
+    <span class="ab-spacer"></span>
+    <a class="ab-btn ab-avatar" href="../../index.html#about" aria-label="Mohamed Aziz Ben Romdhane" data-tip="about.md">
+      <img src="https://avatars.githubusercontent.com/u/94076528?v=4" alt="" width="28" height="28" />
+    </a>
+  </nav>
+  <aside class="sidebar" id="sidebar" aria-label="Explorer">
+    <div class="sb-title">Explorateur</div>
+    <details class="tree-group" open>
+      <summary>knowledge-graph</summary>
+      <ul class="tree" id="navLinks">
+        <li><a href="#overview" class="fi fi-md">README.md</a></li>
+        <li><a href="#architecture" class="fi fi-viz">architecture.viz</a></li>
+        <li><a href="#notes" class="fi fi-md">notes.md</a></li>
+        <li><a href="#screens" class="fi fi-dir">screens/</a></li>
+        <li><a href="#stack" class="fi fi-json">stack.json</a></li>
+      </ul>
+    </details>
+    <details class="tree-group" open>
+      <summary>case-studies</summary>
+      <ul class="tree">
+        <li><details class="tree-dir" open><summary class="fi fi-folder">worldsoft</summary><ul>
+          <li><a class="fi fi-py" href="curvatrip.html" data-case="curvatrip" title="CurvaTrip">curvatrip.py</a></li>
+          <li><a class="fi fi-py" href="hotel-contract-saas.html" data-case="hotel-contract-saas" title="Hotel Contract SaaS">hotel-contract-saas.py</a></li>
+          <li><a class="fi fi-py" href="travel-crm.html" data-case="travel-crm" title="Travel CRM &amp; Analytics Platform">travel-crm.py</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">internships</summary><ul>
+          <li><a class="fi fi-cs" href="pharmareport.html" data-case="pharmareport" title="PharmaReport">pharmareport.cs</a></li>
+          <li><a class="fi fi-cs" href="dotnet-core-training.html" data-case="dotnet-core-training" title=".NET Core Training Project">dotnet-core-training.cs</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">esprit</summary><ul>
+          <li><a class="fi fi-py" href="bvmt-analytics.html" data-case="bvmt-analytics" title="BVMT Analytics Platform">bvmt-analytics.py</a></li>
+          <li><a class="fi fi-py" href="anomaly-detection.html" data-case="anomaly-detection" title="Anomaly &amp; Intrusion Detection">anomaly-detection.py</a></li>
+          <li><a class="fi fi-r" href="time-series-fred.html" data-case="time-series-fred" title="Time Series — Federal Reserve (FRED)">time-series-fred.r</a></li>
+          <li><a aria-current="page" class="fi fi-py active" href="knowledge-graph.html" data-case="knowledge-graph" title="Knowledge Graph for Project Management">knowledge-graph.py</a></li>
+          <li><a class="fi fi-java" href="devops-project.html" data-case="devops-project" title="DevOps Project">devops-project.java</a></li>
+          <li><a class="fi fi-cpp" href="smart-real-estate.html" data-case="smart-real-estate" title="Smart Real Estate Agency">smart-real-estate.cpp</a></li>
+          <li><a class="fi fi-php" href="pidev.html" data-case="pidev" title="PiDev Full-Stack Web App">pidev.php</a></li>
+          <li><a class="fi fi-php" href="eschool.html" data-case="eschool" title="eSchool">eschool.php</a></li>
+          <li><a class="fi fi-java" href="javafx-sustainable.html" data-case="javafx-sustainable" title="Sustainable Development App">javafx-sustainable.java</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">personal</summary><ul>
+          <li><a class="fi fi-py" href="simple-api-logger.html" data-case="simple-api-logger" title="Simple API Logger">simple-api-logger.py</a></li>
+          <li><a class="fi fi-py" href="hotel-nearest-places.html" data-case="hotel-nearest-places" title="Hotel Nearest Places">hotel-nearest-places.py</a></li>
+          <li><a class="fi fi-py" href="flight-rag-chatbot.html" data-case="flight-rag-chatbot" title="Flight Invoice RAG Chatbot">flight-rag-chatbot.py</a></li>
+          <li><a class="fi fi-py" href="minecraft-llm-bot.html" data-case="minecraft-llm-bot" title="Minecraft LLM Bot">minecraft-llm-bot.py</a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+    <details class="tree-group" open>
+      <summary>portfolio</summary>
+      <ul class="tree">
+        <li><a class="fi fi-md" href="../../index.html#hero">README.md</a></li>
+        <li><a class="fi fi-md" href="../../index.html#about">about.md</a></li>
+        <li><a class="fi fi-log" href="../../index.html#experience">experience.log</a></li>
+        <li><a class="fi fi-json" href="../../index.html#skills">skills.json</a></li>
+        <li><a class="fi fi-dir" href="../../index.html#projects">projects/</a></li>
+        <li><a class="fi fi-sh" href="../../index.html#contact">contact.sh</a></li>
+      </ul>
+    </details>
+  </aside>
+  <div class="sb-backdrop" id="sbBackdrop" hidden></div>
+  <main class="editor" id="main">
+    <div class="tabs" role="navigation" aria-label="Open files">
+      <div class="tabs-row" id="tabs">
+        <a class="tab fi fi-md is-active" href="#overview">README.md</a>
+        <a class="tab fi fi-viz" href="#architecture">architecture.viz</a>
+        <a class="tab fi fi-md" href="#notes">notes.md</a>
+        <a class="tab fi fi-dir" href="#screens">screens/</a>
+        <a class="tab fi fi-json" href="#stack">stack.json</a>
+      </div>
+      <div class="crumbs" aria-hidden="true">projects <span>›</span> esprit <span>›</span> knowledge-graph <span>›</span> <b id="crumbFile">README.md</b></div>
+    </div>
+    <section class="doc doc-overview" id="overview" data-file="README.md">
+      <p class="term"><span class="t-user">aziz@worldsoft</span><span class="t-dim">:~/projects$</span> <span class="t-cmd">cat esprit/knowledge-graph/README.md</span></p>
+      <div class="case-badges">
         <span class="project-badge contrib">Université</span>
         <span class="project-badge wip">Terminé</span>
+        <span class="case-period">Sep 2024 – Jan 2025</span>
       </div>
-      <p class="hero-meta">Sep 2024 – Jan 2025</p>
-      <h1><span class="hero-icon">🧠</span>Knowledge Graph for Project Management</h1>
-      <p class="tagline">Prédiction de liens BERT + RGCN</p>
-      <div class="hero-links">
-        <a class="btn btn-secondary" href="https://github.com/benromdhaneaziz/A_knowledge_graph_system_for_Project_Management" target="_blank" rel="noopener">GitHub &#8599;</a>
+      <h1 class="case-title"><span class="case-icon" aria-hidden="true">🧠</span>Knowledge Graph for Project Management</h1>
+      <p class="case-tagline">Prédiction de liens BERT + RGCN</p>
+      <div class="case-links">
+        <a class="btn btn-run" href="https://github.com/benromdhaneaziz/A_knowledge_graph_system_for_Project_Management" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg><span>GitHub</span> &#8599;</a>
       </div>
-      <div class="metrics-strip">
-        <div class="metric-box"><b>2</b><span>Variantes de recommandation</span></div>
+      <div class="case-metrics">
+        <div class="case-metric"><b>2</b><span>Variantes de recommandation</span></div>
       </div>
-    </div>
-  </section>
-  <main class="project-body">
-    <div class="container">
-      <section class="project-section">
-        <h2>Aperçu</h2>
-        <p>Système de recommandation par graphe pour la gestion des risques projet. Le graphe de connaissances est construit à partir des standards PMI, du PMBOK 6 et 7, d'un glossaire de gestion des risques et d'études de cas réelles : les recommandations s'appuient donc sur la littérature de la discipline elle-même.</p>
-        <p>Deux moteurs de recommandation ont été construits et comparés : l'un avec des embeddings BERT et un prédicteur de liens sur mesure, l'autre combinant les embeddings BERT et un réseau convolutif de graphes relationnels (RGCN) pour enrichir le contexte structurel avant le même prédicteur.</p>
-      </section>
-      <section class="project-section">
-        <h2>Ce que ça fait</h2>
-        <ul class="highlight-list">
-          <li>Graphe de connaissances assemblé à partir des standards PMI, du PMBOK 6 &amp; 7 et d'études de cas</li>
-          <li>Embeddings BERT pour la représentation sémantique des entités du graphe</li>
-          <li>RGCN sur le graphe relationnel pour des embeddings sensibles à la structure</li>
-          <li>Tête de prédiction de liens sur mesure au cœur des recommandations</li>
-          <li>Index vectoriel Pinecone pour la recherche par similarité</li>
-          <li>GPT-4 Mini pour les questions-réponses en langage naturel sur le graphe</li>
-        </ul>
-      </section>
-      <section class="project-section">
-        <h2>Architecture</h2>
-        <div class="diagram"><pre class="mermaid">
-flowchart TD
-  A["PMI standards&lt;br/&gt;PMBOK 6 &amp; 7, case studies"] --&gt; B["Entity + relation extraction"]
-  B --&gt; C[("Knowledge graph")]
-  C --&gt; D["BERT embeddings"]
-  D --&gt; E["RGCN&lt;br/&gt;relational message passing"]
-  D --&gt; F["Link predictor&lt;br/&gt;BERT only"]
-  E --&gt; G["Link predictor&lt;br/&gt;BERT + RGCN"]
-  F --&gt; H["Recommendations"]
-  G --&gt; H
-  C --&gt; I[("Pinecone index")]
-  I --&gt; J["GPT-4 Mini Q&amp;A"]
-        </pre></div>
-        <p class="diagram-note">Diagramme établi à partir du code source réel.</p>
-      </section>
-      <section class="project-section">
-        <h2>Stack technique</h2>
-        <div class="stack-groups">
-          <div class="stack-group">
-            <h3>Machine Learning</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">PyTorch</span>
-              <span class="skill-tag">RGCN</span>
-              <span class="skill-tag">BERT</span>
-              <span class="skill-tag">Link prediction</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>IA</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">GPT-4 Mini</span>
-              <span class="skill-tag">Pinecone</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Outils</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Jupyter</span>
-              <span class="skill-tag">NetworkX</span>
-            </div>
-          </div>
+      <div class="case-intro">
+        <div class="case-summary">
+          <h2 class="section-title">Aperçu</h2>
+          <p>Système de recommandation par graphe pour la gestion des risques projet. Le graphe de connaissances est construit à partir des standards PMI, du PMBOK 6 et 7, d'un glossaire de gestion des risques et d'études de cas réelles : les recommandations s'appuient donc sur la littérature de la discipline elle-même.</p>
+          <p>Deux moteurs de recommandation ont été construits et comparés : l'un avec des embeddings BERT et un prédicteur de liens sur mesure, l'autre combinant les embeddings BERT et un réseau convolutif de graphes relationnels (RGCN) pour enrichir le contexte structurel avant le même prédicteur.</p>
         </div>
-      </section>
-      <section class="project-section">
-        <h2>Notes &amp; décisions</h2>
-        <div class="note-card">
-          <h3>Projet d'équipe</h3>
-          <p>Réalisé avec Saif Zribi, Houssem Eddine Mars et Jasser Chtourou dans le cadre d'un effort collectif.</p>
+        <aside class="case-facts">
+          <div class="fact-card"><h3>Mon rôle</h3><p>Projet d'équipe ESPRIT ; le README crédite quatre collaborateurs, moi compris. Le dépôt public est un fork du dépôt d'un coéquipier et les notebooks n'attribuent pas les cellules à des personnes, je le présente donc comme un résultat d'équipe.</p></div>
+          <div class="fact-card"><h3>Le problème</h3><p>Les connaissances en gestion des risques de projet sont dispersées dans des normes denses et des études de cas. Un chef de projet qui démarre un nouveau projet veut savoir quels risques, stratégies, résultats et KPI sont pertinents. L'équipe a transformé la littérature en graphe de connaissances et entraîné des modèles à prédire des liens, pour qu'une description de projet puisse être rapprochée de concepts de gestion des risques voisins.</p></div>
+        </aside>
+      </div>
+    </section>
+    <section class="doc" id="architecture" data-file="architecture.viz">
+      <header class="doc-head">
+        <h2 class="section-title">Architecture</h2>
+        <p class="section-subtitle">Cliquez sur un composant pour voir ce qu’il fait et pourquoi — ou lancez un parcours pour suivre une requête à travers le système.</p>
+      </header>
+      <div class="arch" data-diagram>
+        <div class="arch-toolbar" role="group" aria-label="Diagramme d’architecture"></div>
+        <div class="arch-main">
+          <div class="arch-canvas"></div>
+          <aside class="arch-inspector" aria-live="polite"></aside>
         </div>
-      </section>
-      <nav class="project-footer-nav">
-        <a class="btn btn-secondary" href="time-series-fred.html">&#8592; Time Series — Federal Reserve (FRED)</a>
-        <a class="btn btn-secondary" href="devops-project.html">DevOps Project &#8594;</a>
+        <div class="flow-controls" hidden>
+          <button type="button" data-flow="prev" aria-label="Previous step">&#9664;</button>
+          <span class="flow-count"></span>
+          <button type="button" data-flow="next" aria-label="Next step">&#9654;</button>
+          <button type="button" data-flow="play" aria-pressed="false">▶ Lecture</button>
+        </div>
+        <ol class="flow-steps" hidden></ol>
+        <div class="arch-fallback">
+          <h3>Composants</h3>
+          <dl>
+            <div><dt>PMI / PMBOK &#8212; norme PMI, PMBOK 6 et 7, glossaire, études de cas</dt><dd>La littérature dont le graphe est tiré : la norme de pratique PMI pour la gestion des risques de projet, le PMBOK 6 et 7, un glossaire de la gestion des risques et un ensemble de cas de projets historiques.</dd></div>
+            <div><dt>GPT-4o-mini &#8212; GPT-4o-mini vers JSON</dt><dd>Des prompts demandent au modèle de lire un passage ou une étude de cas et de renvoyer des nœuds (id, type, propriétés) et des relations en JSON strict. Une seconde passe enrichit les nœuds existants grâce aux mots-clés du glossaire.</dd></div>
+            <div><dt>Knowledge graph &#8212; 2 812 nœuds, 3 413 relations</dt><dd>Le graphe fusionné de final_graph.json, avec 452 types de relations distincts. Les types de nœuds comprennent Process, Risk, KPI, Strategy, Concept, Outcome, Project et Metric.</dd></div>
+            <div><dt>BERT embeddings &#8212; bert-base-uncased, vecteur CLS</dt><dd>Chaque nœud est converti en texte (id, type, nom et toutes les propriétés) et chaque relation en texte (source, type, cible et propriétés), puis vectorisé avec bert-base-uncased.</dd></div>
+            <div><dt>RGCN encoder &#8212; PyTorch Geometric</dt><dd>Un réseau de convolution de graphe relationnel à deux couches sur les 452 types de relations, avec dropout, GraphNorm et caractéristiques d'arêtes agrégées, entraîné à la prédiction de liens avec échantillonnage négatif.</dd></div>
+            <div><dt>Link predictor &#8212; MLP sur des paires de nœuds</dt><dd>Un réseau feed-forward qui prend deux embeddings de nœuds et renvoie la probabilité qu'ils soient liés. Il est utilisé sur les seuls vecteurs BERT dans le premier recommandeur et sur les embeddings RGCN dans le second.</dd></div>
+            <div><dt>Recommender &#8212; texte de projet vers nœuds classés</dt><dd>Vectorise une description de projet avec Sentence-BERT, trouve les nœuds du graphe les plus proches, note les candidats avec le prédicteur de liens et garde les meilleures stratégies, risques, résultats et KPI.</dd></div>
+            <div><dt>Groq Llama 3 &#8212; Groq, llama3-8b-8192</dt><dd>Transforme les propriétés et relations des nœuds les mieux notés en un paragraphe lisible, sans jargon de graphe.</dd></div>
+          </dl>
+          <h3>De la littérature aux recommandations</h3>
+          <ol>
+            <li><strong>Le texte part vers le LLM</strong> &#8212; Des passages de la norme PMI et du PMBOK, des entrées du glossaire et des études de cas historiques sont envoyés à GPT-4o-mini, qui répond avec des nœuds et des relations en JSON.</li>
+            <li><strong>Le graphe est assemblé</strong> &#8212; Les sorties sont fusionnées et enrichies avec les mots-clés du glossaire. Le résultat est de 2 812 nœuds et 3 413 relations sur 452 types, chaque nœud portant des propriétés comme la définition, le niveau d'impact, la stratégie d'atténuation et des mots-clés.</li>
+            <li><strong>Nœuds et relations deviennent des vecteurs</strong> &#8212; Chaque nœud et chaque relation est écrit sous forme de texte et vectorisé avec bert-base-uncased, en utilisant le vecteur CLS. Les embeddings sont sauvegardés en fichiers NumPy.</li>
+            <li><strong>Le RGCN apprend la structure</strong> &#8212; Le GCN relationnel est entraîné à la prédiction de liens sur des arêtes typées avec des couches de 64 et 32 dimensions, un dropout de 0,5, GraphNorm et de l'échantillonnage négatif : les embeddings reflètent les voisins et les types de relations.</li>
+            <li><strong>Un prédicteur note les paires</strong> &#8212; Les embeddings RGCN standardisés alimentent un MLP à cinq couches entraîné sur 2 693 paires liées et 2 693 non liées pendant 150 époques. Sur 674 plus 674 paires mises de côté, il atteint environ 80 % de précision.</li>
+            <li><strong>Une description de projet arrive</strong> &#8212; La description est vectorisée avec Sentence-BERT, les cinq nœuds les plus proches sont trouvés, et chaque nœud est noté par rapport à eux par le prédicteur avec un seuil de 0,8. Les meilleures stratégies, risques, résultats et KPI sont conservés, et Llama 3 sur Groq en rédige un court résumé.</li>
+          </ol>
+        </div>
+      </div>
+      <script type="application/json" id="diagram-data">{"nodes": [{"id": "src", "label": "PMI / PMBOK", "sub": "norme PMI, PMBOK 6 et 7, glossaire, études de cas", "kind": "data", "info": "La littérature dont le graphe est tiré : la norme de pratique PMI pour la gestion des risques de projet, le PMBOK 6 et 7, un glossaire de la gestion des risques et un ensemble de cas de projets historiques.", "layer": 0}, {"id": "extract", "label": "GPT-4o-mini", "sub": "GPT-4o-mini vers JSON", "kind": "agent", "info": "Des prompts demandent au modèle de lire un passage ou une étude de cas et de renvoyer des nœuds (id, type, propriétés) et des relations en JSON strict. Une seconde passe enrichit les nœuds existants grâce aux mots-clés du glossaire.", "layer": 1}, {"id": "kg", "label": "Knowledge graph", "sub": "2 812 nœuds, 3 413 relations", "kind": "data", "info": "Le graphe fusionné de final_graph.json, avec 452 types de relations distincts. Les types de nœuds comprennent Process, Risk, KPI, Strategy, Concept, Outcome, Project et Metric.", "layer": 2}, {"id": "bert", "label": "BERT embeddings", "sub": "bert-base-uncased, vecteur CLS", "kind": "service", "info": "Chaque nœud est converti en texte (id, type, nom et toutes les propriétés) et chaque relation en texte (source, type, cible et propriétés), puis vectorisé avec bert-base-uncased.", "layer": 3}, {"id": "rgcn", "label": "RGCN encoder", "sub": "PyTorch Geometric", "kind": "service", "info": "Un réseau de convolution de graphe relationnel à deux couches sur les 452 types de relations, avec dropout, GraphNorm et caractéristiques d'arêtes agrégées, entraîné à la prédiction de liens avec échantillonnage négatif.", "layer": 4}, {"id": "lp", "label": "Link predictor", "sub": "MLP sur des paires de nœuds", "kind": "service", "info": "Un réseau feed-forward qui prend deux embeddings de nœuds et renvoie la probabilité qu'ils soient liés. Il est utilisé sur les seuls vecteurs BERT dans le premier recommandeur et sur les embeddings RGCN dans le second.", "layer": 5}, {"id": "rec", "label": "Recommender", "sub": "texte de projet vers nœuds classés", "kind": "service", "info": "Vectorise une description de projet avec Sentence-BERT, trouve les nœuds du graphe les plus proches, note les candidats avec le prédicteur de liens et garde les meilleures stratégies, risques, résultats et KPI.", "layer": 6}, {"id": "summ", "label": "Groq Llama 3", "sub": "Groq, llama3-8b-8192", "kind": "external", "info": "Transforme les propriétés et relations des nœuds les mieux notés en un paragraphe lisible, sans jargon de graphe.", "layer": 7}], "edges": [{"from": "src", "to": "extract", "label": "passages"}, {"from": "extract", "to": "kg", "label": "nœuds + relations"}, {"from": "kg", "to": "bert", "label": "texte des nœuds et relations"}, {"from": "bert", "to": "rgcn", "label": "caractéristiques"}, {"from": "bert", "to": "lp", "label": "variante BERT seul"}, {"from": "rgcn", "to": "lp", "label": "embeddings de nœuds"}, {"from": "lp", "to": "rec", "label": "scores de liens"}, {"from": "rec", "to": "summ", "label": "meilleurs nœuds"}], "flows": [{"title": "De la littérature aux recommandations", "steps": [{"nodes": ["src", "extract"], "edges": [["src", "extract"]], "title": "Le texte part vers le LLM", "body": "Des passages de la norme PMI et du PMBOK, des entrées du glossaire et des études de cas historiques sont envoyés à GPT-4o-mini, qui répond avec des nœuds et des relations en JSON."}, {"nodes": ["extract", "kg"], "edges": [["extract", "kg"]], "title": "Le graphe est assemblé", "body": "Les sorties sont fusionnées et enrichies avec les mots-clés du glossaire. Le résultat est de 2 812 nœuds et 3 413 relations sur 452 types, chaque nœud portant des propriétés comme la définition, le niveau d'impact, la stratégie d'atténuation et des mots-clés."}, {"nodes": ["kg", "bert"], "edges": [["kg", "bert"]], "title": "Nœuds et relations deviennent des vecteurs", "body": "Chaque nœud et chaque relation est écrit sous forme de texte et vectorisé avec bert-base-uncased, en utilisant le vecteur CLS. Les embeddings sont sauvegardés en fichiers NumPy."}, {"nodes": ["bert", "rgcn"], "edges": [["bert", "rgcn"]], "title": "Le RGCN apprend la structure", "body": "Le GCN relationnel est entraîné à la prédiction de liens sur des arêtes typées avec des couches de 64 et 32 dimensions, un dropout de 0,5, GraphNorm et de l'échantillonnage négatif : les embeddings reflètent les voisins et les types de relations."}, {"nodes": ["rgcn", "lp"], "edges": [["rgcn", "lp"]], "title": "Un prédicteur note les paires", "body": "Les embeddings RGCN standardisés alimentent un MLP à cinq couches entraîné sur 2 693 paires liées et 2 693 non liées pendant 150 époques. Sur 674 plus 674 paires mises de côté, il atteint environ 80 % de précision."}, {"nodes": ["lp", "rec", "summ"], "edges": [["lp", "rec"], ["rec", "summ"]], "title": "Une description de projet arrive", "body": "La description est vectorisée avec Sentence-BERT, les cinq nœuds les plus proches sont trouvés, et chaque nœud est noté par rapport à eux par le prédicteur avec un seuil de 0,8. Les meilleures stratégies, risques, résultats et KPI sont conservés, et Llama 3 sur Groq en rédige un court résumé."}]}], "ui": {"explore": "Explorer", "play": "▶ Lecture", "pause": "❚❚ Pause", "step": "Étape", "of": "sur", "receives": "Reçoit de", "sends": "Envoie à", "involved": "Composants impliqués", "inspector": "Inspecteur", "hint": "Cliquez sur un composant du diagramme pour voir ce qu’il fait, pourquoi il est conçu ainsi et avec quoi il communique.", "diagramLabel": "Diagramme d’architecture", "components": "Composants", "flows": "Parcours de requêtes", "kinds": {"client": "Client", "gateway": "Passerelle", "service": "Service", "agent": "IA / agent", "data": "Stockage", "external": "Service externe", "infra": "Infrastructure"}}}</script>
+    </section>
+    <section class="doc" id="notes" data-file="notes.md">
+      <header class="doc-head">
+        <h2 class="section-title">Notes d’ingénierie</h2>
+        <p class="section-subtitle">Comment ça marche, les choix derrière, et ce qui en est sorti.</p>
+      </header>
+      <div class="notes">
+        <section class="note-section">
+          <h3>Comment ça marche</h3>
+          <ul class="bullet-list"><li>Construction du graphe : le texte de la norme de pratique PMI, du PMBOK 6 et 7, d'un glossaire des risques et de cas historiques est nettoyé, puis des prompts GPT-4o-mini transforment les passages en nœuds et relations JSON avec des propriétés riches. Le graphe final compte 2 812 nœuds, 3 413 relations et 452 types de relations.</li><li>Caractéristiques : chaque nœud et chaque relation est sérialisé en texte (id, type, nom, propriétés) et vectorisé avec bert-base-uncased en utilisant le vecteur CLS.</li><li>Recommandeur un, BERT avec un prédicteur de liens : un MLP sur les embeddings BERT concaténés des nœuds Risk et Strategy, entraîné sur 44 paires liées et 44 non liées. Sur 18 paires mises de côté, il obtient 72,2 % de précision et 0,877 d'AUC ROC.</li><li>Recommandeur deux, BERT plus RGCN : un GCN relationnel avec caractéristiques d'arêtes apprend des embeddings sensibles à la structure, puis un MLP à cinq couches prédit les liens à partir d'eux. Sur 674 paires liées et 674 non liées mises de côté, il atteint environ 80 % de précision.</li><li>Produire une recommandation : une description de projet est vectorisée avec Sentence-BERT, rapprochée des cinq nœuds les plus proches, étendue par le prédicteur de liens (seuil 0,8) en stratégies, risques, résultats et KPI, puis résumée par Llama 3 sur Groq.</li></ul>
+        </section>
+        <section class="note-section">
+          <h3>Ce que ça fait</h3>
+          <ul class="bullet-list"><li>Graphe de connaissances assemblé à partir des standards PMI, du PMBOK 6 &amp; 7 et d'études de cas</li><li>Embeddings BERT pour la représentation sémantique des entités du graphe</li><li>RGCN sur le graphe relationnel pour des embeddings sensibles à la structure</li><li>Tête de prédiction de liens sur mesure au cœur des recommandations</li><li>Index vectoriel Pinecone pour la recherche par similarité</li><li>GPT-4 Mini pour les questions-réponses en langage naturel sur le graphe</li></ul>
+        </section>
+        <section class="note-section">
+          <h3>Décisions clés</h3>
+          <div class="card-grid">
+            <article class="note-card"><span class="note-id">D01</span><h4>Un encodeur sensible aux relations</h4><p>Avec 452 types de relations, un GCN simple les ferait se confondre. Le RGCN garde un jeu de poids par type de relation et ajoute des caractéristiques d'arêtes agrégées, avec un dropout relevé à 0,5 et GraphNorm contre le surapprentissage, comme le note un commentaire du code.</p></article>
+            <article class="note-card"><span class="note-id">D02</span><h4>Un prédicteur de liens appris, pas seulement une similarité</h4><p>Noter les paires par le produit scalaire des embeddings RGCN donnait 72,3 % de précision sur ses arêtes mises de côté. Une tête MLP dédiée sur les embeddings standardisés a atteint environ 80 % sur son propre jeu mis de côté, cette seconde étape est donc devenue le modèle final.</p></article>
+            <article class="note-card"><span class="note-id">D03</span><h4>Des propriétés riches rendent les réponses explicables</h4><p>Les nœuds portent des définitions, un niveau d'impact, une probabilité, une stratégie d'atténuation, des parties prenantes, des mots-clés et plus. Ces propriétés alimentent à la fois le texte BERT et le prompt final : une recommandation peut ainsi être présentée avec sa description plutôt qu'un simple identifiant.</p></article>
+          </div>
+        </section>
+        <section class="note-section">
+          <h3>Difficultés</h3>
+          <div class="card-grid">
+            <article class="note-card is-challenge"><span class="note-id">C01</span><h4>Très peu de liens Risque vers Stratégie étiquetés</h4><p>Il n'existe que 44 arêtes Risque vers Stratégie : ce découpage n'a que 18 paires de test, et plusieurs premières expériences, dont un premier RGCN et un mélange GAT et GraphSAGE, restaient proches du hasard, autour de 49 à 51 %. Entraîner sur tous les types d'arêtes (2 693 paires positives d'entraînement) et filtrer les candidats par type de nœud au moment de la recommandation a donné une évaluation plus large et plus stable.</p></article>
+          </div>
+        </section>
+        <section class="note-section">
+          <h3>Résultats</h3>
+          <ul class="bullet-list check-list"><li>Un graphe de connaissances de 2 812 nœuds, 3 413 relations et 452 types de relations, construit à partir de textes PMI, PMBOK et d'études de cas.</li><li>Deux recommandeurs comparés : BERT avec un prédicteur de liens a atteint 72,2 % sur seulement 18 paires mises de côté, tandis que BERT plus RGCN a atteint environ 80 % sur 1 348 paires mises de côté.</li><li>Un notebook de bout en bout qui transforme une description de projet en texte libre en stratégies, risques, résultats et KPI recommandés, avec un résumé lisible.</li></ul>
+        </section>
+      </div>
+    </section>
+    <section class="doc" id="screens" data-file="screens/">
+      <header class="doc-head">
+        <h2 class="section-title">Captures</h2>
+        <p class="section-subtitle">Rendus réels du projet. Chaque légende précise ce que montre l’image et comment elle a été produite.</p>
+      </header>
+      <div class="shots">
+        <figure class="shot">
+          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>knowledge-graph-1.png</span></div>
+          <button type="button" data-zoom="Figure stockée dans le notebook Graph_Embedding du projet : les embeddings des nœuds du graphe de connaissances projetés en deux dimensions par ACP, avec un échantillon aléatoire de nœuds étiquetés."><img src="../../assets/screenshots/knowledge-graph-1.png" alt="Figure stockée dans le notebook Graph_Embedding du projet : les embeddings des nœuds du graphe de connaissances projetés en deux dimensions par ACP, avec un échantillon aléatoire de nœuds étiquetés." loading="lazy" width="1197" height="748" /></button>
+          <figcaption><span class="shot-kind">plot</span>Figure stockée dans le notebook Graph_Embedding du projet : les embeddings des nœuds du graphe de connaissances projetés en deux dimensions par ACP, avec un échantillon aléatoire de nœuds étiquetés.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="doc" id="stack" data-file="stack.json">
+      <header class="doc-head">
+        <h2 class="section-title">Stack technique</h2>
+        <p class="section-subtitle">Bibliothèques, services et outils, regroupés par couche.</p>
+      </header>
+      <div class="code-window">
+        <div class="code-bar"><span class="fi fi-json">stack.json</span><span class="code-meta">JSON &#183; UTF-8</span></div>
+        <div class="code">
+          <div class="ln"><span class="lc"><span class="tk-p">{</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Machine Learning"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"PyTorch"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"RGCN"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"BERT"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Link prediction"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"IA"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"GPT-4 Mini"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Pinecone"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Outils"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Jupyter"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"NetworkX"</span><span class="tk-p">]</span></span></div>
+          <div class="ln"><span class="lc"><span class="tk-p">}</span></span></div>
+        </div>
+      </div>
+    </section>
+    <footer class="doc-end">
+      <nav class="case-nav">
+        <a href="time-series-fred.html"><small>&#8592; fichier précédent &#183; time-series-fred.r</small><strong>Time Series — Federal Reserve (FRED)</strong></a>
+        <a class="next" href="devops-project.html"><small>fichier suivant &#183; devops-project.java &#8594;</small><strong>DevOps Project</strong></a>
       </nav>
-    </div>
-  </main>
-  <footer class="footer">
-    <div class="container">
+      <p class="eof">-- EOF --</p>
       <p>Conçu &amp; développé par <strong>Mohamed Aziz Ben Romdhane</strong> &middot; <span id="footerYear">2026</span></p>
-      <div class="footer-links">
-        <a href="../../index.html">Portfolio</a>
-        <a href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:Benromdhane.Aziz@esprit.tn">Email</a>
-      </div>
+    </footer>
+  </main>
+  <footer class="statusbar">
+    <div class="sbar-left">
+      <span class="sbar-item sbar-branch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>main</span>
+      <span class="sbar-item">Université</span>
+      <span class="sbar-item sbar-hide-sm">Terminé</span>
+    </div>
+    <div class="sbar-right">
+      <span class="sbar-item sbar-hide-sm" id="sbarFile">README.md</span>
+      <span class="sbar-item">FR</span>
+      <span class="sbar-item sbar-hide-sm">UTF-8</span>
     </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-  <script src="../../projects/project.js"></script>
+  <div class="palette" id="palette" hidden>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-input">
+        <span aria-hidden="true">&gt;</span>
+        <input type="text" id="paletteInput" placeholder="Tapez une commande ou cherchez…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" />
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+    </div>
+  </div>
+  <dialog class="lightbox" id="lightbox">
+    <button type="button" class="lightbox-close" aria-label="Fermer">&#10005;</button>
+    <img src="" alt="" />
+    <p></p>
+  </dialog>
+  <script defer src="../../ide.js"></script>
+  <script defer src="../../projects/diagram.js"></script>
+  <script defer src="../../projects/project.js"></script>
 </body>
 </html>

@@ -4,15 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>eSchool — Système de gestion scolaire | Mohamed Aziz Ben Romdhane</title>
-  <meta name="description" content="Une application web de gestion scolaire couvrant l'administration quotidienne d'un établissement : élèves, présences, devoirs, notes, examens en ligne avec banque de questions et e" />
+  <meta name="description" content="Une application web de gestion scolaire couvrant l&#x27;administration quotidienne d&#x27;un établissement : élèves, présences, devoirs, notes, examens en ligne avec banque de questions et e" />
   <link rel="canonical" href="https://benromdhaneaziz-github-io.vercel.app/projects/fr/eschool.html" />
   <link rel="alternate" hreflang="en" href="https://benromdhaneaziz-github-io.vercel.app/projects/eschool.html" />
   <link rel="alternate" hreflang="fr" href="https://benromdhaneaziz-github-io.vercel.app/projects/fr/eschool.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="eSchool — Système de gestion scolaire" />
-  <meta property="og:description" content="Une application web de gestion scolaire couvrant l'administration quotidienne d'un établissement : élèves, présences, devoirs, notes, examens en ligne avec banque de questions et e" />
+  <meta property="og:description" content="Une application web de gestion scolaire couvrant l&#x27;administration quotidienne d&#x27;un établissement : élèves, présences, devoirs, notes, examens en ligne avec banque de questions et e" />
   <meta property="og:url" content="https://benromdhaneaziz-github-io.vercel.app/projects/fr/eschool.html" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/94076528?v=4" />
+  <meta name="theme-color" content="#0a0b10" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='.5' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='32' font-weight='800' fill='%23fff' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
@@ -24,115 +25,269 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
   <link rel="stylesheet" href="../../projects/project.css" />
 </head>
 <body>
-  <header class="navbar page-nav">
-    <div class="nav-container">
-      <a href="../../index.html#projects" class="back-link">&#8592; Tous les projets</a>
-      <nav>
-        <a href="../../index.html" class="nav-logo">AZ.</a>
-        <div class="lang-switch" role="group" aria-label="Language / Langue">
-          <a class="lang-btn" href="../eschool.html" hreflang="en">EN</a>
-          <a class="lang-btn active" href="eschool.html" hreflang="fr">FR</a>
-        </div>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-        </button>
-      </nav>
+  <script>
+    try {
+      if (localStorage.getItem('theme') !== 'light') document.body.classList.add('dark');
+      if (localStorage.getItem('explorer') === 'closed') document.body.classList.add('sb-collapsed');
+    } catch (e) { document.body.classList.add('dark'); }
+  </script>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="titlebar">
+    <div class="tb-left">
+      <span class="tb-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button type="button" class="tb-icon tb-menu" id="hamburger" aria-label="Toggle explorer" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="../../index.html" class="tb-brand" data-home>aziz<span>@</span>worldsoft<span class="tb-brand-path">: ~/portfolio/projects/esprit</span></a>
+    </div>
+    <button type="button" class="tb-search" id="paletteOpen" aria-haspopup="dialog" aria-controls="palette">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="tb-search-label">Rechercher projets, sections, commandes…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="tb-right">
+      <a href="../../assets/cv/Mohamed_Aziz_Ben_Romdhane_CV_FR.pdf" class="tb-cv cv-link" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>CV</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <a class="lang-btn" href="../eschool.html" hreflang="en">EN</a>
+        <a class="lang-btn active" href="eschool.html" hreflang="fr">FR</a>
+      </div>
+      <button type="button" class="tb-icon theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
     </div>
   </header>
-  <section class="project-hero">
-    <div class="container">
-      <div class="hero-badges">
+  <nav class="activitybar" aria-label="Workspace">
+    <button type="button" class="ab-btn is-active" id="explorerToggle" aria-label="Toggle explorer" aria-pressed="true" data-tip="Explorer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg>
+    </button>
+    <button type="button" class="ab-btn" data-action="palette" aria-label="Search" data-tip="Search  Ctrl K">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <a class="ab-btn" href="../../index.html#projects" aria-label="Portfolio" data-tip="projects/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </a>
+    <a class="ab-btn" href="https://github.com/benromdhaneaziz/eSchool" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+    </a>
+    <span class="ab-spacer"></span>
+    <a class="ab-btn ab-avatar" href="../../index.html#about" aria-label="Mohamed Aziz Ben Romdhane" data-tip="about.md">
+      <img src="https://avatars.githubusercontent.com/u/94076528?v=4" alt="" width="28" height="28" />
+    </a>
+  </nav>
+  <aside class="sidebar" id="sidebar" aria-label="Explorer">
+    <div class="sb-title">Explorateur</div>
+    <details class="tree-group" open>
+      <summary>eschool</summary>
+      <ul class="tree" id="navLinks">
+        <li><a href="#overview" class="fi fi-md">README.md</a></li>
+        <li><a href="#architecture" class="fi fi-viz">architecture.viz</a></li>
+        <li><a href="#notes" class="fi fi-md">notes.md</a></li>
+        <li><a href="#stack" class="fi fi-json">stack.json</a></li>
+      </ul>
+    </details>
+    <details class="tree-group" open>
+      <summary>case-studies</summary>
+      <ul class="tree">
+        <li><details class="tree-dir" open><summary class="fi fi-folder">worldsoft</summary><ul>
+          <li><a class="fi fi-py" href="curvatrip.html" data-case="curvatrip" title="CurvaTrip">curvatrip.py</a></li>
+          <li><a class="fi fi-py" href="hotel-contract-saas.html" data-case="hotel-contract-saas" title="Hotel Contract SaaS">hotel-contract-saas.py</a></li>
+          <li><a class="fi fi-py" href="travel-crm.html" data-case="travel-crm" title="Travel CRM &amp; Analytics Platform">travel-crm.py</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">internships</summary><ul>
+          <li><a class="fi fi-cs" href="pharmareport.html" data-case="pharmareport" title="PharmaReport">pharmareport.cs</a></li>
+          <li><a class="fi fi-cs" href="dotnet-core-training.html" data-case="dotnet-core-training" title=".NET Core Training Project">dotnet-core-training.cs</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">esprit</summary><ul>
+          <li><a class="fi fi-py" href="bvmt-analytics.html" data-case="bvmt-analytics" title="BVMT Analytics Platform">bvmt-analytics.py</a></li>
+          <li><a class="fi fi-py" href="anomaly-detection.html" data-case="anomaly-detection" title="Anomaly &amp; Intrusion Detection">anomaly-detection.py</a></li>
+          <li><a class="fi fi-r" href="time-series-fred.html" data-case="time-series-fred" title="Time Series — Federal Reserve (FRED)">time-series-fred.r</a></li>
+          <li><a class="fi fi-py" href="knowledge-graph.html" data-case="knowledge-graph" title="Knowledge Graph for Project Management">knowledge-graph.py</a></li>
+          <li><a class="fi fi-java" href="devops-project.html" data-case="devops-project" title="DevOps Project">devops-project.java</a></li>
+          <li><a class="fi fi-cpp" href="smart-real-estate.html" data-case="smart-real-estate" title="Smart Real Estate Agency">smart-real-estate.cpp</a></li>
+          <li><a class="fi fi-php" href="pidev.html" data-case="pidev" title="PiDev Full-Stack Web App">pidev.php</a></li>
+          <li><a aria-current="page" class="fi fi-php active" href="eschool.html" data-case="eschool" title="eSchool">eschool.php</a></li>
+          <li><a class="fi fi-java" href="javafx-sustainable.html" data-case="javafx-sustainable" title="Sustainable Development App">javafx-sustainable.java</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">personal</summary><ul>
+          <li><a class="fi fi-py" href="simple-api-logger.html" data-case="simple-api-logger" title="Simple API Logger">simple-api-logger.py</a></li>
+          <li><a class="fi fi-py" href="hotel-nearest-places.html" data-case="hotel-nearest-places" title="Hotel Nearest Places">hotel-nearest-places.py</a></li>
+          <li><a class="fi fi-py" href="flight-rag-chatbot.html" data-case="flight-rag-chatbot" title="Flight Invoice RAG Chatbot">flight-rag-chatbot.py</a></li>
+          <li><a class="fi fi-py" href="minecraft-llm-bot.html" data-case="minecraft-llm-bot" title="Minecraft LLM Bot">minecraft-llm-bot.py</a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+    <details class="tree-group" open>
+      <summary>portfolio</summary>
+      <ul class="tree">
+        <li><a class="fi fi-md" href="../../index.html#hero">README.md</a></li>
+        <li><a class="fi fi-md" href="../../index.html#about">about.md</a></li>
+        <li><a class="fi fi-log" href="../../index.html#experience">experience.log</a></li>
+        <li><a class="fi fi-json" href="../../index.html#skills">skills.json</a></li>
+        <li><a class="fi fi-dir" href="../../index.html#projects">projects/</a></li>
+        <li><a class="fi fi-sh" href="../../index.html#contact">contact.sh</a></li>
+      </ul>
+    </details>
+  </aside>
+  <div class="sb-backdrop" id="sbBackdrop" hidden></div>
+  <main class="editor" id="main">
+    <div class="tabs" role="navigation" aria-label="Open files">
+      <div class="tabs-row" id="tabs">
+        <a class="tab fi fi-md is-active" href="#overview">README.md</a>
+        <a class="tab fi fi-viz" href="#architecture">architecture.viz</a>
+        <a class="tab fi fi-md" href="#notes">notes.md</a>
+        <a class="tab fi fi-json" href="#stack">stack.json</a>
+      </div>
+      <div class="crumbs" aria-hidden="true">projects <span>›</span> esprit <span>›</span> eschool <span>›</span> <b id="crumbFile">README.md</b></div>
+    </div>
+    <section class="doc doc-overview" id="overview" data-file="README.md">
+      <p class="term"><span class="t-user">aziz@worldsoft</span><span class="t-dim">:~/projects$</span> <span class="t-cmd">cat esprit/eschool/README.md</span></p>
+      <div class="case-badges">
         <span class="project-badge contrib">Université</span>
         <span class="project-badge wip">Terminé</span>
+        <span class="case-period">2021</span>
       </div>
-      <p class="hero-meta">2021</p>
-      <h1><span class="hero-icon">🏫</span>eSchool</h1>
-      <p class="tagline">Système de gestion scolaire</p>
-      <div class="hero-links">
-        <a class="btn btn-secondary" href="https://github.com/benromdhaneaziz/eSchool" target="_blank" rel="noopener">GitHub &#8599;</a>
-        <a class="btn btn-secondary" href="https://github.com/benromdhaneaziz/gestion-de-cours" target="_blank" rel="noopener">v2 — gestion-de-cours &#8599;</a>
+      <h1 class="case-title"><span class="case-icon" aria-hidden="true">🏫</span>eSchool</h1>
+      <p class="case-tagline">Système de gestion scolaire</p>
+      <div class="case-links">
+        <a class="btn btn-run" href="https://github.com/benromdhaneaziz/eSchool" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg><span>GitHub</span> &#8599;</a>
+        <a class="btn btn-ghost" href="https://github.com/benromdhaneaziz/gestion-de-cours" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg><span>v2 — gestion-de-cours</span> &#8599;</a>
       </div>
-    </div>
-  </section>
-  <main class="project-body">
-    <div class="container">
-      <section class="project-section">
-        <h2>Aperçu</h2>
-        <p>Une application web de gestion scolaire couvrant l'administration quotidienne d'un établissement : élèves, présences, devoirs, notes, examens en ligne avec banque de questions et emplois du temps.</p>
-        <p>Le backend repose sur du CRUD PHP écrit à la main au-dessus de MySQL ; l'interface s'appuie sur le kit de tableau de bord open-source Stream (Bootstrap 4) plutôt que sur un style créé de zéro.</p>
-      </section>
-      <section class="project-section">
-        <h2>Ce que ça fait</h2>
-        <ul class="highlight-list">
-          <li>Dossiers élèves et gestion des classes</li>
-          <li>Suivi des présences et attribution des devoirs</li>
-          <li>Gestion des notes et des bulletins</li>
-          <li>Examens en ligne avec banque de questions réutilisable</li>
-          <li>Gestion des emplois du temps</li>
-          <li>CRUD PHP sur MySQL</li>
-        </ul>
-      </section>
-      <section class="project-section">
-        <h2>Architecture</h2>
-        <div class="diagram"><pre class="mermaid">
-flowchart LR
-  A["Browser"] --&gt; B["PHP pages"]
-  B --&gt; C["CRUD layer"]
-  C --&gt; D[("MySQL")]
-  B --&gt; E["Modules&lt;br/&gt;students / attendance / marks"]
-  E --&gt; F["Exams + question bank"]
-        </pre></div>
-        <p class="diagram-note">Diagramme établi à partir du code source réel.</p>
-      </section>
-      <section class="project-section">
-        <h2>Stack technique</h2>
-        <div class="stack-groups">
-          <div class="stack-group">
-            <h3>Backend</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">PHP</span>
-              <span class="skill-tag">MySQL</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Frontend</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Bootstrap 4</span>
-              <span class="skill-tag">HTML</span>
-              <span class="skill-tag">JavaScript</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Base</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Stream dashboard UI kit (MIT)</span>
-            </div>
-          </div>
+      <div class="case-intro">
+        <div class="case-summary">
+          <h2 class="section-title">Aperçu</h2>
+          <p>Une application web de gestion scolaire couvrant l'administration quotidienne d'un établissement : élèves, présences, devoirs, notes, examens en ligne avec banque de questions et emplois du temps.</p>
+          <p>Le backend repose sur du CRUD PHP écrit à la main au-dessus de MySQL ; l'interface s'appuie sur le kit de tableau de bord open-source Stream (Bootstrap 4) plutôt que sur un style créé de zéro.</p>
         </div>
-      </section>
-      <nav class="project-footer-nav">
-        <a class="btn btn-secondary" href="pidev.html">&#8592; PiDev Full-Stack Web App</a>
-        <a class="btn btn-secondary" href="pharmareport.html">PharmaReport &#8594;</a>
-      </nav>
-    </div>
-  </main>
-  <footer class="footer">
-    <div class="container">
-      <p>Conçu &amp; développé par <strong>Mohamed Aziz Ben Romdhane</strong> &middot; <span id="footerYear">2026</span></p>
-      <div class="footer-links">
-        <a href="../../index.html">Portfolio</a>
-        <a href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:Benromdhane.Aziz@esprit.tn">Email</a>
+        <aside class="case-facts">
+          <div class="fact-card"><h3>Mon rôle</h3><p>Projet universitaire de 2021. Le commit unique du dépôt est sous mon compte : j'ai adapté le kit de tableau de bord Stream en eSchool et écrit le code PHP et MySQL derrière le module d'exercices.</p></div>
+          <div class="fact-card"><h3>Le problème</h3><p>L'administration quotidienne d'une école couvre les élèves, les présences, les devoirs, les notes, les examens et les emplois du temps, et les enseignants doivent aussi distribuer du contenu de cours. Le projet construit le tableau de bord correspondant sur un kit d'interface existant et implémente un module de bout en bout : la gestion des fichiers d'exercices par cours.</p></div>
+        </aside>
       </div>
+    </section>
+    <section class="doc" id="architecture" data-file="architecture.viz">
+      <header class="doc-head">
+        <h2 class="section-title">Architecture</h2>
+        <p class="section-subtitle">Cliquez sur un composant pour voir ce qu’il fait et pourquoi — ou lancez un parcours pour suivre une requête à travers le système.</p>
+      </header>
+      <div class="arch" data-diagram>
+        <div class="arch-toolbar" role="group" aria-label="Diagramme d’architecture"></div>
+        <div class="arch-main">
+          <div class="arch-canvas"></div>
+          <aside class="arch-inspector" aria-live="polite"></aside>
+        </div>
+        <div class="flow-controls" hidden>
+          <button type="button" data-flow="prev" aria-label="Previous step">&#9664;</button>
+          <span class="flow-count"></span>
+          <button type="button" data-flow="next" aria-label="Next step">&#9654;</button>
+          <button type="button" data-flow="play" aria-pressed="false">▶ Lecture</button>
+        </div>
+        <ol class="flow-steps" hidden></ol>
+        <div class="arch-fallback">
+          <h3>Composants</h3>
+          <dl>
+            <div><dt>Browser &#8212; tableau de bord et formulaires modaux</dt><dd>Un enseignant ou un administrateur travaille depuis le tableau de bord eSchool : formulaires modaux pour ajouter, afficher, modifier et supprimer des exercices, vue en tableau et panneau de notifications.</dd></div>
+            <div><dt>Stream UI kit pages &#8212; gabarits statiques Bootstrap 4</dt><dd>Le kit de tableau de bord open source Stream fournit la mise en page et les pages statiques pour les élèves, les présences, les devoirs, les notes, les examens en ligne, la banque de questions et les emplois du temps.</dd></div>
+            <div><dt>PHP pages &#8212; index, read, readd, del, data</dt><dd>Du PHP écrit à la main : index.php gère l'ajout, la modification et la suppression depuis ses modales, read.php liste les exercices, readd.php et search.php en affichent un par identifiant, del.php supprime, et data.php renvoie le nombre de notifications.</dd></div>
+            <div><dt>Uploads folder &#8212; ./images</dt><dd>L'endroit où sont stockés les PDF d'exercices téléversés. La base ne conserve que le nom du fichier.</dd></div>
+            <div><dt>MySQL bb_cours &#8212; cours, exercice, retour_exercice</dt><dd>La base avec laquelle les pages PHP dialoguent en local : les exercices avec le nom de leur PDF, leur type et leur nom de cours, et la table des exercices rendus derrière le compteur de notifications.</dd></div>
+          </dl>
+          <h3>Ajouter un exercice</h3>
+          <ol>
+            <li><strong>La modale d'ajout est soumise</strong> &#8212; Sur le tableau de bord, l'enseignant choisit un PDF, un type (programmation, comptabilité, technologie ou langues) et un nom de cours comme HTML, PHP ou English, puis envoie le formulaire multipart à index.php.</li>
+            <li><strong>Le fichier est stocké</strong> &#8212; move_uploaded_file copie le PDF téléversé dans le dossier images sous son nom d'origine.</li>
+            <li><strong>La ligne est insérée</strong> &#8212; Un INSERT ajoute le nom du fichier, le type et le nom du cours à la table exercice de la base bb_cours.</li>
+            <li><strong>La liste l'affiche</strong> &#8212; Le bouton tableau envoie vers read.php, qui liste chaque exercice avec son PDF, son type, son nom de cours et les opérations de modification et de suppression. Le tableau de bord rafraîchit aussi son compteur de notifications depuis data.php.</li>
+          </ol>
+        </div>
+      </div>
+      <script type="application/json" id="diagram-data">{"nodes": [{"id": "browser", "label": "Browser", "sub": "tableau de bord et formulaires modaux", "kind": "client", "info": "Un enseignant ou un administrateur travaille depuis le tableau de bord eSchool : formulaires modaux pour ajouter, afficher, modifier et supprimer des exercices, vue en tableau et panneau de notifications.", "layer": 0}, {"id": "kit", "label": "Stream UI kit pages", "sub": "gabarits statiques Bootstrap 4", "kind": "service", "info": "Le kit de tableau de bord open source Stream fournit la mise en page et les pages statiques pour les élèves, les présences, les devoirs, les notes, les examens en ligne, la banque de questions et les emplois du temps.", "layer": 1}, {"id": "pages", "label": "PHP pages", "sub": "index, read, readd, del, data", "kind": "service", "info": "Du PHP écrit à la main : index.php gère l'ajout, la modification et la suppression depuis ses modales, read.php liste les exercices, readd.php et search.php en affichent un par identifiant, del.php supprime, et data.php renvoie le nombre de notifications.", "layer": 1}, {"id": "files", "label": "Uploads folder", "sub": "./images", "kind": "data", "info": "L'endroit où sont stockés les PDF d'exercices téléversés. La base ne conserve que le nom du fichier.", "layer": 2}, {"id": "mysql", "label": "MySQL bb_cours", "sub": "cours, exercice, retour_exercice", "kind": "data", "info": "La base avec laquelle les pages PHP dialoguent en local : les exercices avec le nom de leur PDF, leur type et leur nom de cours, et la table des exercices rendus derrière le compteur de notifications.", "layer": 2}], "edges": [{"from": "browser", "to": "kit", "label": "pages statiques"}, {"from": "browser", "to": "pages", "label": "formulaires, téléversements"}, {"from": "pages", "to": "files", "label": "move_uploaded_file"}, {"from": "pages", "to": "mysql", "label": "mysqli / PDO"}, {"from": "pages", "to": "browser", "label": "HTML"}], "flows": [{"title": "Ajouter un exercice", "steps": [{"nodes": ["browser", "pages"], "edges": [["browser", "pages"]], "title": "La modale d'ajout est soumise", "body": "Sur le tableau de bord, l'enseignant choisit un PDF, un type (programmation, comptabilité, technologie ou langues) et un nom de cours comme HTML, PHP ou English, puis envoie le formulaire multipart à index.php."}, {"nodes": ["pages", "files"], "edges": [["pages", "files"]], "title": "Le fichier est stocké", "body": "move_uploaded_file copie le PDF téléversé dans le dossier images sous son nom d'origine."}, {"nodes": ["pages", "mysql"], "edges": [["pages", "mysql"]], "title": "La ligne est insérée", "body": "Un INSERT ajoute le nom du fichier, le type et le nom du cours à la table exercice de la base bb_cours."}, {"nodes": ["pages", "browser"], "edges": [["pages", "browser"]], "title": "La liste l'affiche", "body": "Le bouton tableau envoie vers read.php, qui liste chaque exercice avec son PDF, son type, son nom de cours et les opérations de modification et de suppression. Le tableau de bord rafraîchit aussi son compteur de notifications depuis data.php."}]}], "ui": {"explore": "Explorer", "play": "▶ Lecture", "pause": "❚❚ Pause", "step": "Étape", "of": "sur", "receives": "Reçoit de", "sends": "Envoie à", "involved": "Composants impliqués", "inspector": "Inspecteur", "hint": "Cliquez sur un composant du diagramme pour voir ce qu’il fait, pourquoi il est conçu ainsi et avec quoi il communique.", "diagramLabel": "Diagramme d’architecture", "components": "Composants", "flows": "Parcours de requêtes", "kinds": {"client": "Client", "gateway": "Passerelle", "service": "Service", "agent": "IA / agent", "data": "Stockage", "external": "Service externe", "infra": "Infrastructure"}}}</script>
+    </section>
+    <section class="doc" id="notes" data-file="notes.md">
+      <header class="doc-head">
+        <h2 class="section-title">Notes d’ingénierie</h2>
+        <p class="section-subtitle">Comment ça marche, les choix derrière, et ce qui en est sorti.</p>
+      </header>
+      <div class="notes">
+        <section class="note-section">
+          <h3>Comment ça marche</h3>
+          <ul class="bullet-list"><li>L'interface est le kit de tableau de bord open source Stream (Bootstrap 4, licence MIT), dont les pages statiques couvrent les élèves, les présences, les devoirs, les notes, les examens en ligne, la banque de questions et les emplois du temps, rebaptisé eSchool.</li><li>Le côté serveur est du PHP pur sur une base MySQL nommée bb_cours, avec des connexions mysqli et PDO vers localhost.</li><li>Le module d'exercices d'index.php ajoute un exercice (téléversement d'un PDF, un type parmi programmation, comptabilité, technologie et langues, et un nom de cours), le modifie, le supprime par identifiant ou l'affiche.</li><li>read.php liste les exercices dans un tableau stylé avec des opérations de modification et de suppression, readd.php et search.php affichent un enregistrement par identifiant, et le tableau de bord interroge data.php pour le nombre d'exercices rendus derrière ses notifications.</li></ul>
+        </section>
+        <section class="note-section">
+          <h3>Ce que ça fait</h3>
+          <ul class="bullet-list"><li>Dossiers élèves et gestion des classes</li><li>Suivi des présences et attribution des devoirs</li><li>Gestion des notes et des bulletins</li><li>Examens en ligne avec banque de questions réutilisable</li><li>Gestion des emplois du temps</li><li>CRUD PHP sur MySQL</li></ul>
+        </section>
+        <section class="note-section">
+          <h3>Décisions clés</h3>
+          <div class="card-grid">
+            <article class="note-card"><span class="note-id">D01</span><h4>Partir d'un kit d'interface open source</h4><p>La mise en page, les composants et les pages statiques viennent du kit Stream sous licence MIT. L'effort porte sur le branchement de PHP et MySQL derrière les pages plutôt que sur la conception d'un tableau de bord de zéro.</p></article>
+            <article class="note-card"><span class="note-id">D02</span><h4>Fichiers sur disque, noms en base</h4><p>Les PDF téléversés sont déplacés dans un dossier images et seul leur nom est stocké dans la table exercice, ce qui garde la table légère et permet à une page d'afficher un fichier directement à partir de son nom.</p></article>
+            <article class="note-card"><span class="note-id">D03</span><h4>Une petite page par opération</h4><p>Lister, afficher, rechercher et supprimer ont chacun leur fichier PHP, sans framework ni routeur. Pour un projet de cours, cela garde chaque opération lisible isolément.</p></article>
+          </div>
+        </section>
+        <section class="note-section">
+          <h3>Résultats</h3>
+          <ul class="bullet-list check-list"><li>Un tableau de bord eSchool personnalisé dans lequel on peut ajouter, lister, afficher, modifier et supprimer des PDF d'exercices par type et par cours, adossé à une base MySQL.</li><li>Un compteur de notifications qui lit en AJAX le nombre d'exercices rendus depuis la base de données.</li></ul>
+        </section>
+      </div>
+    </section>
+    <section class="doc" id="stack" data-file="stack.json">
+      <header class="doc-head">
+        <h2 class="section-title">Stack technique</h2>
+        <p class="section-subtitle">Bibliothèques, services et outils, regroupés par couche.</p>
+      </header>
+      <div class="code-window">
+        <div class="code-bar"><span class="fi fi-json">stack.json</span><span class="code-meta">JSON &#183; UTF-8</span></div>
+        <div class="code">
+          <div class="ln"><span class="lc"><span class="tk-p">{</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Backend"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"PHP"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"MySQL"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Frontend"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Bootstrap 4"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"HTML"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"JavaScript"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Base"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Stream dashboard UI kit (MIT)"</span><span class="tk-p">]</span></span></div>
+          <div class="ln"><span class="lc"><span class="tk-p">}</span></span></div>
+        </div>
+      </div>
+    </section>
+    <footer class="doc-end">
+      <nav class="case-nav">
+        <a href="pidev.html"><small>&#8592; fichier précédent &#183; pidev.php</small><strong>PiDev Full-Stack Web App</strong></a>
+        <a class="next" href="pharmareport.html"><small>fichier suivant &#183; pharmareport.cs &#8594;</small><strong>PharmaReport</strong></a>
+      </nav>
+      <p class="eof">-- EOF --</p>
+      <p>Conçu &amp; développé par <strong>Mohamed Aziz Ben Romdhane</strong> &middot; <span id="footerYear">2026</span></p>
+    </footer>
+  </main>
+  <footer class="statusbar">
+    <div class="sbar-left">
+      <span class="sbar-item sbar-branch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>main</span>
+      <span class="sbar-item">Université</span>
+      <span class="sbar-item sbar-hide-sm">Terminé</span>
+    </div>
+    <div class="sbar-right">
+      <span class="sbar-item sbar-hide-sm" id="sbarFile">README.md</span>
+      <span class="sbar-item">FR</span>
+      <span class="sbar-item sbar-hide-sm">UTF-8</span>
     </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-  <script src="../../projects/project.js"></script>
+  <div class="palette" id="palette" hidden>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-input">
+        <span aria-hidden="true">&gt;</span>
+        <input type="text" id="paletteInput" placeholder="Tapez une commande ou cherchez…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" />
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+    </div>
+  </div>
+  <script defer src="../../ide.js"></script>
+  <script defer src="../../projects/diagram.js"></script>
+  <script defer src="../../projects/project.js"></script>
 </body>
 </html>

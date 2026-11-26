@@ -171,7 +171,21 @@ aziz = {
 
 ## ⚙️ About this repo
 
-Static portfolio (`index.html` / `style.css` / `script.js`) plus two Vercel serverless functions.
+Static portfolio laid out as an IDE workspace (explorer, file tabs, status bar, Ctrl/Cmd+K command palette), plus two Vercel serverless functions. Dark is the default theme. No build step for the site itself; the case-study pages are generated.
+
+| File | What it does |
+|------|--------------|
+| `index.html` / `style.css` | Landing page and the shared workspace styles |
+| `ide.js` | Shared shell: theme, explorer, active-file tracking, command palette |
+| `script.js` | Landing page: typed role, project filters, contact form, AI assistant |
+| `neural.js` | The live `network.viz` pane: skills → hidden layers → products (canvas, pauses off-screen, respects reduced motion) |
+| `i18n.js` | EN / FR switch for the landing page |
+| `projects/diagram.js` | Interactive architecture diagrams and request-flow walkthroughs on the case studies |
+| `tools/build_pages.py` | Generates `projects/*.html` and `projects/fr/*.html` from `tools/projects*.json`, `tools/case_studies.*.json` and `assets/screenshots/captions.json` |
+| `tools/build_shots.py` | Reproduces the screenshots of the public projects (needs git + network) |
+| `tools/build_covers.py` | Draws each project card's cover from its real architecture graph and sets the card images (real UI screenshots win; plots never go on cards) |
+
+After editing project data: `python tools/build_pages.py && python tools/build_covers.py`.
 
 | File | What it does |
 |------|--------------|

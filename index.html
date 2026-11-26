@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -20,7 +20,7 @@
   <title>Mohamed Aziz Ben Romdhane | AI &amp; Backend Engineer</title>
   <meta name="description" content="AI &amp; Software Engineer at Worldsoft, Data Science engineering graduate of ESPRIT. I build multi-agent AI systems, LLM pipelines and production backends — CurvaTrip, Hotel SaaS, Travel CRM." />
   <meta name="author" content="Mohamed Aziz Ben Romdhane" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta name="theme-color" content="#0a0b10" />
   <link rel="canonical" href="https://benromdhaneaziz-github-io.vercel.app/" />
 
   <!-- Social preview -->
@@ -40,7 +40,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 
   <!-- Markdown rendering for chatbot replies (deferred: not needed for first paint) -->
@@ -68,94 +68,246 @@
   </script>
 </head>
 <body>
+  <!-- Dark is the default look. Applied here, before first paint, so the page
+       never flashes light; only an explicit "light" choice opts out. The
+       explorer's collapsed state is restored the same way. -->
+  <script>
+    try {
+      if (localStorage.getItem('theme') !== 'light') document.body.classList.add('dark');
+      if (localStorage.getItem('explorer') === 'closed') document.body.classList.add('sb-collapsed');
+    } catch (e) { document.body.classList.add('dark'); }
+  </script>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ===== NAVBAR ===== -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#hero" class="nav-logo">AZ.</a>
-      <nav>
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#about" data-i18n="nav.about">About</a></li>
-          <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
-          <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
-          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
-          <li><a href="#certifications" data-i18n="nav.certifications">Certs</a></li>
-          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-        </ul>
-        <div class="lang-switch" role="group" aria-label="Language / Langue">
-          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
-        </div>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
-          </svg>
-        </button>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
-      </nav>
+  <!-- ===================== TITLE BAR ===================== -->
+  <header class="titlebar" id="navbar">
+    <div class="tb-left">
+      <span class="tb-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button type="button" class="tb-icon tb-menu" id="hamburger" aria-label="Toggle explorer" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#hero" class="tb-brand">aziz<span>@</span>worldsoft<span class="tb-brand-path">: ~/portfolio</span></a>
+    </div>
+    <button type="button" class="tb-search" id="paletteOpen" aria-haspopup="dialog" aria-controls="palette">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="tb-search-label" data-i18n="ui.search">Search projects, sections, commands…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="tb-right">
+      <!-- href is swapped to the French CV by i18n.js -->
+      <a href="assets/cv/Mohamed_Aziz_Ben_Romdhane_CV.pdf" class="tb-cv cv-link" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>CV</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+      <button type="button" class="tb-icon theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
     </div>
   </header>
 
-  <!-- ===== HERO ===== -->
-  <section class="hero" id="hero">
-    <div class="hero-grid"></div>
-    <div class="hero-inner">
-      <div class="hero-content">
-        <span class="hero-tag"><span></span><span data-i18n="hero.tag">&#x1F4BC; Working @ Worldsoft</span></span>
-        <h1 class="hero-title">
-          <span data-i18n="hero.greeting">Hi, I&#8217;m</span><br />
-          <span class="name-grad">Mohamed Aziz</span><br />
-          Ben Romdhane
-        </h1>
-        <p class="hero-subtitle" id="typedText"></p>
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary" data-i18n="hero.cta.work">View My Work</a>
-          <a href="#contact" class="btn btn-secondary" data-i18n="hero.cta.contact">Contact Me</a>
-          <!-- href is swapped to the French CV by i18n.js -->
-          <a href="assets/cv/Mohamed_Aziz_Ben_Romdhane_CV.pdf" class="btn btn-ghost cv-link" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span data-i18n="hero.cta.cv">Download CV</span>
-          </a>
-        </div>
-        <div class="hero-socials">
-          <a href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/mohamed-aziz-ben-romdhane-986110408/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-          <a href="mailto:Benromdhane.Aziz@esprit.tn" aria-label="Email">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.910 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="avatar-ring">
-          <img src="https://avatars.githubusercontent.com/u/94076528?v=4" alt="Mohamed Aziz Ben Romdhane" class="avatar" />
-        </div>
-        <div class="floating-badge badge-1">&#x1F9E0; Deep Learning</div>
-        <div class="floating-badge badge-2">&#x1F4CA; Machine Learning</div>
-        <div class="floating-badge badge-3">&#x1F916; AI Systems</div>
-        <div class="floating-badge badge-4">&#x26A1; Backend</div>
-        <div class="floating-badge badge-5">&#x2699;&#xFE0F; DevOps</div>
-        <div class="floating-badge badge-6">&#x1F310; Web Dev</div>
+  <!-- ===================== ACTIVITY BAR ===================== -->
+  <nav class="activitybar" aria-label="Workspace">
+    <button type="button" class="ab-btn is-active" id="explorerToggle" aria-label="Toggle explorer" aria-pressed="true" data-tip="Explorer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg>
+    </button>
+    <button type="button" class="ab-btn" data-action="palette" aria-label="Search" data-tip="Search  Ctrl K">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <a class="ab-btn" href="#experience" aria-label="Experience" data-tip="experience.log">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>
+    </a>
+    <a class="ab-btn" href="#projects" aria-label="Projects" data-tip="projects/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </a>
+    <a class="ab-btn" href="#certifications" aria-label="Certifications" data-tip="certifications.yml">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg>
+    </a>
+    <button type="button" class="ab-btn" data-action="chat" aria-label="Open AI assistant" data-tip="AZ Assistant">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" stroke-width="2.4"/></svg>
+    </button>
+    <span class="ab-spacer"></span>
+    <a class="ab-btn ab-avatar" href="#about" aria-label="About Mohamed Aziz" data-tip="about.md">
+      <img src="https://avatars.githubusercontent.com/u/94076528?v=4" alt="" width="28" height="28" />
+    </a>
+  </nav>
+
+  <!-- ===================== EXPLORER ===================== -->
+  <aside class="sidebar" id="sidebar" aria-label="Explorer">
+    <div class="sb-title">Explorer</div>
+
+    <div class="sb-profile">
+      <img class="sb-photo" src="https://avatars.githubusercontent.com/u/94076528?v=4" alt="Mohamed Aziz Ben Romdhane" width="56" height="56" />
+      <div class="sb-who">
+        <strong>Mohamed Aziz Ben Romdhane</strong>
+        <span data-i18n="info.value.2">Software Engineer @ Worldsoft</span>
+        <span class="sb-status"><i></i><span data-i18n="status.open">Open to opportunities</span></span>
       </div>
     </div>
-    <a href="#about" class="scroll-down" aria-label="Scroll down">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-    </a>
-  </section>
 
-  <!-- ===== ABOUT ===== -->
-  <section class="section" id="about">
-    <div class="container">
-      <h2 class="section-title" data-i18n="sec.about.title">About <span class="highlight">Me</span></h2>
-      <p class="section-subtitle" data-i18n="sec.about.sub">Get to know who I am and what I do</p>
+    <details class="tree-group" open>
+      <summary>portfolio</summary>
+      <ul class="tree nav-links" id="navLinks">
+        <li><a href="#hero" class="fi fi-md">README.md</a></li>
+        <li><a href="#about" class="fi fi-md">about.md</a></li>
+        <li><a href="#experience" class="fi fi-log">experience.log</a></li>
+        <li><a href="#skills" class="fi fi-json">skills.json</a></li>
+        <li><a href="#projects" class="fi fi-dir">projects/</a></li>
+        <li><a href="#certifications" class="fi fi-yml">certifications.yml</a></li>
+        <li><a href="#contact" class="fi fi-sh">contact.sh</a></li>
+      </ul>
+    </details>
+
+    <details class="tree-group" open>
+      <summary>case-studies</summary>
+      <ul class="tree">
+        <li><details class="tree-dir" open><summary class="fi fi-folder">worldsoft</summary><ul>
+          <li><a class="fi fi-py" href="projects/curvatrip.html" data-case="curvatrip" title="CurvaTrip — AI Travel Concierge">curvatrip.py</a></li>
+          <li><a class="fi fi-py" href="projects/hotel-contract-saas.html" data-case="hotel-contract-saas" title="Hotel Contract SaaS — LLM Extraction &amp; Pricing Engine">hotel-contract-saas.py</a></li>
+          <li><a class="fi fi-py" href="projects/travel-crm.html" data-case="travel-crm" title="Travel CRM &amp; Analytics Platform — AI Multi-Agent System">travel-crm.py</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">internships</summary><ul>
+          <li><a class="fi fi-cs" href="projects/pharmareport.html" data-case="pharmareport" title="PharmaReport — Pharmacy Reporting System">pharmareport.cs</a></li>
+          <li><a class="fi fi-cs" href="projects/dotnet-core-training.html" data-case="dotnet-core-training" title=".NET Core Training Project">dotnet-core-training.cs</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">esprit</summary><ul>
+          <li><a class="fi fi-py" href="projects/bvmt-analytics.html" data-case="bvmt-analytics" title="BVMT Analytics Platform — Tunisian Stock Market">bvmt-analytics.py</a></li>
+          <li><a class="fi fi-py" href="projects/anomaly-detection.html" data-case="anomaly-detection" title="Anomaly &amp; Intrusion Detection System">anomaly-detection.py</a></li>
+          <li><a class="fi fi-r" href="projects/time-series-fred.html" data-case="time-series-fred" title="Time Series — Federal Reserve (FRED)">time-series-fred.r</a></li>
+          <li><a class="fi fi-py" href="projects/knowledge-graph.html" data-case="knowledge-graph" title="Knowledge Graph — Deep Learning for Project Management">knowledge-graph.py</a></li>
+          <li><a class="fi fi-java" href="projects/devops-project.html" data-case="devops-project" title="DevOps Project — Spring Boot &amp; Angular">devops-project.java</a></li>
+          <li><a class="fi fi-cpp" href="projects/smart-real-estate.html" data-case="smart-real-estate" title="Smart Real Estate Agency App">smart-real-estate.cpp</a></li>
+          <li><a class="fi fi-php" href="projects/pidev.html" data-case="pidev" title="PiDev Full-Stack Web App">pidev.php</a></li>
+          <li><a class="fi fi-php" href="projects/eschool.html" data-case="eschool" title="eSchool — School Management System">eschool.php</a></li>
+          <li><a class="fi fi-java" href="projects/javafx-sustainable.html" data-case="javafx-sustainable" title="Sustainable Development App — JavaFX">javafx-sustainable.java</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">personal</summary><ul>
+          <li><a class="fi fi-py" href="projects/simple-api-logger.html" data-case="simple-api-logger" title="Simple API Logger">simple-api-logger.py</a></li>
+          <li><a class="fi fi-py" href="projects/hotel-nearest-places.html" data-case="hotel-nearest-places" title="Hotel Nearest Places">hotel-nearest-places.py</a></li>
+          <li><a class="fi fi-py" href="projects/flight-rag-chatbot.html" data-case="flight-rag-chatbot" title="Flight Invoice RAG Chatbot">flight-rag-chatbot.py</a></li>
+          <li><a class="fi fi-py" href="projects/minecraft-llm-bot.html" data-case="minecraft-llm-bot" title="Minecraft LLM Bot">minecraft-llm-bot.py</a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+
+    <details class="tree-group" open>
+      <summary>links</summary>
+      <ul class="tree">
+        <li><a class="fi fi-link" href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener">github.com/benromdhaneaziz</a></li>
+        <li><a class="fi fi-link" href="https://github.com/DefNotScreaMy" target="_blank" rel="noopener">github.com/DefNotScreaMy</a></li>
+        <li><a class="fi fi-link" href="https://www.linkedin.com/in/mohamed-aziz-ben-romdhane-986110408/" target="_blank" rel="noopener">linkedin</a></li>
+        <li><a class="fi fi-mail" href="mailto:Benromdhane.Aziz@esprit.tn">Benromdhane.Aziz@esprit.tn</a></li>
+        <li><a class="fi fi-pdf cv-link" href="assets/cv/Mohamed_Aziz_Ben_Romdhane_CV.pdf" download>CV.pdf</a></li>
+      </ul>
+    </details>
+  </aside>
+  <div class="sb-backdrop" id="sbBackdrop" hidden></div>
+
+  <!-- ===================== EDITOR ===================== -->
+  <main class="editor" id="main">
+    <div class="tabs" role="navigation" aria-label="Open files">
+      <div class="tabs-row" id="tabs">
+        <a class="tab fi fi-md is-active" href="#hero">README.md</a>
+        <a class="tab fi fi-md" href="#about">about.md</a>
+        <a class="tab fi fi-log" href="#experience">experience.log</a>
+        <a class="tab fi fi-json" href="#skills">skills.json</a>
+        <a class="tab fi fi-dir" href="#projects">projects/</a>
+        <a class="tab fi fi-yml" href="#certifications">certifications.yml</a>
+        <a class="tab fi fi-sh" href="#contact">contact.sh</a>
+      </div>
+      <div class="crumbs" aria-hidden="true">portfolio <span>›</span> <b id="crumbFile">README.md</b></div>
+    </div>
+
+    <!-- ===== README (hero) ===== -->
+    <section class="doc doc-hero" id="hero" data-file="README.md">
+      <div class="hero-grid">
+        <div class="readme">
+          <p class="term"><span class="t-user">aziz@worldsoft</span><span class="t-dim">:~$</span> <span class="t-cmd">whoami</span></p>
+          <h1 class="hero-name">
+            <span class="hero-hi" data-i18n="hero.greeting">Hi, I&#8217;m</span>
+            <span class="hero-first">Mohamed Aziz</span>
+            <span class="hero-last">Ben Romdhane</span>
+          </h1>
+          <p class="term"><span class="t-user">aziz@worldsoft</span><span class="t-dim">:~$</span> <span class="t-cmd">cat role.txt</span></p>
+          <p class="hero-role"><span id="typedText"></span></p>
+          <p class="hero-lead" data-i18n="hero.lead">I build multi-agent AI systems, LLM pipelines and the production backends they run on &#8212; tool-calling agents, realtime voice, Oracle-backed APIs.</p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-run">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+              <span data-i18n="hero.cta.work">View My Work</span>
+            </a>
+            <a href="#contact" class="btn btn-ghost">
+              <span class="btn-kbd" aria-hidden="true">@</span>
+              <span data-i18n="hero.cta.contact">Contact Me</span>
+            </a>
+            <a href="assets/cv/Mohamed_Aziz_Ben_Romdhane_CV.pdf" class="btn btn-ghost cv-link" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="hero.cta.cv">Download CV</span>
+            </a>
+          </div>
+          <ul class="hero-meta">
+            <li><span class="dot dot-live"></span><span data-i18n="hero.tag">&#x1F4BC; Working @ Worldsoft</span></li>
+            <li data-i18n="info.value.1">Tunisia &#x1F1F9;&#x1F1F3;</li>
+            <li>ESPRIT &#183; Data Science</li>
+          </ul>
+          <div class="hero-socials">
+            <a href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/mohamed-aziz-ben-romdhane-986110408/" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="mailto:Benromdhane.Aziz@esprit.tn" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.910 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- network.viz: skills feed a small network whose outputs are the
+             products they built. neural.js draws the links, the hidden layers
+             and the spikes; the labels stay real DOM. -->
+        <figure class="viz" id="viz">
+          <figcaption class="viz-head">
+            <span class="viz-file fi fi-viz">network.viz</span>
+            <span class="viz-live">live</span>
+          </figcaption>
+          <div class="viz-body">
+            <canvas class="viz-canvas" id="heroNeural" aria-hidden="true"></canvas>
+            <ul class="viz-inputs" aria-label="Skills">
+              <li>Python</li>
+              <li>FastAPI</li>
+              <li>LangGraph</li>
+              <li>LLMs &#183; RAG</li>
+              <li>Oracle SQL</li>
+              <li>React &#183; Angular</li>
+            </ul>
+            <div class="viz-hidden" aria-hidden="true"></div>
+            <ul class="viz-outputs" aria-label="Products">
+              <li><a href="projects/curvatrip.html" data-case="curvatrip">CurvaTrip</a></li>
+              <li><a href="projects/hotel-contract-saas.html" data-case="hotel-contract-saas">Hotel SaaS</a></li>
+              <li><a href="projects/travel-crm.html" data-case="travel-crm">Travel CRM</a></li>
+            </ul>
+          </div>
+          <div class="viz-foot" aria-hidden="true">
+            <span>neurons <b data-hud="neurons">0</b></span>
+            <span>synapses <b data-hud="synapses">0</b></span>
+            <span>spikes/s <b data-hud="spikes">0</b></span>
+            <span class="hud-hint" data-i18n="hud.hint">// click to fire neurons</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="doc" id="about" data-file="about.md">
+      <header class="doc-head">
+        <h2 class="section-title" data-i18n="sec.about.title">About <span class="highlight">Me</span></h2>
+        <p class="section-subtitle" data-i18n="sec.about.sub">Get to know who I am and what I do</p>
+      </header>
       <div class="about-grid">
         <div class="about-text">
           <p data-i18n="about.p1">
@@ -177,81 +329,47 @@
             Previously interned at <strong>Prosper Us</strong> (C# / .NET Core) and <strong>AS2E</strong>
             (WordPress &amp; Google Apps Script).
           </p>
-          <div class="about-info">
-            <div class="info-item">
-              <span class="info-icon">&#x1F393;</span>
-              <div>
-                <strong data-i18n="info.label.education">Education</strong>
-                <span data-i18n="info.value.0">Engineering degree, Data Science &#8212; ESPRIT (2025)</span>
-              </div>
-            </div>
-            <div class="info-item">
-              <span class="info-icon">&#x1F4CD;</span>
-              <div>
-                <strong data-i18n="info.label.location">Location</strong>
-                <span data-i18n="info.value.1">Tunisia &#x1F1F9;&#x1F1F3;</span>
-              </div>
-            </div>
-            <div class="info-item">
-              <span class="info-icon">&#x1F50D;</span>
-              <div>
-                <strong data-i18n="info.label.status">Status</strong>
-                <span data-i18n="info.value.2">Software Engineer @ Worldsoft</span>
-              </div>
-            </div>
-            <div class="info-item">
-              <span class="info-icon">&#x1F4AC;</span>
-              <div>
-                <strong data-i18n="info.label.languages">Languages</strong>
-                <span data-i18n="info.value.3">Arabic &middot; French &middot; English</span>
-              </div>
-            </div>
-          </div>
           <div class="about-actions">
-            <a href="mailto:Benromdhane.Aziz@esprit.tn" class="btn btn-primary" data-i18n="about.hire">Hire Me</a>
-            <a href="assets/cv/Mohamed_Aziz_Ben_Romdhane_CV.pdf" class="btn btn-secondary cv-link" download>
+            <a href="mailto:Benromdhane.Aziz@esprit.tn" class="btn btn-run" data-i18n="about.hire">Hire Me</a>
+            <a href="assets/cv/Mohamed_Aziz_Ben_Romdhane_CV.pdf" class="btn btn-ghost cv-link" download>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span data-i18n="hero.cta.cv">Download CV</span>
             </a>
           </div>
         </div>
-        <div class="about-stats">
-          <div class="stat-card">
-            <span class="stat-number">19</span>
-            <span class="stat-label" data-i18n="stat.0">Public Repositories</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number">3</span>
-            <span class="stat-label" data-i18n="stat.1">Companies</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number">130+</span>
-            <span class="stat-label" data-i18n="stat.2">REST Endpoints Shipped</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number">50+</span>
-            <span class="stat-label" data-i18n="stat.3">AI Agent Tools</span>
+        <div class="about-side">
+          <!-- front matter: the facts at a glance -->
+          <dl class="frontmatter">
+            <div class="fm-fence">---</div>
+            <div class="fm-row"><dt data-i18n="info.label.education">Education</dt><dd data-i18n="info.value.0">Engineering degree, Data Science &#8212; ESPRIT (2025)</dd></div>
+            <div class="fm-row"><dt data-i18n="info.label.location">Location</dt><dd data-i18n="info.value.4">Tunisia &#x1F1F9;&#x1F1F3;</dd></div>
+            <div class="fm-row"><dt data-i18n="info.label.status">Status</dt><dd data-i18n="info.value.2">Software Engineer @ Worldsoft</dd></div>
+            <div class="fm-row"><dt data-i18n="info.label.languages">Languages</dt><dd data-i18n="info.value.3">Arabic &middot; French &middot; English</dd></div>
+            <div class="fm-fence">---</div>
+          </dl>
+          <div class="about-stats">
+            <div class="stat-card"><span class="stat-number">19</span><span class="stat-label" data-i18n="stat.0">Public Repositories</span></div>
+            <div class="stat-card"><span class="stat-number">3</span><span class="stat-label" data-i18n="stat.1">Companies</span></div>
+            <div class="stat-card"><span class="stat-number">130+</span><span class="stat-label" data-i18n="stat.2">REST Endpoints Shipped</span></div>
+            <div class="stat-card"><span class="stat-number">50+</span><span class="stat-label" data-i18n="stat.3">AI Agent Tools</span></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-
-  <!-- ===== EXPERIENCE ===== -->
-  <section class="section section-alt" id="experience">
-    <div class="container">
-      <h2 class="section-title" data-i18n="sec.experience.title">Where I&#8217;ve <span class="highlight">Worked</span></h2>
-      <p class="section-subtitle" data-i18n="sec.experience.sub">Roles, dates and what shipped</p>
-
-      <ol class="timeline">
-        <li class="timeline-item">
-          <div class="timeline-marker"></div>
-          <div class="timeline-body">
-            <div class="timeline-head">
-              <h3 class="timeline-role" data-i18n="exp.worldsoft.role">AI / Software Engineer</h3>
-              <span class="timeline-date" data-i18n="exp.worldsoft.date">Feb 2026 &#8212; Present</span>
-            </div>
+    <!-- ===== EXPERIENCE (git log) ===== -->
+    <section class="doc" id="experience" data-file="experience.log">
+      <header class="doc-head">
+        <h2 class="section-title" data-i18n="sec.experience.title">Where I&#8217;ve <span class="highlight">Worked</span></h2>
+        <p class="section-subtitle" data-i18n="sec.experience.sub">Roles, dates and what shipped</p>
+      </header>
+      <p class="term term-block"><span class="t-user">aziz@worldsoft</span><span class="t-dim">:~$</span> <span class="t-cmd">git log --graph --career</span></p>
+      <ol class="gitlog timeline">
+        <li class="commit timeline-item is-head">
+          <span class="commit-dot timeline-marker" aria-hidden="true"></span>
+          <div class="commit-body timeline-body">
+            <div class="commit-refs"><span class="ref ref-head">HEAD &#8594; worldsoft</span><span class="commit-date timeline-date" data-i18n="exp.worldsoft.date">Feb 2026 &#8212; Present</span></div>
+            <h3 class="timeline-role" data-i18n="exp.worldsoft.role">AI / Software Engineer</h3>
             <p class="timeline-company">Worldsoft <span class="timeline-place" data-i18n="exp.place.tunis">&#183; Tunis, Tunisia</span></p>
             <ul class="timeline-points">
               <li data-i18n="exp.worldsoft.p1">Shipped <strong>CurvaTrip</strong>, the AI travel concierge behind the flight-booking app: 32 agent tools and 28 streaming endpoints on FastAPI, live GDS search, trip planning and realtime voice in 4 languages including Tunisian Derja. Prompt engineering and cached catalogs cut plan build from 128&nbsp;s to 44&nbsp;s.</li>
@@ -264,14 +382,11 @@
             </div>
           </div>
         </li>
-
-        <li class="timeline-item">
-          <div class="timeline-marker"></div>
-          <div class="timeline-body">
-            <div class="timeline-head">
-              <h3 class="timeline-role" data-i18n="exp.prosper.role">.NET Developer Intern</h3>
-              <span class="timeline-date" data-i18n="exp.prosper.date">Jul &#8212; Aug 2023</span>
-            </div>
+        <li class="commit timeline-item">
+          <span class="commit-dot timeline-marker" aria-hidden="true"></span>
+          <div class="commit-body timeline-body">
+            <div class="commit-refs"><span class="ref">tag: prosper-us</span><span class="commit-date timeline-date" data-i18n="exp.prosper.date">Jul &#8212; Aug 2023</span></div>
+            <h3 class="timeline-role" data-i18n="exp.prosper.role">.NET Developer Intern</h3>
             <p class="timeline-company">Prosper Us</p>
             <ul class="timeline-points">
               <li data-i18n="exp.prosper.p1">Developed <strong>PharmaReport</strong>, an ASP.NET Core MVC application generating structured pharmacy reports: built the MedicalReport and ReportSheet modules on EF Core migrations, replacing hand-written report documents.</li>
@@ -281,14 +396,11 @@
             </div>
           </div>
         </li>
-
-        <li class="timeline-item">
-          <div class="timeline-marker"></div>
-          <div class="timeline-body">
-            <div class="timeline-head">
-              <h3 class="timeline-role" data-i18n="exp.as2e.role">Web Developer Intern</h3>
-              <span class="timeline-date" data-i18n="exp.as2e.date">Jul &#8212; Aug 2022</span>
-            </div>
+        <li class="commit timeline-item">
+          <span class="commit-dot timeline-marker" aria-hidden="true"></span>
+          <div class="commit-body timeline-body">
+            <div class="commit-refs"><span class="ref">tag: as2e</span><span class="commit-date timeline-date" data-i18n="exp.as2e.date">Jul &#8212; Aug 2022</span></div>
+            <h3 class="timeline-role" data-i18n="exp.as2e.role">Web Developer Intern</h3>
             <p class="timeline-company">AS2E</p>
             <ul class="timeline-points">
               <li data-i18n="exp.as2e.p1">Built and maintained client <strong>WordPress</strong> sites, and automated recurring internal reporting with <strong>Google Apps Script</strong>.</li>
@@ -298,131 +410,52 @@
             </div>
           </div>
         </li>
+        <li class="commit commit-root" aria-hidden="true">
+          <span class="commit-dot"></span>
+          <div class="commit-body"><span class="ref">init</span> <span class="t-dim">ESPRIT &#183; Data Science &#183; 2025</span></div>
+        </li>
       </ol>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== SKILLS ===== -->
-  <section class="section" id="skills">
-    <div class="container">
-      <h2 class="section-title" data-i18n="sec.skills.title">My <span class="highlight">Skills</span></h2>
-      <p class="section-subtitle" data-i18n="sec.skills.sub">Technologies and tools I work with</p>
-      <div class="skills-grid">
-        <div class="skill-category">
-          <h3 class="skill-category-title"><span class="skill-icon">&#x1F4BB;</span> <span data-i18n="skill.0">Programming</span></h3>
-          <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">Java</span>
-            <span class="skill-tag">C#</span>
-            <span class="skill-tag">R</span>
-            <span class="skill-tag">TypeScript</span>
-            <span class="skill-tag">PHP</span>
-            <span class="skill-tag">HTML5</span>
-            <span class="skill-tag">CSS3</span>
-            <span class="skill-tag">SQL / PL-SQL</span>
-            <span class="skill-tag">Bash</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <h3 class="skill-category-title"><span class="skill-icon">&#x1F916;</span> <span data-i18n="skill.1">AI &amp; Machine Learning</span></h3>
-          <div class="skill-tags">
-            <span class="skill-tag">LangChain</span>
-            <span class="skill-tag">LangGraph</span>
-            <span class="skill-tag">Tool-Calling Agents</span>
-            <span class="skill-tag">Prompt Engineering</span>
-            <span class="skill-tag">Model Evaluation</span>
-            <span class="skill-tag">RAG</span>
-            <span class="skill-tag">OpenRouter</span>
-            <span class="skill-tag">Gemini / DeepSeek LLM</span>
-            <span class="skill-tag">Gemini Live (Voice)</span>
-            <span class="skill-tag">PyTorch</span>
-            <span class="skill-tag">BERT</span>
-            <span class="skill-tag">Graph Neural Networks</span>
-            <span class="skill-tag">Vector DBs (FAISS / Chroma / Pinecone)</span>
-            <span class="skill-tag">Scikit-learn</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <h3 class="skill-category-title"><span class="skill-icon">&#x26A1;</span> <span data-i18n="skill.2">Backend &amp; API</span></h3>
-          <div class="skill-tags">
-            <span class="skill-tag">FastAPI</span>
-            <span class="skill-tag">Spring Boot</span>
-            <span class="skill-tag">ASP.NET Core</span>
-            <span class="skill-tag">EF Core</span>
-            <span class="skill-tag">Symfony / PHP</span>
-            <span class="skill-tag">REST API</span>
-            <span class="skill-tag">Jinja2</span>
-            <span class="skill-tag">Oracle DB</span>
-            <span class="skill-tag">MySQL</span>
-            <span class="skill-tag">SQLite</span>
-            <span class="skill-tag">JWT / SSO</span>
-            <span class="skill-tag">SSE Streaming</span>
-            <span class="skill-tag">WebSockets</span>
-            <span class="skill-tag">Multi-tenancy</span>
-            <span class="skill-tag">OpenAPI</span>
-            <span class="skill-tag">Model Serving</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <h3 class="skill-category-title"><span class="skill-icon">&#x1F5A5;&#xFE0F;</span> <span data-i18n="skill.3">Frontend &amp; Frameworks</span></h3>
-          <div class="skill-tags">
-            <span class="skill-tag">Angular 17</span>
-            <span class="skill-tag">React 18</span>
-            <span class="skill-tag">Vite</span>
-            <span class="skill-tag">TailwindCSS</span>
-            <span class="skill-tag">shadcn/ui</span>
-            <span class="skill-tag">Flutter / Dart</span>
-            <span class="skill-tag">Bootstrap 4/5</span>
-            <span class="skill-tag">JavaFX</span>
-            <span class="skill-tag">Streamlit</span>
-            <span class="skill-tag">ApexCharts</span>
-            <span class="skill-tag">MapLibre GL</span>
-            <span class="skill-tag">SCSS</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <h3 class="skill-category-title"><span class="skill-icon">&#x2699;&#xFE0F;</span> <span data-i18n="skill.4">DevOps &amp; Tools</span></h3>
-          <div class="skill-tags">
-            <span class="skill-tag">Git / GitHub</span>
-            <span class="skill-tag">Docker &amp; Compose</span>
-            <span class="skill-tag">GitLab CI/CD</span>
-            <span class="skill-tag">Nginx</span>
-            <span class="skill-tag">systemd</span>
-            <span class="skill-tag">Linux</span>
-            <span class="skill-tag">Maven</span>
-            <span class="skill-tag">Prometheus</span>
-            <span class="skill-tag">Grafana</span>
-            <span class="skill-tag">Uvicorn</span>
-            <span class="skill-tag">OCR (Tesseract)</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <h3 class="skill-category-title"><span class="skill-icon">&#x1F4CA;</span> <span data-i18n="skill.5">Data &amp; Analytics</span></h3>
-          <div class="skill-tags">
-            <span class="skill-tag">Pandas</span>
-            <span class="skill-tag">NumPy</span>
-            <span class="skill-tag">Time Series</span>
-            <span class="skill-tag">Anomaly Detection</span>
-            <span class="skill-tag">Customer Segmentation</span>
-            <span class="skill-tag">Knowledge Graphs</span>
-            <span class="skill-tag">Z-score Analysis</span>
-            <span class="skill-tag">Amadeus API</span>
-            <span class="skill-tag">Matplotlib</span>
-            <span class="skill-tag">Plotly</span>
-            <span class="skill-tag">Jupyter</span>
-          </div>
+    <!-- ===== SKILLS (skills.json) ===== -->
+    <section class="doc" id="skills" data-file="skills.json">
+      <header class="doc-head">
+        <h2 class="section-title" data-i18n="sec.skills.title">My <span class="highlight">Skills</span></h2>
+        <p class="section-subtitle" data-i18n="sec.skills.sub">Technologies and tools I work with</p>
+      </header>
+      <div class="code-window">
+        <div class="code-bar"><span class="fi fi-json">skills.json</span><span class="code-meta">JSON &#183; UTF-8</span></div>
+        <div class="code" role="list">
+          <div class="ln"><span class="lc"><span class="tk-p">{</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-c">// <span data-i18n="skill.0">Programming</span></span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"programming"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Python"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Java"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"C#"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"R"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"TypeScript"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"PHP"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"HTML5"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"CSS3"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"SQL / PL-SQL"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Bash"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-c">// <span data-i18n="skill.1">AI &amp; Machine Learning</span></span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"ai_ml"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"LangChain"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"LangGraph"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Tool-Calling Agents"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Prompt Engineering"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Model Evaluation"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"RAG"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"OpenRouter"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Gemini / DeepSeek LLM"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Gemini Live (Voice)"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"PyTorch"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"BERT"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Graph Neural Networks"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Vector DBs (FAISS / Chroma / Pinecone)"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Scikit-learn"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-c">// <span data-i18n="skill.2">Backend &amp; API</span></span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"backend_api"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"FastAPI"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Spring Boot"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"ASP.NET Core"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"EF Core"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Symfony / PHP"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"REST API"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Jinja2"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Oracle DB"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"MySQL"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"SQLite"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"JWT / SSO"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"SSE Streaming"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"WebSockets"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Multi-tenancy"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"OpenAPI"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Model Serving"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-c">// <span data-i18n="skill.3">Frontend &amp; Frameworks</span></span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"frontend"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Angular 17"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"React 18"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Vite"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"TailwindCSS"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"shadcn/ui"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Flutter / Dart"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Bootstrap 4/5"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"JavaFX"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Streamlit"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"ApexCharts"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"MapLibre GL"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"SCSS"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-c">// <span data-i18n="skill.4">DevOps &amp; Tools</span></span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"devops_tools"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Git / GitHub"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Docker &amp; Compose"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"GitLab CI/CD"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Nginx"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"systemd"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Linux"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Maven"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Prometheus"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Grafana"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Uvicorn"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"OCR (Tesseract)"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-c">// <span data-i18n="skill.5">Data &amp; Analytics</span></span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"data_analytics"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Pandas"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"NumPy"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Time Series"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Anomaly Detection"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Customer Segmentation"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Knowledge Graphs"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Z-score Analysis"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Amadeus API"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Matplotlib"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Plotly"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Jupyter"</span><span class="tk-p">]</span></span></div>
+          <div class="ln"><span class="lc"><span class="tk-p">}</span></span></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== PROJECTS ===== -->
-  <section class="section" id="projects">
-    <div class="container">
-      <h2 class="section-title" data-i18n="sec.projects.title">My <span class="highlight">Projects</span></h2>
-      <p class="section-subtitle" data-i18n="sec.projects.sub">A selection of work that showcases my skills</p>
+    <!-- ===== PROJECTS ===== -->
+    <section class="doc" id="projects" data-file="projects/">
+      <header class="doc-head">
+        <h2 class="section-title" data-i18n="sec.projects.title">My <span class="highlight">Projects</span></h2>
+        <p class="section-subtitle" data-i18n="sec.projects.sub">A selection of work that showcases my skills</p>
+      </header>
 
       <div class="projects-filters" id="projectsFilter">
+        <label class="filter-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="projectSearch" placeholder="Filter by name, stack or keyword…" autocomplete="off" aria-label="Filter projects" />
+        </label>
         <div class="filter-row" role="group" aria-label="Filter projects by type">
           <span class="filter-label" data-i18n="filt.label.0">Type</span>
           <button class="filter-btn active" type="button" data-axis="type" data-filter="all" data-i18n="filt.type.all">All</button>
@@ -446,7 +479,8 @@
 
         <!-- CURVATRIP (FLAGSHIP) -->
         <div class="project-card featured flagship" data-cat="ai web" data-type="company" data-slug="curvatrip">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-py">worldsoft/curvatrip</span><span class="card-lang lang-py">Python</span></div>
+          <img class="card-shot card-cover" src="assets/covers/curvatrip.svg" alt="" loading="lazy" width="1400" height="340" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-icon">&#x1F9ED;</span>
@@ -485,7 +519,8 @@
 
         <!-- HOTEL CONTRACT SAAS (FLAGSHIP) -->
         <div class="project-card featured flagship" data-cat="ai web" data-type="company" data-slug="hotel-contract-saas">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-py">worldsoft/hotel-contract-saas</span><span class="card-lang lang-py">Python</span></div>
+          <img class="card-shot card-cover" src="assets/covers/hotel-contract-saas.svg" alt="" loading="lazy" width="1400" height="340" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-icon">&#x1F3E8;</span>
@@ -523,7 +558,8 @@
 
         <!-- COMPANY PROJECT (FEATURED) -->
         <div class="project-card featured flagship" data-cat="ai data" data-type="company" data-slug="travel-crm">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-py">worldsoft/travel-crm</span><span class="card-lang lang-py">Python</span></div>
+          <img class="card-shot card-cover" src="assets/covers/travel-crm.svg" alt="" loading="lazy" width="1400" height="340" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-icon">&#x1F30D;</span>
@@ -561,7 +597,8 @@
 
         <!-- BVMT ANALYTICS (FEATURED) -->
         <div class="project-card featured" data-cat="data ai" data-type="school" data-slug="bvmt-analytics">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-py">esprit/bvmt-analytics</span><span class="card-lang lang-py">Python</span></div>
+          <img class="card-shot" src="assets/screenshots/bvmt-analytics-1.png" alt="The “Data Analysis & Visualization” page (market-data index module) of the project's Streamlit app, run locally on the TUNINDEX price history committed in the repository" loading="lazy" width="1600" height="1000" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-icon">&#x1F4C8;</span>
@@ -594,7 +631,8 @@
 
         <!-- ANOMALY DETECTION -->
         <div class="project-card" data-cat="data" data-type="school" data-slug="anomaly-detection">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-py">esprit/anomaly-detection</span><span class="card-lang lang-py">Python</span></div>
+          <img class="card-shot card-cover" src="assets/covers/anomaly-detection.svg" alt="" loading="lazy" width="800" height="450" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-icon">&#x1F50D;</span>
@@ -624,7 +662,8 @@
 
         <!-- TIME SERIES -->
         <div class="project-card" data-cat="data" data-type="school" data-slug="time-series-fred">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-r">esprit/time-series-fred</span><span class="card-lang lang-r">R</span></div>
+          <img class="card-shot card-cover" src="assets/covers/time-series-fred.svg" alt="" loading="lazy" width="800" height="450" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-icon">&#x1F4C8;</span>
@@ -655,7 +694,8 @@
 
         <!-- KNOWLEDGE GRAPH -->
         <div class="project-card" data-cat="data ai" data-type="school" data-slug="knowledge-graph">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-py">esprit/knowledge-graph</span><span class="card-lang lang-py">Python</span></div>
+          <img class="card-shot card-cover" src="assets/covers/knowledge-graph.svg" alt="" loading="lazy" width="800" height="450" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-icon">&#x1F9E0;</span>
@@ -687,7 +727,8 @@
 
         <!-- DEVOPS PROJECT -->
         <div class="project-card" data-cat="devops" data-type="school" data-slug="devops-project">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-java">esprit/devops-project</span><span class="card-lang lang-java">Java</span></div>
+          <img class="card-shot card-cover" src="assets/covers/devops-project.svg" alt="" loading="lazy" width="800" height="450" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-period">2024</span>
@@ -715,7 +756,8 @@
 
         <!-- SIMPLE API LOGGER -->
         <div class="project-card" data-cat="web" data-type="personal" data-slug="simple-api-logger">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-py">personal/simple-api-logger</span><span class="card-lang lang-py">Python</span></div>
+          <img class="card-shot" src="assets/screenshots/simple-api-logger-1.png" alt="The project's own FastAPI dashboard, run locally against the logs" loading="lazy" width="1600" height="1000" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-period">2025</span>
@@ -744,7 +786,8 @@
 
         <!-- SMART REAL ESTATE -->
         <div class="project-card" data-cat="web" data-type="school" data-slug="smart-real-estate">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-cpp">esprit/smart-real-estate</span><span class="card-lang lang-cpp">C++</span></div>
+          <img class="card-shot card-cover" src="assets/covers/smart-real-estate.svg" alt="" loading="lazy" width="800" height="450" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-icon">&#x1F3E0;</span>
@@ -774,7 +817,8 @@
 
         <!-- PIDEV -->
         <div class="project-card" data-cat="web" data-type="school" data-slug="pidev">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-php">esprit/pidev</span><span class="card-lang lang-php">PHP</span></div>
+          <img class="card-shot card-cover" src="assets/covers/pidev.svg" alt="" loading="lazy" width="800" height="450" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-icon">&#x1F4BB;</span>
@@ -804,7 +848,8 @@
 
         <!-- ESCHOOL / GESTION DE COURS -->
         <div class="project-card" data-cat="web" data-type="school" data-slug="eschool">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-php">esprit/eschool</span><span class="card-lang lang-php">PHP</span></div>
+          <img class="card-shot card-cover" src="assets/covers/eschool.svg" alt="" loading="lazy" width="800" height="450" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-period">2021</span>
@@ -832,7 +877,8 @@
 
         <!-- PHARMA REPORT -->
         <div class="project-card" data-cat="web" data-type="internship" data-slug="pharmareport">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-cs">internships/pharmareport</span><span class="card-lang lang-cs">C#</span></div>
+          <img class="card-shot card-cover" src="assets/covers/pharmareport.svg" alt="" loading="lazy" width="800" height="450" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-icon">&#x1F48A;</span>
@@ -862,7 +908,8 @@
 
         <!-- .NET CORE TRAINING PROJECT -->
         <div class="project-card" data-cat="web" data-type="internship" data-slug="dotnet-core-training">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-cs">internships/dotnet-core-training</span><span class="card-lang lang-cs">C#</span></div>
+          <img class="card-shot card-cover" src="assets/covers/dotnet-core-training.svg" alt="" loading="lazy" width="800" height="450" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-period">2023</span>
@@ -888,7 +935,8 @@
 
         <!-- JAVAFX SUSTAINABLE DEVELOPMENT -->
         <div class="project-card" data-cat="web" data-type="school" data-slug="javafx-sustainable">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-java">esprit/javafx-sustainable</span><span class="card-lang lang-java">Java</span></div>
+          <img class="card-shot card-cover" src="assets/covers/javafx-sustainable.svg" alt="" loading="lazy" width="800" height="450" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-icon">&#x1F33F;</span>
@@ -917,7 +965,8 @@
 
       <!-- Hotel Nearest Places -->
         <div class="project-card" data-cat="ai web" data-type="personal" data-slug="hotel-nearest-places">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-py">personal/hotel-nearest-places</span><span class="card-lang lang-py">Python</span></div>
+          <img class="card-shot card-cover" src="assets/covers/hotel-nearest-places.svg" alt="" loading="lazy" width="800" height="450" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-icon">&#x1F3E8;</span>
@@ -946,7 +995,8 @@
 
         <!-- Flight Invoice RAG Chatbot -->
         <div class="project-card" data-cat="ai" data-type="personal" data-slug="flight-rag-chatbot">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-py">personal/flight-rag-chatbot</span><span class="card-lang lang-py">Python</span></div>
+          <img class="card-shot card-cover" src="assets/covers/flight-rag-chatbot.svg" alt="" loading="lazy" width="800" height="450" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-icon">&#x2708;&#xFE0F;</span>
@@ -975,7 +1025,8 @@
 
         <!-- Minecraft LLM Bot -->
         <div class="project-card" data-cat="ai" data-type="personal" data-slug="minecraft-llm-bot">
-          <div class="project-card-top"></div>
+          <div class="card-tab"><span class="fi fi-py">personal/minecraft-llm-bot</span><span class="card-lang lang-py">Python</span></div>
+          <img class="card-shot card-cover" src="assets/covers/minecraft-llm-bot.svg" alt="" loading="lazy" width="800" height="450" />
           <div class="project-card-body">
             <div class="project-header">
               <span class="project-icon">&#x1F3AE;</span>
@@ -1002,25 +1053,26 @@
           </div>
         </div>
 
-      </div><!-- end projects-grid -->
+      </div>
 
       <div class="projects-cta">
-        <a href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="projects.cta">
+        <a href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="projects.cta">
           View All on GitHub &#x2192;
         </a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== CERTIFICATIONS ===== -->
-  <section class="section section-alt" id="certifications">
-    <div class="container">
-      <h2 class="section-title" data-i18n="sec.certifications.title">Certifi<span class="highlight">cations</span></h2>
-      <p class="section-subtitle" data-i18n="sec.certifications.sub">Verified credentials from NVIDIA, DeepLearning.AI, Microsoft &amp; more</p>
+    <!-- ===== CERTIFICATIONS ===== -->
+    <section class="doc" id="certifications" data-file="certifications.yml">
+      <header class="doc-head">
+        <h2 class="section-title" data-i18n="sec.certifications.title">Certifi<span class="highlight">cations</span></h2>
+        <p class="section-subtitle" data-i18n="sec.certifications.sub">Verified credentials from NVIDIA, DeepLearning.AI, Microsoft &amp; more</p>
+      </header>
       <div class="certs-grid">
 
         <!-- NVIDIA -->
         <div class="cert-card" style="--cert-color:#76b900">
+          <span class="ext-icon" aria-hidden="true">NV</span>
           <div class="cert-issuer">NVIDIA</div>
           <div class="cert-title">Building Transformer-Based Natural Language Processing Applications</div>
           <div class="cert-date">April 20, 2024</div>
@@ -1029,6 +1081,7 @@
 
         <!-- DeepLearning.AI NLP Specialization -->
         <div class="cert-card" style="--cert-color:#e63946">
+          <span class="ext-icon" aria-hidden="true">DL</span>
           <div class="cert-issuer">DeepLearning.AI &middot; Coursera</div>
           <div class="cert-title">NLP with Classification and Vector Spaces</div>
           <div class="cert-date">November 5, 2024</div>
@@ -1036,6 +1089,7 @@
         </div>
 
         <div class="cert-card" style="--cert-color:#e63946">
+          <span class="ext-icon" aria-hidden="true">DL</span>
           <div class="cert-issuer">DeepLearning.AI &middot; Coursera</div>
           <div class="cert-title">NLP with Probabilistic Models</div>
           <div class="cert-date">November 7, 2024</div>
@@ -1043,6 +1097,7 @@
         </div>
 
         <div class="cert-card" style="--cert-color:#e63946">
+          <span class="ext-icon" aria-hidden="true">DL</span>
           <div class="cert-issuer">DeepLearning.AI &middot; Coursera</div>
           <div class="cert-title">NLP with Sequence Models</div>
           <div class="cert-date">November 9, 2024</div>
@@ -1050,6 +1105,7 @@
         </div>
 
         <div class="cert-card" style="--cert-color:#e63946">
+          <span class="ext-icon" aria-hidden="true">DL</span>
           <div class="cert-issuer">DeepLearning.AI &middot; Coursera</div>
           <div class="cert-title">NLP with Attention Models</div>
           <div class="cert-date">November 9, 2024</div>
@@ -1058,6 +1114,7 @@
 
         <!-- Microsoft Azure -->
         <div class="cert-card" style="--cert-color:#0078d4">
+          <span class="ext-icon" aria-hidden="true">MS</span>
           <div class="cert-issuer">Microsoft &middot; Coursera</div>
           <div class="cert-title">Introduction to Microsoft Azure Cloud Services</div>
           <div class="cert-date">November 18, 2024</div>
@@ -1065,6 +1122,7 @@
         </div>
 
         <div class="cert-card" style="--cert-color:#0078d4">
+          <span class="ext-icon" aria-hidden="true">MS</span>
           <div class="cert-issuer">Microsoft &middot; Coursera</div>
           <div class="cert-title">Microsoft Azure Services and Lifecycles</div>
           <div class="cert-date">November 19, 2024</div>
@@ -1072,6 +1130,7 @@
         </div>
 
         <div class="cert-card" style="--cert-color:#0078d4">
+          <span class="ext-icon" aria-hidden="true">MS</span>
           <div class="cert-issuer">Microsoft &middot; Coursera</div>
           <div class="cert-title">Microsoft Azure Management Tools and Security Solutions</div>
           <div class="cert-date">November 18, 2024</div>
@@ -1080,6 +1139,7 @@
 
         <!-- Hashgraph -->
         <div class="cert-card" style="--cert-color:#6b46c1">
+          <span class="ext-icon" aria-hidden="true">H</span>
           <div class="cert-issuer">The Hashgraph Association &middot; Hedera</div>
           <div class="cert-title">Hashgraph Developer Course</div>
           <div class="cert-date">November 21, 2024</div>
@@ -1087,58 +1147,46 @@
         </div>
 
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== CONTACT ===== -->
-  <section class="section section-alt" id="contact">
-    <div class="container">
-      <h2 class="section-title" data-i18n="sec.contact.title">Get In <span class="highlight">Touch</span></h2>
-      <p class="section-subtitle" data-i18n="sec.contact.sub">I&#8217;m open to opportunities, collaborations, and internships</p>
+    <!-- ===== CONTACT ===== -->
+    <section class="doc" id="contact" data-file="contact.sh">
+      <header class="doc-head">
+        <h2 class="section-title" data-i18n="sec.contact.title">Get In <span class="highlight">Touch</span></h2>
+        <p class="section-subtitle" data-i18n="sec.contact.sub">I&#8217;m open to opportunities, collaborations, and internships</p>
+      </header>
       <div class="contact-wrapper">
         <div class="contact-info">
+          <a class="contact-card" href="mailto:Benromdhane.Aziz@esprit.tn">
+            <span class="contact-icon fi-mail" aria-hidden="true"></span>
+            <div><strong data-i18n="contact.0">Email</strong><span>Benromdhane.Aziz@esprit.tn</span></div>
+          </a>
+          <a class="contact-card" href="https://www.linkedin.com/in/mohamed-aziz-ben-romdhane-986110408/" target="_blank" rel="noopener">
+            <span class="contact-icon fi-in" aria-hidden="true"></span>
+            <div><strong data-i18n="contact.1">LinkedIn</strong><span>Mohamed Aziz Ben Romdhane</span></div>
+          </a>
+          <a class="contact-card" href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener">
+            <span class="contact-icon fi-gh" aria-hidden="true"></span>
+            <div><strong data-i18n="contact.2">GitHub</strong><span>@benromdhaneaziz</span></div>
+          </a>
           <div class="contact-card">
-            <span class="contact-icon">&#x1F4E7;</span>
-            <div>
-              <strong data-i18n="contact.0">Email</strong>
-              <a href="mailto:Benromdhane.Aziz@esprit.tn">Benromdhane.Aziz@esprit.tn</a>
-            </div>
-          </div>
-          <div class="contact-card">
-            <span class="contact-icon">&#x1F4BC;</span>
-            <div>
-              <strong data-i18n="contact.1">LinkedIn</strong>
-              <a href="https://www.linkedin.com/in/mohamed-aziz-ben-romdhane-986110408/" target="_blank" rel="noopener">
-                Mohamed Aziz Ben Romdhane
-              </a>
-            </div>
-          </div>
-          <div class="contact-card">
-            <span class="contact-icon">&#x1F4BB;</span>
-            <div>
-              <strong data-i18n="contact.2">GitHub</strong>
-              <a href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener">@benromdhaneaziz</a>
-            </div>
-          </div>
-          <div class="contact-card">
-            <span class="contact-icon">&#x1F4CD;</span>
-            <div>
-              <strong data-i18n="info.label.location">Location</strong>
-              <span data-i18n="info.value.4">Tunisia &#x1F1F9;&#x1F1F3;</span>
-            </div>
+            <span class="contact-icon fi-pin" aria-hidden="true"></span>
+            <div><strong data-i18n="info.label.location">Location</strong><span data-i18n="info.value.4">Tunisia &#x1F1F9;&#x1F1F3;</span></div>
           </div>
         </div>
-        <form class="contact-form" id="contactForm" novalidate>
+        <form class="contact-form term-window" id="contactForm" novalidate>
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>contact.sh &#8212; bash</span></div>
+          <p class="term"><span class="t-user">visitor</span><span class="t-dim">:~$</span> <span class="t-cmd">./contact.sh</span></p>
           <div class="form-group">
-            <label for="name" data-i18n="form.name">Your Name</label>
+            <label for="name"><span class="t-prompt">&gt;</span> <span data-i18n="form.name">Your Name</span></label>
             <input type="text" id="name" name="name" placeholder="John Doe" required />
           </div>
           <div class="form-group">
-            <label for="email" data-i18n="form.email">Your Email</label>
+            <label for="email"><span class="t-prompt">&gt;</span> <span data-i18n="form.email">Your Email</span></label>
             <input type="email" id="email" name="email" placeholder="john@example.com" required />
           </div>
           <div class="form-group">
-            <label for="message" data-i18n="form.message">Message</label>
+            <label for="message"><span class="t-prompt">&gt;</span> <span data-i18n="form.message">Message</span></label>
             <textarea id="message" name="message" rows="5" placeholder="Hello! I&#x27;d like to talk about..." required></textarea>
           </div>
           <!-- Honeypot: hidden from humans, filled by bots -->
@@ -1146,26 +1194,51 @@
             <label for="company">Company</label>
             <input type="text" id="company" name="company" tabindex="-1" autocomplete="off" />
           </div>
-          <button type="submit" class="btn btn-primary btn-full" id="contactSubmit" data-i18n="form.submit">Send Message</button>
+          <button type="submit" class="btn btn-run btn-full" id="contactSubmit">
+            <span data-i18n="form.submit">Send Message</span> <kbd aria-hidden="true">&#9166;</kbd>
+          </button>
           <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
         </form>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="container">
+    <footer class="doc-end">
+      <p class="eof">-- EOF --</p>
       <p data-i18n="footer.built">Designed &amp; built by <strong>Mohamed Aziz Ben Romdhane</strong> &middot; <span id="footerYear">2026</span></p>
-      <div class="footer-links">
-        <a href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/mohamed-aziz-ben-romdhane-986110408/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:Benromdhane.Aziz@esprit.tn">Email</a>
-      </div>
+    </footer>
+  </main>
+
+  <!-- ===================== STATUS BAR ===================== -->
+  <footer class="statusbar">
+    <div class="sbar-left">
+      <span class="sbar-item sbar-branch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>
+        main
+      </span>
+      <span class="sbar-item"><i class="sbar-dot"></i><span data-i18n="status.open">Open to opportunities</span></span>
+      <span class="sbar-item sbar-hide-sm">&#9889; <b data-hud="spikes">0</b>&nbsp;spikes/s</span>
+    </div>
+    <div class="sbar-right">
+      <span class="sbar-item sbar-hide-sm" id="sbarFile">README.md</span>
+      <span class="sbar-item sbar-hide-sm">UTF-8</span>
+      <button type="button" class="sbar-item sbar-btn" data-action="chat">&#10022; AZ Assistant</button>
     </div>
   </footer>
 
-  <!-- ===== AI CHATBOT ===== -->
+  <!-- ===================== COMMAND PALETTE ===================== -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-input">
+        <span aria-hidden="true">&gt;</span>
+        <input type="text" id="paletteInput" placeholder="Type a command or search…" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" />
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- ===================== AI ASSISTANT ===================== -->
   <button type="button" class="chatbot-fab" id="chatbotFab" aria-label="Open AI assistant"
           aria-expanded="false" aria-controls="chatbotPanel" title="Ask me about Aziz's portfolio">
     <svg class="chat-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -1211,6 +1284,8 @@
   </div>
 
   <script defer src="i18n.js"></script>
+  <script defer src="ide.js"></script>
+  <script defer src="neural.js"></script>
   <script defer src="script.js"></script>
 </body>
 </html>

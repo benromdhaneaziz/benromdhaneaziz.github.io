@@ -4,15 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Travel CRM &amp; Analytics Platform — Système IA multi-agents | Mohamed Aziz Ben Romdhane</title>
-  <meta name="description" content="Un CRM voyage d'entreprise, développé chez Worldsoft, où la couche de reporting est une conversation. Au lieu de naviguer dans des tableaux de bord, un manager pose sa question et " />
+  <meta name="description" content="Un CRM voyage d&#x27;entreprise, développé chez Worldsoft, où la couche de reporting est une conversation. Au lieu de naviguer dans des tableaux de bord, un manager pose sa question et " />
   <link rel="canonical" href="https://benromdhaneaziz-github-io.vercel.app/projects/fr/travel-crm.html" />
   <link rel="alternate" hreflang="en" href="https://benromdhaneaziz-github-io.vercel.app/projects/travel-crm.html" />
   <link rel="alternate" hreflang="fr" href="https://benromdhaneaziz-github-io.vercel.app/projects/fr/travel-crm.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Travel CRM &amp; Analytics Platform — Système IA multi-agents" />
-  <meta property="og:description" content="Un CRM voyage d'entreprise, développé chez Worldsoft, où la couche de reporting est une conversation. Au lieu de naviguer dans des tableaux de bord, un manager pose sa question et " />
+  <meta property="og:description" content="Un CRM voyage d&#x27;entreprise, développé chez Worldsoft, où la couche de reporting est une conversation. Au lieu de naviguer dans des tableaux de bord, un manager pose sa question et " />
   <meta property="og:url" content="https://benromdhaneaziz-github-io.vercel.app/projects/fr/travel-crm.html" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/94076528?v=4" />
+  <meta name="theme-color" content="#0a0b10" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='.5' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='32' font-weight='800' fill='%23fff' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
@@ -24,152 +25,289 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
   <link rel="stylesheet" href="../../projects/project.css" />
 </head>
 <body>
-  <header class="navbar page-nav">
-    <div class="nav-container">
-      <a href="../../index.html#projects" class="back-link">&#8592; Tous les projets</a>
-      <nav>
-        <a href="../../index.html" class="nav-logo">AZ.</a>
-        <div class="lang-switch" role="group" aria-label="Language / Langue">
-          <a class="lang-btn" href="../travel-crm.html" hreflang="en">EN</a>
-          <a class="lang-btn active" href="travel-crm.html" hreflang="fr">FR</a>
-        </div>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-        </button>
-      </nav>
+  <script>
+    try {
+      if (localStorage.getItem('theme') !== 'light') document.body.classList.add('dark');
+      if (localStorage.getItem('explorer') === 'closed') document.body.classList.add('sb-collapsed');
+    } catch (e) { document.body.classList.add('dark'); }
+  </script>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="titlebar">
+    <div class="tb-left">
+      <span class="tb-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button type="button" class="tb-icon tb-menu" id="hamburger" aria-label="Toggle explorer" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="../../index.html" class="tb-brand" data-home>aziz<span>@</span>worldsoft<span class="tb-brand-path">: ~/portfolio/projects/worldsoft</span></a>
+    </div>
+    <button type="button" class="tb-search" id="paletteOpen" aria-haspopup="dialog" aria-controls="palette">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="tb-search-label">Rechercher projets, sections, commandes…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="tb-right">
+      <a href="../../assets/cv/Mohamed_Aziz_Ben_Romdhane_CV_FR.pdf" class="tb-cv cv-link" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>CV</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <a class="lang-btn" href="../travel-crm.html" hreflang="en">EN</a>
+        <a class="lang-btn active" href="travel-crm.html" hreflang="fr">FR</a>
+      </div>
+      <button type="button" class="tb-icon theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
     </div>
   </header>
-  <section class="project-hero">
-    <div class="container">
-      <div class="hero-badges">
+  <nav class="activitybar" aria-label="Workspace">
+    <button type="button" class="ab-btn is-active" id="explorerToggle" aria-label="Toggle explorer" aria-pressed="true" data-tip="Explorer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg>
+    </button>
+    <button type="button" class="ab-btn" data-action="palette" aria-label="Search" data-tip="Search  Ctrl K">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <a class="ab-btn" href="../../index.html#projects" aria-label="Portfolio" data-tip="projects/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </a>
+    <span class="ab-spacer"></span>
+    <a class="ab-btn ab-avatar" href="../../index.html#about" aria-label="Mohamed Aziz Ben Romdhane" data-tip="about.md">
+      <img src="https://avatars.githubusercontent.com/u/94076528?v=4" alt="" width="28" height="28" />
+    </a>
+  </nav>
+  <aside class="sidebar" id="sidebar" aria-label="Explorer">
+    <div class="sb-title">Explorateur</div>
+    <details class="tree-group" open>
+      <summary>travel-crm</summary>
+      <ul class="tree" id="navLinks">
+        <li><a href="#overview" class="fi fi-md">README.md</a></li>
+        <li><a href="#architecture" class="fi fi-viz">architecture.viz</a></li>
+        <li><a href="#notes" class="fi fi-md">notes.md</a></li>
+        <li><a href="#stack" class="fi fi-json">stack.json</a></li>
+      </ul>
+    </details>
+    <details class="tree-group" open>
+      <summary>case-studies</summary>
+      <ul class="tree">
+        <li><details class="tree-dir" open><summary class="fi fi-folder">worldsoft</summary><ul>
+          <li><a class="fi fi-py" href="curvatrip.html" data-case="curvatrip" title="CurvaTrip">curvatrip.py</a></li>
+          <li><a class="fi fi-py" href="hotel-contract-saas.html" data-case="hotel-contract-saas" title="Hotel Contract SaaS">hotel-contract-saas.py</a></li>
+          <li><a aria-current="page" class="fi fi-py active" href="travel-crm.html" data-case="travel-crm" title="Travel CRM &amp; Analytics Platform">travel-crm.py</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">internships</summary><ul>
+          <li><a class="fi fi-cs" href="pharmareport.html" data-case="pharmareport" title="PharmaReport">pharmareport.cs</a></li>
+          <li><a class="fi fi-cs" href="dotnet-core-training.html" data-case="dotnet-core-training" title=".NET Core Training Project">dotnet-core-training.cs</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">esprit</summary><ul>
+          <li><a class="fi fi-py" href="bvmt-analytics.html" data-case="bvmt-analytics" title="BVMT Analytics Platform">bvmt-analytics.py</a></li>
+          <li><a class="fi fi-py" href="anomaly-detection.html" data-case="anomaly-detection" title="Anomaly &amp; Intrusion Detection">anomaly-detection.py</a></li>
+          <li><a class="fi fi-r" href="time-series-fred.html" data-case="time-series-fred" title="Time Series — Federal Reserve (FRED)">time-series-fred.r</a></li>
+          <li><a class="fi fi-py" href="knowledge-graph.html" data-case="knowledge-graph" title="Knowledge Graph for Project Management">knowledge-graph.py</a></li>
+          <li><a class="fi fi-java" href="devops-project.html" data-case="devops-project" title="DevOps Project">devops-project.java</a></li>
+          <li><a class="fi fi-cpp" href="smart-real-estate.html" data-case="smart-real-estate" title="Smart Real Estate Agency">smart-real-estate.cpp</a></li>
+          <li><a class="fi fi-php" href="pidev.html" data-case="pidev" title="PiDev Full-Stack Web App">pidev.php</a></li>
+          <li><a class="fi fi-php" href="eschool.html" data-case="eschool" title="eSchool">eschool.php</a></li>
+          <li><a class="fi fi-java" href="javafx-sustainable.html" data-case="javafx-sustainable" title="Sustainable Development App">javafx-sustainable.java</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">personal</summary><ul>
+          <li><a class="fi fi-py" href="simple-api-logger.html" data-case="simple-api-logger" title="Simple API Logger">simple-api-logger.py</a></li>
+          <li><a class="fi fi-py" href="hotel-nearest-places.html" data-case="hotel-nearest-places" title="Hotel Nearest Places">hotel-nearest-places.py</a></li>
+          <li><a class="fi fi-py" href="flight-rag-chatbot.html" data-case="flight-rag-chatbot" title="Flight Invoice RAG Chatbot">flight-rag-chatbot.py</a></li>
+          <li><a class="fi fi-py" href="minecraft-llm-bot.html" data-case="minecraft-llm-bot" title="Minecraft LLM Bot">minecraft-llm-bot.py</a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+    <details class="tree-group" open>
+      <summary>portfolio</summary>
+      <ul class="tree">
+        <li><a class="fi fi-md" href="../../index.html#hero">README.md</a></li>
+        <li><a class="fi fi-md" href="../../index.html#about">about.md</a></li>
+        <li><a class="fi fi-log" href="../../index.html#experience">experience.log</a></li>
+        <li><a class="fi fi-json" href="../../index.html#skills">skills.json</a></li>
+        <li><a class="fi fi-dir" href="../../index.html#projects">projects/</a></li>
+        <li><a class="fi fi-sh" href="../../index.html#contact">contact.sh</a></li>
+      </ul>
+    </details>
+  </aside>
+  <div class="sb-backdrop" id="sbBackdrop" hidden></div>
+  <main class="editor" id="main">
+    <div class="tabs" role="navigation" aria-label="Open files">
+      <div class="tabs-row" id="tabs">
+        <a class="tab fi fi-md is-active" href="#overview">README.md</a>
+        <a class="tab fi fi-viz" href="#architecture">architecture.viz</a>
+        <a class="tab fi fi-md" href="#notes">notes.md</a>
+        <a class="tab fi fi-json" href="#stack">stack.json</a>
+      </div>
+      <div class="crumbs" aria-hidden="true">projects <span>›</span> worldsoft <span>›</span> travel-crm <span>›</span> <b id="crumbFile">README.md</b></div>
+    </div>
+    <section class="doc doc-overview" id="overview" data-file="README.md">
+      <p class="term"><span class="t-user">aziz@worldsoft</span><span class="t-dim">:~/projects$</span> <span class="t-cmd">cat worldsoft/travel-crm/README.md</span></p>
+      <div class="case-badges">
         <span class="project-badge company">Worldsoft</span>
         <span class="project-badge wip">Livré</span>
+        <span class="case-period">2026</span>
       </div>
-      <p class="hero-meta">2026</p>
-      <h1><span class="hero-icon">🌍</span>Travel CRM &amp; Analytics Platform</h1>
-      <p class="tagline">Système IA multi-agents</p>
-      <p class="repo-note">Dépôt privé — le code n'est pas public.</p>
-      <div class="metrics-strip">
-        <div class="metric-box"><b>8</b><span>Agents IA</span></div>
-        <div class="metric-box"><b>52</b><span>Endpoints REST</span></div>
-        <div class="metric-box"><b>SSE</b><span>Réponses en streaming</span></div>
+      <h1 class="case-title"><span class="case-icon" aria-hidden="true">🌍</span>Travel CRM &amp; Analytics Platform</h1>
+      <p class="case-tagline">Système IA multi-agents</p>
+      <p class="case-private">&#128274; Dépôt privé — le code n'est pas public.</p>
+      <div class="case-metrics">
+        <div class="case-metric"><b>8</b><span>Agents IA</span></div>
+        <div class="case-metric"><b>52</b><span>Endpoints REST</span></div>
+        <div class="case-metric"><b>SSE</b><span>Réponses en streaming</span></div>
       </div>
-    </div>
-  </section>
-  <main class="project-body">
-    <div class="container">
-      <section class="project-section">
-        <h2>Aperçu</h2>
-        <p>Un CRM voyage d'entreprise, développé chez Worldsoft, où la couche de reporting est une conversation. Au lieu de naviguer dans des tableaux de bord, un manager pose sa question et un système à 8 agents décide quel spécialiste doit y répondre : SQL, Analyste, Prévision, Anomalie, Segmentation, Hôtel, Vol, ou l'Orchestrateur qui arbitre entre eux.</p>
-        <p>Les agents tournent sur LangGraph avec DeepSeek via OpenRouter, au-dessus d'une base Oracle 11.2g exposée par 52 endpoints FastAPI. Les réponses arrivent en streaming SSE, si bien que les analyses longues s'affichent progressivement au lieu de bloquer.</p>
-        <p>Le tableau de bord Angular 17 restitue les résultats en graphiques et cartes interactives, et une chaîne d'ingestion séparée analyse les contrats hôteliers en PDF avec OCR.</p>
-      </section>
-      <section class="project-section">
-        <h2>Ce que ça fait</h2>
-        <ul class="highlight-list">
-          <li>8 agents spécialisés coordonnés par un orchestrateur, chacun avec ses propres outils et son prompt</li>
-          <li>52 endpoints REST sur Oracle 11.2g</li>
-          <li>Streaming SSE pour que les analyses en plusieurs étapes s'affichent au fil de l'eau</li>
-          <li>Tableau de bord Angular 17 avec graphiques interactifs et cartes d'itinéraires en temps réel</li>
-          <li>Analyse des contrats hôteliers en PDF avec OCR</li>
-          <li>Intégration de l'API Amadeus pour les données de vols et de tarifs</li>
-        </ul>
-      </section>
-      <section class="project-section">
-        <h2>Architecture</h2>
-        <div class="diagram"><pre class="mermaid">
-flowchart TD
-  A["Angular 17 dashboard"] --&gt;|SSE| B["FastAPI&lt;br/&gt;52 endpoints"]
-  B --&gt; C["Orchestrator agent"]
-  C --&gt; D["SQL agent"]
-  C --&gt; E["Analyst agent"]
-  C --&gt; F["Forecast agent"]
-  C --&gt; G["Anomaly agent"]
-  C --&gt; H["Segmentation agent"]
-  C --&gt; I["Hotel agent"]
-  C --&gt; J["Flight agent"]
-  D --&gt; K[("Oracle 11.2g")]
-  I --&gt; L["PDF + OCR parsing"]
-  J --&gt; M["Amadeus API"]
-  C --&gt; N["LangGraph + DeepSeek"]
-        </pre></div>
-        <p class="diagram-note">Diagramme établi à partir du code source réel.</p>
-      </section>
-      <section class="project-section">
-        <h2>Stack technique</h2>
-        <div class="stack-groups">
-          <div class="stack-group">
-            <h3>Backend</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">FastAPI</span>
-              <span class="skill-tag">SSE</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>IA</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">LangGraph</span>
-              <span class="skill-tag">LangChain</span>
-              <span class="skill-tag">DeepSeek via OpenRouter</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Frontend</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Angular 17</span>
-              <span class="skill-tag">ApexCharts</span>
-              <span class="skill-tag">MapLibre GL</span>
-              <span class="skill-tag">Streamlit test UI</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Données</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Oracle 11.2g</span>
-              <span class="skill-tag">SQLite</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Other</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Amadeus API</span>
-              <span class="skill-tag">OCR</span>
-              <span class="skill-tag">Docker</span>
-            </div>
-          </div>
+      <div class="case-intro">
+        <div class="case-summary">
+          <h2 class="section-title">Aperçu</h2>
+          <p>Un CRM voyage d'entreprise, développé chez Worldsoft, où la couche de reporting est une conversation. Au lieu de naviguer dans des tableaux de bord, un manager pose sa question et un système à 8 agents décide quel spécialiste doit y répondre : SQL, Analyste, Prévision, Anomalie, Segmentation, Hôtel, Vol, ou l'Orchestrateur qui arbitre entre eux.</p>
+          <p>Les agents tournent sur LangGraph avec DeepSeek via OpenRouter, au-dessus d'une base Oracle 11.2g exposée par 52 endpoints FastAPI. Les réponses arrivent en streaming SSE, si bien que les analyses longues s'affichent progressivement au lieu de bloquer.</p>
+          <p>Le tableau de bord Angular 17 restitue les résultats en graphiques et cartes interactives, et une chaîne d'ingestion séparée analyse les contrats hôteliers en PDF avec OCR.</p>
         </div>
-      </section>
-      <section class="project-section">
-        <h2>Notes &amp; décisions</h2>
-        <div class="note-card">
-          <h3>Mieux vaut router qu'un seul gros prompt</h3>
-          <p>Un agent unique portant tous les outils se dégrade à mesure que la boîte à outils grandit. Découper le travail en spécialistes derrière un orchestrateur garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent.</p>
+        <aside class="case-facts">
+          <div class="fact-card"><h3>Mon rôle</h3><p>J'ai livré cette plateforme chez Worldsoft, en la démarrant pendant mon stage : le système de 8 agents LangGraph, les 52 endpoints FastAPI sur Oracle, le streaming SSE et le tableau de bord Angular 17.</p></div>
+          <div class="fact-card"><h3>Le problème</h3><p>Il s'agit d'un CRM voyage d'entreprise où le reporting passait par des rapports SQL construits à la main. Au lieu de naviguer dans des tableaux de bord, un manager pose désormais sa question et un système à 8 agents décide quel spécialiste doit y répondre. L'enjeu est de garder un système multi-agents fiable à mesure que sa boîte à outils grandit, et de garder les analyses longues réactives.</p></div>
+        </aside>
+      </div>
+    </section>
+    <section class="doc" id="architecture" data-file="architecture.viz">
+      <header class="doc-head">
+        <h2 class="section-title">Architecture</h2>
+        <p class="section-subtitle">Cliquez sur un composant pour voir ce qu’il fait et pourquoi — ou lancez un parcours pour suivre une requête à travers le système.</p>
+      </header>
+      <div class="arch" data-diagram>
+        <div class="arch-toolbar" role="group" aria-label="Diagramme d’architecture"></div>
+        <div class="arch-main">
+          <div class="arch-canvas"></div>
+          <aside class="arch-inspector" aria-live="polite"></aside>
         </div>
-      </section>
-      <nav class="project-footer-nav">
-        <a class="btn btn-secondary" href="hotel-contract-saas.html">&#8592; Hotel Contract SaaS</a>
-        <a class="btn btn-secondary" href="bvmt-analytics.html">BVMT Analytics Platform &#8594;</a>
+        <div class="flow-controls" hidden>
+          <button type="button" data-flow="prev" aria-label="Previous step">&#9664;</button>
+          <span class="flow-count"></span>
+          <button type="button" data-flow="next" aria-label="Next step">&#9654;</button>
+          <button type="button" data-flow="play" aria-pressed="false">▶ Lecture</button>
+        </div>
+        <ol class="flow-steps" hidden></ol>
+        <div class="arch-fallback">
+          <h3>Composants</h3>
+          <dl>
+            <div><dt>Angular 17 dashboard &#8212; graphiques + cartes d'itinéraires</dt><dd>Le front-end, bâti avec Angular 17. Il envoie la question du manager à l'API et restitue les réponses en graphiques ApexCharts interactifs et en cartes d'itinéraires MapLibre GL en temps réel, au fil du flux SSE.</dd></div>
+            <div><dt>FastAPI &#8212; 52 endpoints</dt><dd>Le backend, avec 52 endpoints REST sur Oracle 11.2g. Les réponses reviennent en SSE pour que les analyses longues s'affichent progressivement au lieu de bloquer.</dd></div>
+            <div><dt>Orchestrator agent &#8212; arbitre entre les spécialistes</dt><dd>Reçoit chaque question et décide quel spécialiste doit y répondre. Le routage garde le prompt de chaque spécialiste court, au lieu d'un seul agent portant tous les outils.</dd></div>
+            <div><dt>SQL agent &#8212; interroge Oracle</dt><dd>Travaille sur la base Oracle 11.2g. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent.</dd></div>
+            <div><dt>Analyst agent &#8212; questions d'analyse</dt><dd>Le spécialiste Analyste. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent.</dd></div>
+            <div><dt>Forecast agent &#8212; questions de prévision</dt><dd>Le spécialiste Prévision. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent.</dd></div>
+            <div><dt>Anomaly agent &#8212; questions d'anomalies</dt><dd>Le spécialiste Anomalie. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent.</dd></div>
+            <div><dt>Segmentation agent &#8212; questions de segmentation</dt><dd>Le spécialiste Segmentation. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent.</dd></div>
+            <div><dt>Hotel agent &#8212; contrats hôteliers</dt><dd>Relié à l'analyse PDF et OCR des contrats hôteliers. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent.</dd></div>
+            <div><dt>Flight agent &#8212; vols + tarifs</dt><dd>Relié à l'API Amadeus pour les données de vols et de tarifs. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent.</dd></div>
+            <div><dt>LangGraph + DeepSeek &#8212; via OpenRouter</dt><dd>Le runtime d'agents : les agents tournent sur LangGraph (avec LangChain), et le modèle est DeepSeek via OpenRouter.</dd></div>
+            <div><dt>Oracle 11.2g &#8212; base de données</dt><dd>La base Oracle 11.2g exposée par les endpoints FastAPI et interrogée par l'agent SQL.</dd></div>
+            <div><dt>PDF + OCR parsing &#8212; contrats hôteliers</dt><dd>Une chaîne d'ingestion séparée qui analyse les contrats hôteliers en PDF avec OCR, utilisée par l'agent Hôtel.</dd></div>
+            <div><dt>Amadeus API &#8212; vols + tarifs</dt><dd>L'API externe derrière l'agent Vol pour les données de vols et de tarifs.</dd></div>
+          </dl>
+          <h3>Une question, routée vers le bon spécialiste</h3>
+          <ol>
+            <li><strong>Le manager pose sa question</strong> &#8212; La question est posée dans le tableau de bord Angular 17 et envoyée à FastAPI, qui expose 52 endpoints REST sur Oracle 11.2g. La réponse reviendra sous forme de flux SSE.</li>
+            <li><strong>Passage à l'orchestrateur</strong> &#8212; FastAPI confie la question à l'agent orchestrateur.</li>
+            <li><strong>L'orchestrateur choisit un spécialiste</strong> &#8212; Tournant sur LangGraph avec DeepSeek via OpenRouter, l'orchestrateur décide lequel des sept spécialistes doit répondre.</li>
+            <li><strong>Les questions de données vont à l'agent SQL</strong> &#8212; Quand la réponse se trouve dans la base, la route passe par l'agent SQL, qui a ses propres outils et son prompt.</li>
+            <li><strong>L'agent SQL interroge Oracle</strong> &#8212; L'agent SQL travaille sur Oracle 11.2g et renvoie son résultat à l'orchestrateur.</li>
+            <li><strong>Les questions analytiques vont aux autres spécialistes</strong> &#8212; Analyste, Prévision, Anomalie et Segmentation sont des agents distincts, chacun avec ses outils et son prompt : une mauvaise réponse est imputable à l'un d'eux.</li>
+            <li><strong>Les questions hôtel et vol</strong> &#8212; L'agent Hôtel est relié à l'analyse PDF et OCR des contrats hôteliers, et l'agent Vol à l'API Amadeus pour les données de vols et de tarifs.</li>
+            <li><strong>La réponse revient en flux</strong> &#8212; Les réponses sont diffusées en SSE, si bien que les analyses en plusieurs étapes s'affichent au fil de l'eau. Le tableau de bord les restitue en graphiques interactifs et en cartes d'itinéraires en temps réel.</li>
+          </ol>
+        </div>
+      </div>
+      <script type="application/json" id="diagram-data">{"nodes": [{"id": "dash", "label": "Angular 17 dashboard", "sub": "graphiques + cartes d'itinéraires", "kind": "client", "info": "Le front-end, bâti avec Angular 17. Il envoie la question du manager à l'API et restitue les réponses en graphiques ApexCharts interactifs et en cartes d'itinéraires MapLibre GL en temps réel, au fil du flux SSE.", "layer": 0}, {"id": "api", "label": "FastAPI", "sub": "52 endpoints", "kind": "service", "info": "Le backend, avec 52 endpoints REST sur Oracle 11.2g. Les réponses reviennent en SSE pour que les analyses longues s'affichent progressivement au lieu de bloquer.", "layer": 1}, {"id": "orch", "label": "Orchestrator agent", "sub": "arbitre entre les spécialistes", "kind": "agent", "info": "Reçoit chaque question et décide quel spécialiste doit y répondre. Le routage garde le prompt de chaque spécialiste court, au lieu d'un seul agent portant tous les outils.", "layer": 2}, {"id": "sql", "label": "SQL agent", "sub": "interroge Oracle", "kind": "agent", "info": "Travaille sur la base Oracle 11.2g. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent.", "layer": 3}, {"id": "analyst", "label": "Analyst agent", "sub": "questions d'analyse", "kind": "agent", "info": "Le spécialiste Analyste. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent.", "layer": 3}, {"id": "forecast", "label": "Forecast agent", "sub": "questions de prévision", "kind": "agent", "info": "Le spécialiste Prévision. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent.", "layer": 3}, {"id": "anomaly", "label": "Anomaly agent", "sub": "questions d'anomalies", "kind": "agent", "info": "Le spécialiste Anomalie. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent.", "layer": 3}, {"id": "segment", "label": "Segmentation agent", "sub": "questions de segmentation", "kind": "agent", "info": "Le spécialiste Segmentation. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent.", "layer": 3}, {"id": "hotel", "label": "Hotel agent", "sub": "contrats hôteliers", "kind": "agent", "info": "Relié à l'analyse PDF et OCR des contrats hôteliers. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent.", "layer": 3}, {"id": "flight", "label": "Flight agent", "sub": "vols + tarifs", "kind": "agent", "info": "Relié à l'API Amadeus pour les données de vols et de tarifs. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent.", "layer": 3}, {"id": "graph", "label": "LangGraph + DeepSeek", "sub": "via OpenRouter", "kind": "agent", "info": "Le runtime d'agents : les agents tournent sur LangGraph (avec LangChain), et le modèle est DeepSeek via OpenRouter.", "layer": 3}, {"id": "db", "label": "Oracle 11.2g", "sub": "base de données", "kind": "data", "info": "La base Oracle 11.2g exposée par les endpoints FastAPI et interrogée par l'agent SQL.", "layer": 4}, {"id": "ocr", "label": "PDF + OCR parsing", "sub": "contrats hôteliers", "kind": "service", "info": "Une chaîne d'ingestion séparée qui analyse les contrats hôteliers en PDF avec OCR, utilisée par l'agent Hôtel.", "layer": 4}, {"id": "amadeus", "label": "Amadeus API", "sub": "vols + tarifs", "kind": "external", "info": "L'API externe derrière l'agent Vol pour les données de vols et de tarifs.", "layer": 4}], "edges": [{"from": "dash", "to": "api", "label": "SSE"}, {"from": "api", "to": "orch"}, {"from": "orch", "to": "graph", "label": "tourne sur"}, {"from": "orch", "to": "sql"}, {"from": "orch", "to": "analyst"}, {"from": "orch", "to": "forecast"}, {"from": "orch", "to": "anomaly"}, {"from": "orch", "to": "segment"}, {"from": "orch", "to": "hotel"}, {"from": "orch", "to": "flight"}, {"from": "sql", "to": "db"}, {"from": "hotel", "to": "ocr"}, {"from": "flight", "to": "amadeus"}], "flows": [{"title": "Une question, routée vers le bon spécialiste", "steps": [{"nodes": ["dash", "api"], "edges": [["dash", "api"]], "title": "Le manager pose sa question", "body": "La question est posée dans le tableau de bord Angular 17 et envoyée à FastAPI, qui expose 52 endpoints REST sur Oracle 11.2g. La réponse reviendra sous forme de flux SSE."}, {"nodes": ["api", "orch"], "edges": [["api", "orch"]], "title": "Passage à l'orchestrateur", "body": "FastAPI confie la question à l'agent orchestrateur."}, {"nodes": ["orch", "graph"], "edges": [["orch", "graph"]], "title": "L'orchestrateur choisit un spécialiste", "body": "Tournant sur LangGraph avec DeepSeek via OpenRouter, l'orchestrateur décide lequel des sept spécialistes doit répondre."}, {"nodes": ["orch", "sql"], "edges": [["orch", "sql"]], "title": "Les questions de données vont à l'agent SQL", "body": "Quand la réponse se trouve dans la base, la route passe par l'agent SQL, qui a ses propres outils et son prompt."}, {"nodes": ["sql", "db"], "edges": [["sql", "db"]], "title": "L'agent SQL interroge Oracle", "body": "L'agent SQL travaille sur Oracle 11.2g et renvoie son résultat à l'orchestrateur."}, {"nodes": ["orch", "analyst", "forecast", "anomaly", "segment"], "edges": [["orch", "analyst"], ["orch", "forecast"], ["orch", "anomaly"], ["orch", "segment"]], "title": "Les questions analytiques vont aux autres spécialistes", "body": "Analyste, Prévision, Anomalie et Segmentation sont des agents distincts, chacun avec ses outils et son prompt : une mauvaise réponse est imputable à l'un d'eux."}, {"nodes": ["orch", "hotel", "ocr", "flight", "amadeus"], "edges": [["orch", "hotel"], ["hotel", "ocr"], ["orch", "flight"], ["flight", "amadeus"]], "title": "Les questions hôtel et vol", "body": "L'agent Hôtel est relié à l'analyse PDF et OCR des contrats hôteliers, et l'agent Vol à l'API Amadeus pour les données de vols et de tarifs."}, {"nodes": ["dash", "api"], "edges": [["dash", "api"]], "title": "La réponse revient en flux", "body": "Les réponses sont diffusées en SSE, si bien que les analyses en plusieurs étapes s'affichent au fil de l'eau. Le tableau de bord les restitue en graphiques interactifs et en cartes d'itinéraires en temps réel."}]}], "ui": {"explore": "Explorer", "play": "▶ Lecture", "pause": "❚❚ Pause", "step": "Étape", "of": "sur", "receives": "Reçoit de", "sends": "Envoie à", "involved": "Composants impliqués", "inspector": "Inspecteur", "hint": "Cliquez sur un composant du diagramme pour voir ce qu’il fait, pourquoi il est conçu ainsi et avec quoi il communique.", "diagramLabel": "Diagramme d’architecture", "components": "Composants", "flows": "Parcours de requêtes", "kinds": {"client": "Client", "gateway": "Passerelle", "service": "Service", "agent": "IA / agent", "data": "Stockage", "external": "Service externe", "infra": "Infrastructure"}}}</script>
+    </section>
+    <section class="doc" id="notes" data-file="notes.md">
+      <header class="doc-head">
+        <h2 class="section-title">Notes d’ingénierie</h2>
+        <p class="section-subtitle">Comment ça marche, les choix derrière, et ce qui en est sorti.</p>
+      </header>
+      <div class="notes">
+        <section class="note-section">
+          <h3>Comment ça marche</h3>
+          <ul class="bullet-list"><li>Le tableau de bord Angular 17 envoie une question à FastAPI, qui expose 52 endpoints REST sur Oracle 11.2g. Les réponses reviennent en streaming SSE.</li><li>Un agent orchestrateur, qui tourne sur LangGraph avec DeepSeek via OpenRouter, décide quel spécialiste doit répondre.</li><li>Sept spécialistes se tiennent derrière lui, chacun avec ses outils et son prompt : SQL, Analyste, Prévision, Anomalie, Segmentation, Hôtel et Vol.</li><li>L'agent SQL travaille sur Oracle 11.2g, l'agent Hôtel est relié à l'analyse PDF et OCR des contrats hôteliers, et l'agent Vol à l'API Amadeus pour les données de vols et de tarifs.</li><li>Le tableau de bord restitue les résultats en graphiques interactifs (ApexCharts) et en cartes d'itinéraires en temps réel (MapLibre GL) ; une interface Streamlit sert aux tests.</li></ul>
+        </section>
+        <section class="note-section">
+          <h3>Ce que ça fait</h3>
+          <ul class="bullet-list"><li>8 agents spécialisés coordonnés par un orchestrateur, chacun avec ses propres outils et son prompt</li><li>52 endpoints REST sur Oracle 11.2g</li><li>Streaming SSE pour que les analyses en plusieurs étapes s'affichent au fil de l'eau</li><li>Tableau de bord Angular 17 avec graphiques interactifs et cartes d'itinéraires en temps réel</li><li>Analyse des contrats hôteliers en PDF avec OCR</li><li>Intégration de l'API Amadeus pour les données de vols et de tarifs</li></ul>
+        </section>
+        <section class="note-section">
+          <h3>Décisions clés</h3>
+          <div class="card-grid">
+            <article class="note-card"><span class="note-id">D01</span><h4>Router plutôt qu'un seul gros prompt</h4><p>Un agent unique portant tous les outils se dégrade à mesure que la boîte à outils grandit. Découper le travail en spécialistes derrière un orchestrateur garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent.</p></article>
+            <article class="note-card"><span class="note-id">D02</span><h4>Chaque spécialiste possède sa propre source</h4><p>Chaque spécialiste a ses propres outils et son prompt, et les intégrations sont rattachées à l'agent qui en a besoin : l'agent Hôtel est relié à l'analyse PDF et OCR, et l'agent Vol à l'API Amadeus.</p></article>
+          </div>
+        </section>
+        <section class="note-section">
+          <h3>Difficultés</h3>
+          <div class="card-grid">
+            <article class="note-card is-challenge"><span class="note-id">C01</span><h4>Des analyses longues qui ne doivent pas bloquer</h4><p>Les analyses en plusieurs étapes prennent du temps à produire. Les réponses sont diffusées en SSE, si bien que les analyses longues s'affichent progressivement dans le tableau de bord au lieu de bloquer jusqu'à la fin.</p></article>
+          </div>
+        </section>
+        <section class="note-section">
+          <h3>Résultats</h3>
+          <ul class="bullet-list check-list"><li>8 agents spécialisés coordonnés par un orchestrateur, chacun avec ses outils et son prompt.</li><li>52 endpoints FastAPI sur Oracle 11.2g, avec streaming SSE des réponses.</li><li>KPI, graphiques et cartes en libre-service dans un tableau de bord Angular 17, à la place des rapports SQL construits à la main.</li><li>Livré, avec les données de vols et de tarifs Amadeus et l'analyse des contrats hôteliers en PDF avec OCR intégrées.</li></ul>
+        </section>
+      </div>
+    </section>
+    <section class="doc" id="stack" data-file="stack.json">
+      <header class="doc-head">
+        <h2 class="section-title">Stack technique</h2>
+        <p class="section-subtitle">Bibliothèques, services et outils, regroupés par couche.</p>
+      </header>
+      <div class="code-window">
+        <div class="code-bar"><span class="fi fi-json">stack.json</span><span class="code-meta">JSON &#183; UTF-8</span></div>
+        <div class="code">
+          <div class="ln"><span class="lc"><span class="tk-p">{</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Backend"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Python"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"FastAPI"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"SSE"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"IA"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"LangGraph"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"LangChain"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"DeepSeek via OpenRouter"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Frontend"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Angular 17"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"ApexCharts"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"MapLibre GL"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Streamlit test UI"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Données"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Oracle 11.2g"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"SQLite"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Other"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Amadeus API"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"OCR"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Docker"</span><span class="tk-p">]</span></span></div>
+          <div class="ln"><span class="lc"><span class="tk-p">}</span></span></div>
+        </div>
+      </div>
+    </section>
+    <footer class="doc-end">
+      <nav class="case-nav">
+        <a href="hotel-contract-saas.html"><small>&#8592; fichier précédent &#183; hotel-contract-saas.py</small><strong>Hotel Contract SaaS</strong></a>
+        <a class="next" href="bvmt-analytics.html"><small>fichier suivant &#183; bvmt-analytics.py &#8594;</small><strong>BVMT Analytics Platform</strong></a>
       </nav>
-    </div>
-  </main>
-  <footer class="footer">
-    <div class="container">
+      <p class="eof">-- EOF --</p>
       <p>Conçu &amp; développé par <strong>Mohamed Aziz Ben Romdhane</strong> &middot; <span id="footerYear">2026</span></p>
-      <div class="footer-links">
-        <a href="../../index.html">Portfolio</a>
-        <a href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:Benromdhane.Aziz@esprit.tn">Email</a>
-      </div>
+    </footer>
+  </main>
+  <footer class="statusbar">
+    <div class="sbar-left">
+      <span class="sbar-item sbar-branch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>main</span>
+      <span class="sbar-item">Worldsoft</span>
+      <span class="sbar-item sbar-hide-sm">Livré</span>
+    </div>
+    <div class="sbar-right">
+      <span class="sbar-item sbar-hide-sm" id="sbarFile">README.md</span>
+      <span class="sbar-item">FR</span>
+      <span class="sbar-item sbar-hide-sm">UTF-8</span>
     </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-  <script src="../../projects/project.js"></script>
+  <div class="palette" id="palette" hidden>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-input">
+        <span aria-hidden="true">&gt;</span>
+        <input type="text" id="paletteInput" placeholder="Tapez une commande ou cherchez…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" />
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+    </div>
+  </div>
+  <script defer src="../../ide.js"></script>
+  <script defer src="../../projects/diagram.js"></script>
+  <script defer src="../../projects/project.js"></script>
 </body>
 </html>

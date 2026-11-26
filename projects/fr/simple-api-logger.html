@@ -4,15 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Simple API Logger — Journalisation FastAPI avec tableau de bord | Mohamed Aziz Ben Romdhane</title>
-  <meta name="description" content="Un service REST léger qui journalise chaque requête qui le traverse et affiche le résultat sur un tableau de bord en direct. Un middleware maison capture la méthode, l'URL, le corp" />
+  <meta name="description" content="Un service REST léger qui journalise chaque requête qui le traverse et affiche le résultat sur un tableau de bord en direct. Un middleware maison capture la méthode, l&#x27;URL, le corp" />
   <link rel="canonical" href="https://benromdhaneaziz-github-io.vercel.app/projects/fr/simple-api-logger.html" />
   <link rel="alternate" hreflang="en" href="https://benromdhaneaziz-github-io.vercel.app/projects/simple-api-logger.html" />
   <link rel="alternate" hreflang="fr" href="https://benromdhaneaziz-github-io.vercel.app/projects/fr/simple-api-logger.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Simple API Logger — Journalisation FastAPI avec tableau de bord" />
-  <meta property="og:description" content="Un service REST léger qui journalise chaque requête qui le traverse et affiche le résultat sur un tableau de bord en direct. Un middleware maison capture la méthode, l'URL, le corp" />
+  <meta property="og:description" content="Un service REST léger qui journalise chaque requête qui le traverse et affiche le résultat sur un tableau de bord en direct. Un middleware maison capture la méthode, l&#x27;URL, le corp" />
   <meta property="og:url" content="https://benromdhaneaziz-github-io.vercel.app/projects/fr/simple-api-logger.html" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta property="og:image" content="https://benromdhaneaziz-github-io.vercel.app/assets/screenshots/simple-api-logger-1.png" />
+  <meta name="theme-color" content="#0a0b10" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='.5' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='32' font-weight='800' fill='%23fff' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
@@ -24,121 +25,305 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
   <link rel="stylesheet" href="../../projects/project.css" />
 </head>
 <body>
-  <header class="navbar page-nav">
-    <div class="nav-container">
-      <a href="../../index.html#projects" class="back-link">&#8592; Tous les projets</a>
-      <nav>
-        <a href="../../index.html" class="nav-logo">AZ.</a>
-        <div class="lang-switch" role="group" aria-label="Language / Langue">
-          <a class="lang-btn" href="../simple-api-logger.html" hreflang="en">EN</a>
-          <a class="lang-btn active" href="simple-api-logger.html" hreflang="fr">FR</a>
-        </div>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-        </button>
-      </nav>
+  <script>
+    try {
+      if (localStorage.getItem('theme') !== 'light') document.body.classList.add('dark');
+      if (localStorage.getItem('explorer') === 'closed') document.body.classList.add('sb-collapsed');
+    } catch (e) { document.body.classList.add('dark'); }
+  </script>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="titlebar">
+    <div class="tb-left">
+      <span class="tb-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button type="button" class="tb-icon tb-menu" id="hamburger" aria-label="Toggle explorer" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="../../index.html" class="tb-brand" data-home>aziz<span>@</span>worldsoft<span class="tb-brand-path">: ~/portfolio/projects/personal</span></a>
+    </div>
+    <button type="button" class="tb-search" id="paletteOpen" aria-haspopup="dialog" aria-controls="palette">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="tb-search-label">Rechercher projets, sections, commandes…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="tb-right">
+      <a href="../../assets/cv/Mohamed_Aziz_Ben_Romdhane_CV_FR.pdf" class="tb-cv cv-link" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>CV</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <a class="lang-btn" href="../simple-api-logger.html" hreflang="en">EN</a>
+        <a class="lang-btn active" href="simple-api-logger.html" hreflang="fr">FR</a>
+      </div>
+      <button type="button" class="tb-icon theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
     </div>
   </header>
-  <section class="project-hero">
-    <div class="container">
-      <div class="hero-badges">
+  <nav class="activitybar" aria-label="Workspace">
+    <button type="button" class="ab-btn is-active" id="explorerToggle" aria-label="Toggle explorer" aria-pressed="true" data-tip="Explorer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg>
+    </button>
+    <button type="button" class="ab-btn" data-action="palette" aria-label="Search" data-tip="Search  Ctrl K">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <a class="ab-btn" href="../../index.html#projects" aria-label="Portfolio" data-tip="projects/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </a>
+    <a class="ab-btn" href="https://github.com/benromdhaneaziz/Simple-Api-Logger" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+    </a>
+    <span class="ab-spacer"></span>
+    <a class="ab-btn ab-avatar" href="../../index.html#about" aria-label="Mohamed Aziz Ben Romdhane" data-tip="about.md">
+      <img src="https://avatars.githubusercontent.com/u/94076528?v=4" alt="" width="28" height="28" />
+    </a>
+  </nav>
+  <aside class="sidebar" id="sidebar" aria-label="Explorer">
+    <div class="sb-title">Explorateur</div>
+    <details class="tree-group" open>
+      <summary>simple-api-logger</summary>
+      <ul class="tree" id="navLinks">
+        <li><a href="#overview" class="fi fi-md">README.md</a></li>
+        <li><a href="#architecture" class="fi fi-viz">architecture.viz</a></li>
+        <li><a href="#notes" class="fi fi-md">notes.md</a></li>
+        <li><a href="#screens" class="fi fi-dir">screens/</a></li>
+        <li><a href="#stack" class="fi fi-json">stack.json</a></li>
+      </ul>
+    </details>
+    <details class="tree-group" open>
+      <summary>case-studies</summary>
+      <ul class="tree">
+        <li><details class="tree-dir" open><summary class="fi fi-folder">worldsoft</summary><ul>
+          <li><a class="fi fi-py" href="curvatrip.html" data-case="curvatrip" title="CurvaTrip">curvatrip.py</a></li>
+          <li><a class="fi fi-py" href="hotel-contract-saas.html" data-case="hotel-contract-saas" title="Hotel Contract SaaS">hotel-contract-saas.py</a></li>
+          <li><a class="fi fi-py" href="travel-crm.html" data-case="travel-crm" title="Travel CRM &amp; Analytics Platform">travel-crm.py</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">internships</summary><ul>
+          <li><a class="fi fi-cs" href="pharmareport.html" data-case="pharmareport" title="PharmaReport">pharmareport.cs</a></li>
+          <li><a class="fi fi-cs" href="dotnet-core-training.html" data-case="dotnet-core-training" title=".NET Core Training Project">dotnet-core-training.cs</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">esprit</summary><ul>
+          <li><a class="fi fi-py" href="bvmt-analytics.html" data-case="bvmt-analytics" title="BVMT Analytics Platform">bvmt-analytics.py</a></li>
+          <li><a class="fi fi-py" href="anomaly-detection.html" data-case="anomaly-detection" title="Anomaly &amp; Intrusion Detection">anomaly-detection.py</a></li>
+          <li><a class="fi fi-r" href="time-series-fred.html" data-case="time-series-fred" title="Time Series — Federal Reserve (FRED)">time-series-fred.r</a></li>
+          <li><a class="fi fi-py" href="knowledge-graph.html" data-case="knowledge-graph" title="Knowledge Graph for Project Management">knowledge-graph.py</a></li>
+          <li><a class="fi fi-java" href="devops-project.html" data-case="devops-project" title="DevOps Project">devops-project.java</a></li>
+          <li><a class="fi fi-cpp" href="smart-real-estate.html" data-case="smart-real-estate" title="Smart Real Estate Agency">smart-real-estate.cpp</a></li>
+          <li><a class="fi fi-php" href="pidev.html" data-case="pidev" title="PiDev Full-Stack Web App">pidev.php</a></li>
+          <li><a class="fi fi-php" href="eschool.html" data-case="eschool" title="eSchool">eschool.php</a></li>
+          <li><a class="fi fi-java" href="javafx-sustainable.html" data-case="javafx-sustainable" title="Sustainable Development App">javafx-sustainable.java</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">personal</summary><ul>
+          <li><a aria-current="page" class="fi fi-py active" href="simple-api-logger.html" data-case="simple-api-logger" title="Simple API Logger">simple-api-logger.py</a></li>
+          <li><a class="fi fi-py" href="hotel-nearest-places.html" data-case="hotel-nearest-places" title="Hotel Nearest Places">hotel-nearest-places.py</a></li>
+          <li><a class="fi fi-py" href="flight-rag-chatbot.html" data-case="flight-rag-chatbot" title="Flight Invoice RAG Chatbot">flight-rag-chatbot.py</a></li>
+          <li><a class="fi fi-py" href="minecraft-llm-bot.html" data-case="minecraft-llm-bot" title="Minecraft LLM Bot">minecraft-llm-bot.py</a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+    <details class="tree-group" open>
+      <summary>portfolio</summary>
+      <ul class="tree">
+        <li><a class="fi fi-md" href="../../index.html#hero">README.md</a></li>
+        <li><a class="fi fi-md" href="../../index.html#about">about.md</a></li>
+        <li><a class="fi fi-log" href="../../index.html#experience">experience.log</a></li>
+        <li><a class="fi fi-json" href="../../index.html#skills">skills.json</a></li>
+        <li><a class="fi fi-dir" href="../../index.html#projects">projects/</a></li>
+        <li><a class="fi fi-sh" href="../../index.html#contact">contact.sh</a></li>
+      </ul>
+    </details>
+  </aside>
+  <div class="sb-backdrop" id="sbBackdrop" hidden></div>
+  <main class="editor" id="main">
+    <div class="tabs" role="navigation" aria-label="Open files">
+      <div class="tabs-row" id="tabs">
+        <a class="tab fi fi-md is-active" href="#overview">README.md</a>
+        <a class="tab fi fi-viz" href="#architecture">architecture.viz</a>
+        <a class="tab fi fi-md" href="#notes">notes.md</a>
+        <a class="tab fi fi-dir" href="#screens">screens/</a>
+        <a class="tab fi fi-json" href="#stack">stack.json</a>
+      </div>
+      <div class="crumbs" aria-hidden="true">projects <span>›</span> personal <span>›</span> simple-api-logger <span>›</span> <b id="crumbFile">README.md</b></div>
+    </div>
+    <section class="doc doc-overview" id="overview" data-file="README.md">
+      <p class="term"><span class="t-user">aziz@worldsoft</span><span class="t-dim">:~/projects$</span> <span class="t-cmd">cat personal/simple-api-logger/README.md</span></p>
+      <div class="case-badges">
         <span class="project-badge ">Personnel</span>
         <span class="project-badge wip">Terminé</span>
+        <span class="case-period">2025</span>
       </div>
-      <p class="hero-meta">2025</p>
-      <h1><span class="hero-icon">🔌</span>Simple API Logger</h1>
-      <p class="tagline">Journalisation FastAPI avec tableau de bord</p>
-      <div class="hero-links">
-        <a class="btn btn-secondary" href="https://github.com/benromdhaneaziz/Simple-Api-Logger" target="_blank" rel="noopener">GitHub &#8599;</a>
+      <h1 class="case-title"><span class="case-icon" aria-hidden="true">🔌</span>Simple API Logger</h1>
+      <p class="case-tagline">Journalisation FastAPI avec tableau de bord</p>
+      <div class="case-links">
+        <a class="btn btn-run" href="https://github.com/benromdhaneaziz/Simple-Api-Logger" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg><span>GitHub</span> &#8599;</a>
       </div>
-      <div class="metrics-strip">
-        <div class="metric-box"><b>3</b><span>Endpoints d'API</span></div>
-        <div class="metric-box"><b>5s</b><span>Rafraîchissement</span></div>
+      <div class="case-metrics">
+        <div class="case-metric"><b>3</b><span>Endpoints d'API</span></div>
+        <div class="case-metric"><b>5s</b><span>Rafraîchissement</span></div>
       </div>
-    </div>
-  </section>
-  <main class="project-body">
-    <div class="container">
-      <section class="project-section">
-        <h2>Aperçu</h2>
-        <p>Un service REST léger qui journalise chaque requête qui le traverse et affiche le résultat sur un tableau de bord en direct. Un middleware maison capture la méthode, l'URL, le corps, le code de statut et le temps de réponse de chaque appel et les stocke dans SQLite.</p>
-        <p>Il embarque un interrupteur de panne volontaire : envoyer un message « trigger500 » provoque une division par zéro, ce qui permet d'éprouver la gestion et la journalisation des erreurs à la demande plutôt que de l'espérer.</p>
-      </section>
-      <section class="project-section">
-        <h2>Ce que ça fait</h2>
-        <ul class="highlight-list">
-          <li>POST /api/log pour enregistrer une entrée, GET /api/logs avec filtres de statut et de limite, GET /api/stats pour les statistiques</li>
-          <li>Statistiques : total des requêtes, succès contre erreurs, temps de réponse moyen et endpoints les plus sollicités</li>
-          <li>Middleware ASGI maison qui capture chaque requête, y compris les échecs</li>
-          <li>Tableau de bord Bootstrap 5 / Jinja2 rafraîchi toutes les 5 secondes</li>
-          <li>Mécanisme trigger500 pour tester volontairement les chemins d'erreur</li>
-        </ul>
-      </section>
-      <section class="project-section">
-        <h2>Architecture</h2>
-        <div class="diagram"><pre class="mermaid">
-flowchart LR
-  A["Client request"] --&gt; B["Logging middleware&lt;br/&gt;method, URL, body, status, time"]
-  B --&gt; C["FastAPI routes"]
-  B --&gt; D[("SQLite")]
-  D --&gt; E["GET /api/logs"]
-  D --&gt; F["GET /api/stats"]
-  E --&gt; G["Jinja2 dashboard&lt;br/&gt;auto-refresh 5s"]
-  F --&gt; G
-        </pre></div>
-        <p class="diagram-note">Diagramme établi à partir du code source réel.</p>
-      </section>
-      <section class="project-section">
-        <h2>Stack technique</h2>
-        <div class="stack-groups">
-          <div class="stack-group">
-            <h3>Backend</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">FastAPI</span>
-              <span class="skill-tag">Uvicorn</span>
-              <span class="skill-tag">SQLite</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Frontend</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Jinja2</span>
-              <span class="skill-tag">Bootstrap 5</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Patrons</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">ASGI middleware</span>
-              <span class="skill-tag">REST</span>
-            </div>
-          </div>
+      <div class="case-intro">
+        <div class="case-summary">
+          <h2 class="section-title">Aperçu</h2>
+          <p>Un service REST léger qui journalise chaque requête qui le traverse et affiche le résultat sur un tableau de bord en direct. Un middleware maison capture la méthode, l'URL, le corps, le code de statut et le temps de réponse de chaque appel et les stocke dans SQLite.</p>
+          <p>Il embarque un interrupteur de panne volontaire : envoyer un message « trigger500 » provoque une division par zéro, ce qui permet d'éprouver la gestion et la journalisation des erreurs à la demande plutôt que de l'espérer.</p>
         </div>
-      </section>
-      <nav class="project-footer-nav">
-        <a class="btn btn-secondary" href="devops-project.html">&#8592; DevOps Project</a>
-        <a class="btn btn-secondary" href="smart-real-estate.html">Smart Real Estate Agency &#8594;</a>
-      </nav>
-    </div>
-  </main>
-  <footer class="footer">
-    <div class="container">
-      <p>Conçu &amp; développé par <strong>Mohamed Aziz Ben Romdhane</strong> &middot; <span id="footerYear">2026</span></p>
-      <div class="footer-links">
-        <a href="../../index.html">Portfolio</a>
-        <a href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:Benromdhane.Aziz@esprit.tn">Email</a>
+        <aside class="case-facts">
+          <div class="fact-card"><h3>Mon rôle</h3><p>Projet personnel. J'ai conçu et réalisé l'API, le middleware, les requêtes de statistiques et le dashboard.</p></div>
+          <div class="fact-card"><h3>Le problème</h3><p>Quand on construit ou teste une API, on veut voir chaque appel, sa durée et ses échecs, et provoquer des erreurs à volonté plutôt que de les attendre. Ce service y répond de façon simple et autonome : un logger qui s'enregistre lui-même.</p></div>
+        </aside>
       </div>
+    </section>
+    <section class="doc" id="architecture" data-file="architecture.viz">
+      <header class="doc-head">
+        <h2 class="section-title">Architecture</h2>
+        <p class="section-subtitle">Cliquez sur un composant pour voir ce qu’il fait et pourquoi — ou lancez un parcours pour suivre une requête à travers le système.</p>
+      </header>
+      <div class="arch" data-diagram>
+        <div class="arch-toolbar" role="group" aria-label="Diagramme d’architecture"></div>
+        <div class="arch-main">
+          <div class="arch-canvas"></div>
+          <aside class="arch-inspector" aria-live="polite"></aside>
+        </div>
+        <div class="flow-controls" hidden>
+          <button type="button" data-flow="prev" aria-label="Previous step">&#9664;</button>
+          <span class="flow-count"></span>
+          <button type="button" data-flow="next" aria-label="Next step">&#9654;</button>
+          <button type="button" data-flow="play" aria-pressed="false">▶ Lecture</button>
+        </div>
+        <ol class="flow-steps" hidden></ol>
+        <div class="arch-fallback">
+          <h3>Composants</h3>
+          <dl>
+            <div><dt>API client &#8212; curl, tests, autres services</dt><dd>Tout ce qui appelle l'API. Chaque requête, réussie ou non, finit en une ligne du journal.</dd></div>
+            <div><dt>Dashboard &#8212; Jinja2 + Bootstrap 5 + JS</dt><dd>Une page unique avec des cartes de statistiques, un tableau des endpoints les plus appelés et un tableau de logs avec filtre de statut. Du JavaScript la rafraîchit toutes les 5 secondes.</dd></div>
+            <div><dt>LoggingMiddleware &#8212; capture chaque requête</dt><dd>Un middleware ASGI personnalisé qui enveloppe toute l'application. Il chronomètre la requête, lit et rejoue le corps, et écrit la ligne de log après la réponse, y compris lorsque la route lève une exception.</dd></div>
+            <div><dt>FastAPI routers &#8212; /api/log, /api/logs, /api/stats</dt><dd>POST /api/log valide un LogEntry avec Pydantic et le stocke, GET /api/logs renvoie les entrées filtrées par code de statut et par limite, et GET /api/stats exécute les requêtes d'agrégation.</dd></div>
+            <div><dt>SQLite &#8212; logs.db, table logs</dt><dd>Une table logs avec id, horodatage, méthode, chemin, corps de requête, code de statut et temps de réponse. Les statistiques sont calculées en SQL.</dd></div>
+          </dl>
+          <h3>Ce qui arrive à une requête</h3>
+          <ol>
+            <li><strong>La requête est interceptée</strong> &#8212; Un appel comme POST /api/log atteint d'abord le middleware. Il démarre un chronomètre et lit le corps brut.</li>
+            <li><strong>Le corps est rejoué</strong> &#8212; Lire le corps d'une requête le consomme : le middleware substitue donc une fonction receive qui resert les mêmes octets, et la route peut encore les analyser.</li>
+            <li><strong>La route s'exécute</strong> &#8212; call_next passe la requête au routeur. Le contenu est validé comme un LogEntry. Si le message est trigger500, la route divise par zéro volontairement.</li>
+            <li><strong>La route stocke sa propre entrée</strong> &#8212; Sur le chemin normal, POST /api/log insère une ligne avec le statut 200, puis met à jour son temps de réponse. Un appel trigger500 échoue avant cette étape.</li>
+            <li><strong>Le middleware journalise le résultat</strong> &#8212; Après la réponse, ou après une exception, enregistrée avec le statut 500 puis relancée pour que FastAPI renvoie bien l'erreur, le middleware insère la méthode, l'URL complète, le corps, le statut et la durée.</li>
+            <li><strong>Le dashboard relit les données</strong> &#8212; Toutes les 5 secondes, la page récupère /api/stats et /api/logs. Ces appels passent aussi par le middleware : le polling du dashboard apparaît donc dans le journal.</li>
+          </ol>
+        </div>
+      </div>
+      <script type="application/json" id="diagram-data">{"nodes": [{"id": "client", "label": "API client", "sub": "curl, tests, autres services", "kind": "client", "info": "Tout ce qui appelle l'API. Chaque requête, réussie ou non, finit en une ligne du journal.", "layer": 0}, {"id": "dash", "label": "Dashboard", "sub": "Jinja2 + Bootstrap 5 + JS", "kind": "client", "info": "Une page unique avec des cartes de statistiques, un tableau des endpoints les plus appelés et un tableau de logs avec filtre de statut. Du JavaScript la rafraîchit toutes les 5 secondes.", "layer": 0}, {"id": "mw", "label": "LoggingMiddleware", "sub": "capture chaque requête", "kind": "gateway", "info": "Un middleware ASGI personnalisé qui enveloppe toute l'application. Il chronomètre la requête, lit et rejoue le corps, et écrit la ligne de log après la réponse, y compris lorsque la route lève une exception.", "layer": 1}, {"id": "routes", "label": "FastAPI routers", "sub": "/api/log, /api/logs, /api/stats", "kind": "service", "info": "POST /api/log valide un LogEntry avec Pydantic et le stocke, GET /api/logs renvoie les entrées filtrées par code de statut et par limite, et GET /api/stats exécute les requêtes d'agrégation.", "layer": 2}, {"id": "db", "label": "SQLite", "sub": "logs.db, table logs", "kind": "data", "info": "Une table logs avec id, horodatage, méthode, chemin, corps de requête, code de statut et temps de réponse. Les statistiques sont calculées en SQL.", "layer": 3}], "edges": [{"from": "client", "to": "mw", "label": "requête"}, {"from": "dash", "to": "mw", "label": "interrogation toutes les 5 s"}, {"from": "mw", "to": "routes", "label": "call_next"}, {"from": "mw", "to": "db", "label": "INSERT d'une ligne de log"}, {"from": "routes", "to": "db", "label": "lecture logs, stats"}], "flows": [{"title": "Ce qui arrive à une requête", "steps": [{"nodes": ["client", "mw"], "edges": [["client", "mw"]], "title": "La requête est interceptée", "body": "Un appel comme POST /api/log atteint d'abord le middleware. Il démarre un chronomètre et lit le corps brut."}, {"nodes": ["mw"], "edges": [], "title": "Le corps est rejoué", "body": "Lire le corps d'une requête le consomme : le middleware substitue donc une fonction receive qui resert les mêmes octets, et la route peut encore les analyser."}, {"nodes": ["mw", "routes"], "edges": [["mw", "routes"]], "title": "La route s'exécute", "body": "call_next passe la requête au routeur. Le contenu est validé comme un LogEntry. Si le message est trigger500, la route divise par zéro volontairement."}, {"nodes": ["routes", "db"], "edges": [["routes", "db"]], "title": "La route stocke sa propre entrée", "body": "Sur le chemin normal, POST /api/log insère une ligne avec le statut 200, puis met à jour son temps de réponse. Un appel trigger500 échoue avant cette étape."}, {"nodes": ["mw", "db"], "edges": [["mw", "db"]], "title": "Le middleware journalise le résultat", "body": "Après la réponse, ou après une exception, enregistrée avec le statut 500 puis relancée pour que FastAPI renvoie bien l'erreur, le middleware insère la méthode, l'URL complète, le corps, le statut et la durée."}, {"nodes": ["dash", "mw", "routes", "db"], "edges": [["dash", "mw"], ["mw", "routes"], ["routes", "db"]], "title": "Le dashboard relit les données", "body": "Toutes les 5 secondes, la page récupère /api/stats et /api/logs. Ces appels passent aussi par le middleware : le polling du dashboard apparaît donc dans le journal."}]}], "ui": {"explore": "Explorer", "play": "▶ Lecture", "pause": "❚❚ Pause", "step": "Étape", "of": "sur", "receives": "Reçoit de", "sends": "Envoie à", "involved": "Composants impliqués", "inspector": "Inspecteur", "hint": "Cliquez sur un composant du diagramme pour voir ce qu’il fait, pourquoi il est conçu ainsi et avec quoi il communique.", "diagramLabel": "Diagramme d’architecture", "components": "Composants", "flows": "Parcours de requêtes", "kinds": {"client": "Client", "gateway": "Passerelle", "service": "Service", "agent": "IA / agent", "data": "Stockage", "external": "Service externe", "infra": "Infrastructure"}}}</script>
+    </section>
+    <section class="doc" id="notes" data-file="notes.md">
+      <header class="doc-head">
+        <h2 class="section-title">Notes d’ingénierie</h2>
+        <p class="section-subtitle">Comment ça marche, les choix derrière, et ce qui en est sorti.</p>
+      </header>
+      <div class="notes">
+        <section class="note-section">
+          <h3>Comment ça marche</h3>
+          <ul class="bullet-list"><li>Un LoggingMiddleware personnalisé enveloppe toute l'application FastAPI. Il chronomètre chaque requête, lit et rejoue le corps, et enregistre la méthode, l'URL complète, le corps, le code de statut et le temps de réponse dans SQLite après la réponse.</li><li>Trois endpoints sous /api : POST /log valide un LogEntry (message, priority, tags) avec Pydantic, GET /logs filtre par code de statut et limite, et GET /stats agrège la table en SQL.</li><li>Les statistiques couvrent le nombre total de requêtes, les réponses 2xx, les réponses en erreur (statut 400 et plus), le temps de réponse moyen et les cinq endpoints les plus sollicités.</li><li>Une page Jinja2 stylée avec Bootstrap 5 affiche les statistiques et un tableau de logs avec filtre de statut ; un petit script rafraîchit les deux toutes les 5 secondes.</li><li>Poster le message trigger500 provoque volontairement une division par zéro, ce qui permet d'exercer à la demande le chemin d'erreur et sa journalisation.</li></ul>
+        </section>
+        <section class="note-section">
+          <h3>Ce que ça fait</h3>
+          <ul class="bullet-list"><li>POST /api/log pour enregistrer une entrée, GET /api/logs avec filtres de statut et de limite, GET /api/stats pour les statistiques</li><li>Statistiques : total des requêtes, succès contre erreurs, temps de réponse moyen et endpoints les plus sollicités</li><li>Middleware ASGI maison qui capture chaque requête, y compris les échecs</li><li>Tableau de bord Bootstrap 5 / Jinja2 rafraîchi toutes les 5 secondes</li><li>Mécanisme trigger500 pour tester volontairement les chemins d'erreur</li></ul>
+        </section>
+        <section class="note-section">
+          <h3>Décisions clés</h3>
+          <div class="card-grid">
+            <article class="note-card"><span class="note-id">D01</span><h4>Journaliser dans un middleware, pas dans chaque route</h4><p>Placé devant toutes les routes, le middleware voit aussi les échecs et couvre les routes ajoutées plus tard sans modification. Le coût est qu'il enregistre aussi les requêtes de polling du dashboard.</p></article>
+            <article class="note-card"><span class="note-id">D02</span><h4>Rejouer le corps plutôt que le perdre</h4><p>Le corps d'une requête ne peut être lu qu'une fois. Le middleware le capture pour le log puis remplace la fonction receive pour que le gestionnaire de route reçoive toujours le contenu d'origine.</p></article>
+            <article class="note-card"><span class="note-id">D03</span><h4>SQLite avec agrégation en SQL</h4><p>Les statistiques sont de simples requêtes COUNT, AVG et GROUP BY sur une seule table. Pour un outil de journalisation de cette taille, une base fichier ramène le déploiement à un seul processus.</p></article>
+          </div>
+        </section>
+        <section class="note-section">
+          <h3>Difficultés</h3>
+          <div class="card-grid">
+            <article class="note-card is-challenge"><span class="note-id">C01</span><h4>Journaliser les requêtes qui plantent</h4><p>Quand une route lève une exception, il n'y a pas de réponse à lire. Le middleware enveloppe call_next dans un try/except, écrit la ligne avec le statut 500 et la durée écoulée, puis relance l'exception pour que FastAPI renvoie bien l'erreur à l'appelant.</p></article>
+          </div>
+        </section>
+        <section class="note-section">
+          <h3>Résultats</h3>
+          <ul class="bullet-list check-list"><li>Un service autonome avec trois endpoints, un dashboard en direct rafraîchi toutes les 5 secondes, et un interrupteur d'échec à la demande pour tester les chemins d'erreur.</li></ul>
+        </section>
+      </div>
+    </section>
+    <section class="doc" id="screens" data-file="screens/">
+      <header class="doc-head">
+        <h2 class="section-title">Captures</h2>
+        <p class="section-subtitle">Rendus réels du projet. Chaque légende précise ce que montre l’image et comment elle a été produite.</p>
+      </header>
+      <div class="shots">
+        <figure class="shot">
+          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>simple-api-logger-1.png</span></div>
+          <button type="button" data-zoom="Le tableau de bord FastAPI du projet, lancé en local sur le fichier logs.db versionné dans son dépôt (environ un millier de requêtes consignées par l&#x27;auteur pendant le développement, février 2025). Les lignes les plus récentes, en haut, sont les requêtes de chargement de cette capture."><img src="../../assets/screenshots/simple-api-logger-1.png" alt="Le tableau de bord FastAPI du projet, lancé en local sur le fichier logs.db versionné dans son dépôt (environ un millier de requêtes consignées par l&#x27;auteur pendant le développement, février 2025). Les lignes les plus récentes, en haut, sont les requêtes de chargement de cette capture." loading="lazy" width="1600" height="1000" /></button>
+          <figcaption><span class="shot-kind">ui</span>Le tableau de bord FastAPI du projet, lancé en local sur le fichier logs.db versionné dans son dépôt (environ un millier de requêtes consignées par l'auteur pendant le développement, février 2025). Les lignes les plus récentes, en haut, sont les requêtes de chargement de cette capture.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>simple-api-logger-2.png</span></div>
+          <button type="button" data-zoom="Le même tableau de bord filtré sur le statut 500 : les erreurs provoquées volontairement par l&#x27;interrupteur trigger500, telles que le middleware les a consignées."><img src="../../assets/screenshots/simple-api-logger-2.png" alt="Le même tableau de bord filtré sur le statut 500 : les erreurs provoquées volontairement par l&#x27;interrupteur trigger500, telles que le middleware les a consignées." loading="lazy" width="1600" height="1000" /></button>
+          <figcaption><span class="shot-kind">ui</span>Le même tableau de bord filtré sur le statut 500 : les erreurs provoquées volontairement par l'interrupteur trigger500, telles que le middleware les a consignées.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="doc" id="stack" data-file="stack.json">
+      <header class="doc-head">
+        <h2 class="section-title">Stack technique</h2>
+        <p class="section-subtitle">Bibliothèques, services et outils, regroupés par couche.</p>
+      </header>
+      <div class="code-window">
+        <div class="code-bar"><span class="fi fi-json">stack.json</span><span class="code-meta">JSON &#183; UTF-8</span></div>
+        <div class="code">
+          <div class="ln"><span class="lc"><span class="tk-p">{</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Backend"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Python"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"FastAPI"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Uvicorn"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"SQLite"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Frontend"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Jinja2"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Bootstrap 5"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Patrons"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"ASGI middleware"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"REST"</span><span class="tk-p">]</span></span></div>
+          <div class="ln"><span class="lc"><span class="tk-p">}</span></span></div>
+        </div>
+      </div>
+    </section>
+    <footer class="doc-end">
+      <nav class="case-nav">
+        <a href="devops-project.html"><small>&#8592; fichier précédent &#183; devops-project.java</small><strong>DevOps Project</strong></a>
+        <a class="next" href="smart-real-estate.html"><small>fichier suivant &#183; smart-real-estate.cpp &#8594;</small><strong>Smart Real Estate Agency</strong></a>
+      </nav>
+      <p class="eof">-- EOF --</p>
+      <p>Conçu &amp; développé par <strong>Mohamed Aziz Ben Romdhane</strong> &middot; <span id="footerYear">2026</span></p>
+    </footer>
+  </main>
+  <footer class="statusbar">
+    <div class="sbar-left">
+      <span class="sbar-item sbar-branch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>main</span>
+      <span class="sbar-item">Personnel</span>
+      <span class="sbar-item sbar-hide-sm">Terminé</span>
+    </div>
+    <div class="sbar-right">
+      <span class="sbar-item sbar-hide-sm" id="sbarFile">README.md</span>
+      <span class="sbar-item">FR</span>
+      <span class="sbar-item sbar-hide-sm">UTF-8</span>
     </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-  <script src="../../projects/project.js"></script>
+  <div class="palette" id="palette" hidden>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-input">
+        <span aria-hidden="true">&gt;</span>
+        <input type="text" id="paletteInput" placeholder="Tapez une commande ou cherchez…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" />
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+    </div>
+  </div>
+  <dialog class="lightbox" id="lightbox">
+    <button type="button" class="lightbox-close" aria-label="Fermer">&#10005;</button>
+    <img src="" alt="" />
+    <p></p>
+  </dialog>
+  <script defer src="../../ide.js"></script>
+  <script defer src="../../projects/diagram.js"></script>
+  <script defer src="../../projects/project.js"></script>
 </body>
 </html>

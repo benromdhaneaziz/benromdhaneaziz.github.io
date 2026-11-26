@@ -4,15 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CurvaTrip — Concierge de voyage IA | Mohamed Aziz Ben Romdhane</title>
-  <meta name="description" content="CurvaTrip est l'IA conversationnelle derrière les écrans de chat et de voix de l'application de réservation de vols CurvaTrip. Un visiteur formule sa demande en langage naturel — «" />
+  <meta name="description" content="CurvaTrip est l&#x27;IA conversationnelle derrière les écrans de chat et de voix de l&#x27;application de réservation de vols CurvaTrip. Un visiteur formule sa demande en langage naturel — «" />
   <link rel="canonical" href="https://benromdhaneaziz-github-io.vercel.app/projects/fr/curvatrip.html" />
   <link rel="alternate" hreflang="en" href="https://benromdhaneaziz-github-io.vercel.app/projects/curvatrip.html" />
   <link rel="alternate" hreflang="fr" href="https://benromdhaneaziz-github-io.vercel.app/projects/fr/curvatrip.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="CurvaTrip — Concierge de voyage IA" />
-  <meta property="og:description" content="CurvaTrip est l'IA conversationnelle derrière les écrans de chat et de voix de l'application de réservation de vols CurvaTrip. Un visiteur formule sa demande en langage naturel — «" />
+  <meta property="og:description" content="CurvaTrip est l&#x27;IA conversationnelle derrière les écrans de chat et de voix de l&#x27;application de réservation de vols CurvaTrip. Un visiteur formule sa demande en langage naturel — «" />
   <meta property="og:url" content="https://benromdhaneaziz-github-io.vercel.app/projects/fr/curvatrip.html" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/94076528?v=4" />
+  <meta name="theme-color" content="#0a0b10" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='.5' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='32' font-weight='800' fill='%23fff' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
@@ -24,166 +25,302 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
   <link rel="stylesheet" href="../../projects/project.css" />
 </head>
 <body>
-  <header class="navbar page-nav">
-    <div class="nav-container">
-      <a href="../../index.html#projects" class="back-link">&#8592; Tous les projets</a>
-      <nav>
-        <a href="../../index.html" class="nav-logo">AZ.</a>
-        <div class="lang-switch" role="group" aria-label="Language / Langue">
-          <a class="lang-btn" href="../curvatrip.html" hreflang="en">EN</a>
-          <a class="lang-btn active" href="curvatrip.html" hreflang="fr">FR</a>
-        </div>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-        </button>
-      </nav>
+  <script>
+    try {
+      if (localStorage.getItem('theme') !== 'light') document.body.classList.add('dark');
+      if (localStorage.getItem('explorer') === 'closed') document.body.classList.add('sb-collapsed');
+    } catch (e) { document.body.classList.add('dark'); }
+  </script>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="titlebar">
+    <div class="tb-left">
+      <span class="tb-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button type="button" class="tb-icon tb-menu" id="hamburger" aria-label="Toggle explorer" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="../../index.html" class="tb-brand" data-home>aziz<span>@</span>worldsoft<span class="tb-brand-path">: ~/portfolio/projects/worldsoft</span></a>
+    </div>
+    <button type="button" class="tb-search" id="paletteOpen" aria-haspopup="dialog" aria-controls="palette">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="tb-search-label">Rechercher projets, sections, commandes…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="tb-right">
+      <a href="../../assets/cv/Mohamed_Aziz_Ben_Romdhane_CV_FR.pdf" class="tb-cv cv-link" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>CV</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <a class="lang-btn" href="../curvatrip.html" hreflang="en">EN</a>
+        <a class="lang-btn active" href="curvatrip.html" hreflang="fr">FR</a>
+      </div>
+      <button type="button" class="tb-icon theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
     </div>
   </header>
-  <section class="project-hero">
-    <div class="container">
-      <div class="hero-badges">
+  <nav class="activitybar" aria-label="Workspace">
+    <button type="button" class="ab-btn is-active" id="explorerToggle" aria-label="Toggle explorer" aria-pressed="true" data-tip="Explorer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg>
+    </button>
+    <button type="button" class="ab-btn" data-action="palette" aria-label="Search" data-tip="Search  Ctrl K">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <a class="ab-btn" href="../../index.html#projects" aria-label="Portfolio" data-tip="projects/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </a>
+    <span class="ab-spacer"></span>
+    <a class="ab-btn ab-avatar" href="../../index.html#about" aria-label="Mohamed Aziz Ben Romdhane" data-tip="about.md">
+      <img src="https://avatars.githubusercontent.com/u/94076528?v=4" alt="" width="28" height="28" />
+    </a>
+  </nav>
+  <aside class="sidebar" id="sidebar" aria-label="Explorer">
+    <div class="sb-title">Explorateur</div>
+    <details class="tree-group" open>
+      <summary>curvatrip</summary>
+      <ul class="tree" id="navLinks">
+        <li><a href="#overview" class="fi fi-md">README.md</a></li>
+        <li><a href="#architecture" class="fi fi-viz">architecture.viz</a></li>
+        <li><a href="#notes" class="fi fi-md">notes.md</a></li>
+        <li><a href="#stack" class="fi fi-json">stack.json</a></li>
+      </ul>
+    </details>
+    <details class="tree-group" open>
+      <summary>case-studies</summary>
+      <ul class="tree">
+        <li><details class="tree-dir" open><summary class="fi fi-folder">worldsoft</summary><ul>
+          <li><a aria-current="page" class="fi fi-py active" href="curvatrip.html" data-case="curvatrip" title="CurvaTrip">curvatrip.py</a></li>
+          <li><a class="fi fi-py" href="hotel-contract-saas.html" data-case="hotel-contract-saas" title="Hotel Contract SaaS">hotel-contract-saas.py</a></li>
+          <li><a class="fi fi-py" href="travel-crm.html" data-case="travel-crm" title="Travel CRM &amp; Analytics Platform">travel-crm.py</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">internships</summary><ul>
+          <li><a class="fi fi-cs" href="pharmareport.html" data-case="pharmareport" title="PharmaReport">pharmareport.cs</a></li>
+          <li><a class="fi fi-cs" href="dotnet-core-training.html" data-case="dotnet-core-training" title=".NET Core Training Project">dotnet-core-training.cs</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">esprit</summary><ul>
+          <li><a class="fi fi-py" href="bvmt-analytics.html" data-case="bvmt-analytics" title="BVMT Analytics Platform">bvmt-analytics.py</a></li>
+          <li><a class="fi fi-py" href="anomaly-detection.html" data-case="anomaly-detection" title="Anomaly &amp; Intrusion Detection">anomaly-detection.py</a></li>
+          <li><a class="fi fi-r" href="time-series-fred.html" data-case="time-series-fred" title="Time Series — Federal Reserve (FRED)">time-series-fred.r</a></li>
+          <li><a class="fi fi-py" href="knowledge-graph.html" data-case="knowledge-graph" title="Knowledge Graph for Project Management">knowledge-graph.py</a></li>
+          <li><a class="fi fi-java" href="devops-project.html" data-case="devops-project" title="DevOps Project">devops-project.java</a></li>
+          <li><a class="fi fi-cpp" href="smart-real-estate.html" data-case="smart-real-estate" title="Smart Real Estate Agency">smart-real-estate.cpp</a></li>
+          <li><a class="fi fi-php" href="pidev.html" data-case="pidev" title="PiDev Full-Stack Web App">pidev.php</a></li>
+          <li><a class="fi fi-php" href="eschool.html" data-case="eschool" title="eSchool">eschool.php</a></li>
+          <li><a class="fi fi-java" href="javafx-sustainable.html" data-case="javafx-sustainable" title="Sustainable Development App">javafx-sustainable.java</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">personal</summary><ul>
+          <li><a class="fi fi-py" href="simple-api-logger.html" data-case="simple-api-logger" title="Simple API Logger">simple-api-logger.py</a></li>
+          <li><a class="fi fi-py" href="hotel-nearest-places.html" data-case="hotel-nearest-places" title="Hotel Nearest Places">hotel-nearest-places.py</a></li>
+          <li><a class="fi fi-py" href="flight-rag-chatbot.html" data-case="flight-rag-chatbot" title="Flight Invoice RAG Chatbot">flight-rag-chatbot.py</a></li>
+          <li><a class="fi fi-py" href="minecraft-llm-bot.html" data-case="minecraft-llm-bot" title="Minecraft LLM Bot">minecraft-llm-bot.py</a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+    <details class="tree-group" open>
+      <summary>portfolio</summary>
+      <ul class="tree">
+        <li><a class="fi fi-md" href="../../index.html#hero">README.md</a></li>
+        <li><a class="fi fi-md" href="../../index.html#about">about.md</a></li>
+        <li><a class="fi fi-log" href="../../index.html#experience">experience.log</a></li>
+        <li><a class="fi fi-json" href="../../index.html#skills">skills.json</a></li>
+        <li><a class="fi fi-dir" href="../../index.html#projects">projects/</a></li>
+        <li><a class="fi fi-sh" href="../../index.html#contact">contact.sh</a></li>
+      </ul>
+    </details>
+  </aside>
+  <div class="sb-backdrop" id="sbBackdrop" hidden></div>
+  <main class="editor" id="main">
+    <div class="tabs" role="navigation" aria-label="Open files">
+      <div class="tabs-row" id="tabs">
+        <a class="tab fi fi-md is-active" href="#overview">README.md</a>
+        <a class="tab fi fi-viz" href="#architecture">architecture.viz</a>
+        <a class="tab fi fi-md" href="#notes">notes.md</a>
+        <a class="tab fi fi-json" href="#stack">stack.json</a>
+      </div>
+      <div class="crumbs" aria-hidden="true">projects <span>›</span> worldsoft <span>›</span> curvatrip <span>›</span> <b id="crumbFile">README.md</b></div>
+    </div>
+    <section class="doc doc-overview" id="overview" data-file="README.md">
+      <p class="term"><span class="t-user">aziz@worldsoft</span><span class="t-dim">:~/projects$</span> <span class="t-cmd">cat worldsoft/curvatrip/README.md</span></p>
+      <div class="case-badges">
         <span class="project-badge company">Worldsoft</span>
         <span class="project-badge wip">En développement</span>
+        <span class="case-period">2026</span>
       </div>
-      <p class="hero-meta">2026</p>
-      <h1><span class="hero-icon">🧭</span>CurvaTrip</h1>
-      <p class="tagline">Concierge de voyage IA</p>
-      <p class="repo-note">Dépôt privé — le code n'est pas public.</p>
-      <div class="metrics-strip">
-        <div class="metric-box"><b>32</b><span>Outils d'agent</span></div>
-        <div class="metric-box"><b>28</b><span>Routes API</span></div>
-        <div class="metric-box"><b>-65%</b><span>Temps de construction d'un plan</span></div>
-        <div class="metric-box"><b>16</b><span>Instances autoscalées</span></div>
+      <h1 class="case-title"><span class="case-icon" aria-hidden="true">🧭</span>CurvaTrip</h1>
+      <p class="case-tagline">Concierge de voyage IA</p>
+      <p class="case-private">&#128274; Dépôt privé — le code n'est pas public.</p>
+      <div class="case-metrics">
+        <div class="case-metric"><b>32</b><span>Outils d'agent</span></div>
+        <div class="case-metric"><b>28</b><span>Routes API</span></div>
+        <div class="case-metric"><b>-65%</b><span>Temps de construction d'un plan</span></div>
+        <div class="case-metric"><b>16</b><span>Instances autoscalées</span></div>
       </div>
-    </div>
-  </section>
-  <main class="project-body">
-    <div class="container">
-      <section class="project-section">
-        <h2>Aperçu</h2>
-        <p>CurvaTrip est l'IA conversationnelle derrière les écrans de chat et de voix de l'application de réservation de vols CurvaTrip. Un visiteur formule sa demande en langage naturel — « le vol le moins cher pour Paris le week-end prochain, pour deux » — et l'agent interroge un GDS en direct, filtre selon les préférences apprises, calcule le tarif et accompagne l'utilisateur jusqu'au paiement.</p>
-        <p>L'agent expose 32 outils couvrant les vols, les réservations, la planification de voyage et les notifications. La gestion des langues est un enjeu de premier plan : un classifieur LLM choisit la langue de réponse entre anglais, français, arabe et derja tunisien, ce dernier étant rédigé à partir d'un vrai lexique plutôt que traduit automatiquement depuis l'arabe standard.</p>
-        <p>La voix passe par un pont Gemini Live avec interruption possible : l'utilisateur peut couper la parole à l'assistant. Les réponses vocales portent les mêmes cartes de vol et plans de voyage que le chat et sont enregistrées dans le même historique.</p>
-      </section>
-      <section class="project-section">
-        <h2>Ce que ça fait</h2>
-        <ul class="highlight-list">
-          <li>32 outils d'agent : recherche et affinage de vols, conditions tarifaires, tarifs de marque, dates les moins chères, réservation, annulation, alertes de prix, planification, météo, devises et support</li>
-          <li>La réservation est conditionnée au paiement — l'API émet un événement de checkout pour que l'application ouvre la passerelle SATIM, et une réservation non émise se dégrade en PNR maintenu plutôt que d'échouer</li>
-          <li>Plans de voyage jour par jour avec photos, gammes de prix, distances et conseils, construits à partir de catalogues mis en cache sur disque pour rester réactifs</li>
-          <li>L'ingénierie des prompts et la mise en cache des catalogues ont réduit la construction d'un plan de voyage de 128 s à 44 s — soit 65% de moins</li>
-          <li>Voix en temps réel via un pont Gemini Live (PCM16, 16 kHz en entrée / 24 kHz en sortie) avec interruption</li>
-          <li>SQLite en développement, Oracle 11g en production, reliés par une couche de données qui traduit les dialectes SQL à la main</li>
-          <li>17 scénarios de référence exécutés comme banc d'essai — choix de langue, conditionnement au paiement, isolation des invités, allers-retours, multi-destinations et plus</li>
-        </ul>
-      </section>
-      <section class="project-section">
-        <h2>Architecture</h2>
-        <div class="diagram"><pre class="mermaid">
-flowchart TD
-  A["Flutter app&lt;br/&gt;chat + voice screens"] --&gt;|HTTPS / SSE| B["nginx&lt;br/&gt;sticky routing"]
-  A --&gt;|WebSocket| B
-  B --&gt; C["FastAPI instances&lt;br/&gt;2-16, autoscaled"]
-  C --&gt; D["Chat handler&lt;br/&gt;intent + language routing"]
-  D --&gt; E["Agent runtime&lt;br/&gt;32 tools"]
-  E --&gt; F["WorldSoft GDS&lt;br/&gt;flights + fares"]
-  E --&gt; G["Trip planner&lt;br/&gt;catalogs + photos"]
-  E --&gt; H["OpenRouter&lt;br/&gt;Gemini"]
-  D --&gt; I["Voice bridge&lt;br/&gt;Gemini Live"]
-  C --&gt; J[("Oracle 11g&lt;br/&gt;SQLite in dev")]
-  E --&gt; K["SATIM&lt;br/&gt;payment checkout"]
-        </pre></div>
-        <p class="diagram-note">Diagramme établi à partir du code source réel.</p>
-      </section>
-      <section class="project-section">
-        <h2>Stack technique</h2>
-        <div class="stack-groups">
-          <div class="stack-group">
-            <h3>Backend</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Python 3.11</span>
-              <span class="skill-tag">FastAPI</span>
-              <span class="skill-tag">Uvicorn</span>
-              <span class="skill-tag">Pydantic</span>
-              <span class="skill-tag">WebSockets</span>
-              <span class="skill-tag">SSE</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>IA</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">OpenRouter</span>
-              <span class="skill-tag">Gemini 2.5 Flash Lite</span>
-              <span class="skill-tag">Gemini Live (native audio)</span>
-              <span class="skill-tag">Edge TTS</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Données</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Oracle 11g</span>
-              <span class="skill-tag">SQLite</span>
-              <span class="skill-tag">Custom dialect-translating DAL</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Mobile</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Flutter</span>
-              <span class="skill-tag">Riverpod</span>
-              <span class="skill-tag">go_router</span>
-              <span class="skill-tag">Dio</span>
-              <span class="skill-tag">Hive</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Infrastructure</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">nginx load balancer</span>
-              <span class="skill-tag">systemd template units</span>
-              <span class="skill-tag">custom autoscaler</span>
-            </div>
-          </div>
+      <div class="case-intro">
+        <div class="case-summary">
+          <h2 class="section-title">Aperçu</h2>
+          <p>CurvaTrip est l'IA conversationnelle derrière les écrans de chat et de voix de l'application de réservation de vols CurvaTrip. Un visiteur formule sa demande en langage naturel — « le vol le moins cher pour Paris le week-end prochain, pour deux » — et l'agent interroge un GDS en direct, filtre selon les préférences apprises, calcule le tarif et accompagne l'utilisateur jusqu'au paiement.</p>
+          <p>L'agent expose 32 outils couvrant les vols, les réservations, la planification de voyage et les notifications. La gestion des langues est un enjeu de premier plan : un classifieur LLM choisit la langue de réponse entre anglais, français, arabe et derja tunisien, ce dernier étant rédigé à partir d'un vrai lexique plutôt que traduit automatiquement depuis l'arabe standard.</p>
+          <p>La voix passe par un pont Gemini Live avec interruption possible : l'utilisateur peut couper la parole à l'assistant. Les réponses vocales portent les mêmes cartes de vol et plans de voyage que le chat et sont enregistrées dans le même historique.</p>
         </div>
-      </section>
-      <section class="project-section">
-        <h2>Notes &amp; décisions</h2>
-        <div class="note-card">
-          <h3>Le routage persistant n'était pas optionnel</h3>
-          <p>Les catalogues de vols vivent en RAM entre deux tours : une requête qui atterrit sur une autre instance perd le contexte de l'utilisateur. nginx applique un hachage sur l'identifiant utilisateur et l'adresse distante pour épingler la session. Une première configuration limitait les reprises à 3 alors que 16 instances tournaient — les utilisateurs dirigés vers un port arrêté échouaient tant que ce nombre ne correspondait pas à la taille du pool.</p>
+        <aside class="case-facts">
+          <div class="fact-card"><h3>Mon rôle</h3><p>J'ai mis en production le concierge de voyage IA derrière l'application de réservation de vols CurvaTrip chez Worldsoft. La boucle d'agent, le registre d'outils et la mémoire viennent du projet open-source Hermes Agent (NousResearch, MIT) ; les 32 outils, le planificateur de voyage, la couche linguistique, le pont vocal, le serveur et l'application sont mon propre code par-dessus.</p></div>
+          <div class="fact-card"><h3>Le problème</h3><p>CurvaTrip est une application de réservation de vols dont les écrans de chat et de voix sont pilotés par un agent conversationnel. Un visiteur écrit ou dit sa demande en langage naturel, par exemple « le vol le moins cher pour Paris le week-end prochain, pour deux », et l'agent interroge un GDS en direct, filtre selon les préférences apprises, calcule le tarif et accompagne l'utilisateur jusqu'au paiement. Il doit le faire en anglais, français, arabe et derja tunisien, à l'écrit comme à l'oral, et la réservation doit être conditionnée au paiement sans échouer purement et simplement quand elle ne peut pas être émise.</p></div>
+        </aside>
+      </div>
+    </section>
+    <section class="doc" id="architecture" data-file="architecture.viz">
+      <header class="doc-head">
+        <h2 class="section-title">Architecture</h2>
+        <p class="section-subtitle">Cliquez sur un composant pour voir ce qu’il fait et pourquoi — ou lancez un parcours pour suivre une requête à travers le système.</p>
+      </header>
+      <div class="arch" data-diagram>
+        <div class="arch-toolbar" role="group" aria-label="Diagramme d’architecture"></div>
+        <div class="arch-main">
+          <div class="arch-canvas"></div>
+          <aside class="arch-inspector" aria-live="polite"></aside>
         </div>
-        <div class="note-card">
-          <h3>Le derja est un dialecte, pas une traduction</h3>
-          <p>Traduire automatiquement l'arabe standard produit un texte que les Tunisiens ne parlent pas. La langue de réponse est choisie par un classifieur LLM et les réponses en derja s'appuient sur un lexique dédié, aussi bien à l'écrit qu'à l'oral.</p>
+        <div class="flow-controls" hidden>
+          <button type="button" data-flow="prev" aria-label="Previous step">&#9664;</button>
+          <span class="flow-count"></span>
+          <button type="button" data-flow="next" aria-label="Next step">&#9654;</button>
+          <button type="button" data-flow="play" aria-pressed="false">▶ Lecture</button>
         </div>
-        <div class="note-card">
-          <h3>Bâti sur un runtime open-source</h3>
-          <p>La boucle d'agent, le registre d'outils et la mémoire viennent de Hermes Agent (NousResearch, MIT). Le produit voyage — outils, planificateur, couche linguistique, pont vocal, serveur et application — est mon propre code par-dessus.</p>
+        <ol class="flow-steps" hidden></ol>
+        <div class="arch-fallback">
+          <h3>Composants</h3>
+          <dl>
+            <div><dt>Flutter app &#8212; écrans de chat et de voix</dt><dd>Le client mobile, bâti avec Flutter, Riverpod, go_router, Dio et Hive. Il envoie le chat en HTTPS et lit les réponses en flux SSE, ouvre une WebSocket pour la voix, et ouvre la passerelle SATIM quand l'API émet un événement de checkout.</dd></div>
+            <div><dt>nginx &#8212; routage persistant</dt><dd>Le répartiteur de charge devant le pool FastAPI. Il applique un hachage sur l'identifiant utilisateur et l'adresse distante pour épingler la session, car les catalogues de vols vivent en RAM entre deux tours et une autre instance perdrait le contexte de l'utilisateur.</dd></div>
+            <div><dt>Autoscaler &#8212; maison, unités systemd</dt><dd>L'infrastructure s'appuie sur des unités modèles systemd et un autoscaler maison pour maintenir entre 2 et 16 instances FastAPI derrière nginx.</dd></div>
+            <div><dt>FastAPI instances &#8212; 2 à 16, autoscalées</dt><dd>Python 3.11 avec FastAPI et Uvicorn, qui servent 28 routes : 27 HTTP et 1 WebSocket. Les réponses du chat sont diffusées en SSE. Chaque instance garde le catalogue de vols en RAM entre deux tours, d'où le routage persistant.</dd></div>
+            <div><dt>Chat handler &#8212; routage par intention et langue</dt><dd>Route chaque tour selon l'intention et la langue. Un classifieur LLM choisit la langue de réponse entre anglais, français, arabe et derja tunisien, et ce choix s'applique aussi à la voix.</dd></div>
+            <div><dt>Oracle 11g / SQLite &#8212; couche de données multi-dialecte</dt><dd>Oracle 11g en production et SQLite en développement, reliés par une couche de données écrite à la main qui traduit les dialectes SQL : le code applicatif est identique sur les deux.</dd></div>
+            <div><dt>Agent runtime &#8212; 32 outils</dt><dd>Bâti sur le projet open-source Hermes Agent, qui fournit la boucle d'agent, le registre d'outils et la mémoire. Les 32 outils couvrent la recherche et l'affinage de vols, les conditions tarifaires, les tarifs de marque, les dates les moins chères, la réservation, l'annulation, les alertes de prix, la planification, la météo, les devises et le support.</dd></div>
+            <div><dt>Voice bridge &#8212; Gemini Live, interruption</dt><dd>Relie une session vocale à Gemini Live et gère l'interruption : l'utilisateur peut couper la parole à l'assistant. Les réponses vocales portent les mêmes cartes de vol et plans de voyage que le chat et sont enregistrées dans le même historique.</dd></div>
+            <div><dt>WorldSoft GDS &#8212; vols + tarifs</dt><dd>Le GDS en direct derrière la recherche de vols, les conditions tarifaires, les tarifs de marque, les dates les moins chères, la réservation et l'annulation. Une réservation qui ne peut pas être émise se dégrade en PNR maintenu au lieu d'échouer.</dd></div>
+            <div><dt>Trip planner &#8212; catalogues + photos</dt><dd>Construit des plans jour par jour avec photos, gammes de prix, distances et conseils à partir de catalogues mis en cache sur disque. Avec l'ingénierie des prompts, ce cache a ramené la construction d'un plan de 128 s à 44 s.</dd></div>
+            <div><dt>OpenRouter &#8212; Gemini 2.5 Flash Lite</dt><dd>L'accès au modèle de langage : Gemini 2.5 Flash Lite via OpenRouter.</dd></div>
+            <div><dt>SATIM &#8212; passerelle de paiement</dt><dd>La passerelle de paiement. L'API émet un événement de checkout et l'application ouvre SATIM : c'est ainsi que la réservation reste conditionnée au paiement.</dd></div>
+            <div><dt>Gemini Live &#8212; audio natif</dt><dd>Le modèle vocal temps réel, en audio natif. Le pont envoie de l'audio PCM16 à 16 kHz et reçoit de l'audio à 24 kHz.</dd></div>
+          </dl>
+          <h3>Réserver un vol par le chat</h3>
+          <ol>
+            <li><strong>La demande quitte l'application</strong> &#8212; L'écran de chat Flutter envoie le message de l'utilisateur en HTTPS à nginx et attend la réponse sous forme de flux SSE.</li>
+            <li><strong>nginx épingle la session</strong> &#8212; nginx applique un hachage sur l'identifiant utilisateur et l'adresse distante : le tour atterrit sur l'instance qui garde en RAM le catalogue de vols de cet utilisateur. Le pool est autoscalé entre 2 et 16 instances.</li>
+            <li><strong>Routage par intention et langue</strong> &#8212; Le gestionnaire de chat détermine ce que veut l'utilisateur, et un classifieur LLM choisit la langue de réponse : anglais, français, arabe ou derja tunisien.</li>
+            <li><strong>L'agent décide</strong> &#8212; Le runtime d'agent, bâti sur Hermes Agent, s'appuie sur Gemini 2.5 Flash Lite via OpenRouter et choisit parmi ses 32 outils.</li>
+            <li><strong>Rechercher et chiffrer le tarif</strong> &#8212; Les outils de recherche et d'affinage interrogent le GDS WorldSoft, les résultats sont filtrés selon les préférences apprises, et les outils tarifaires chiffrent les options. Le catalogue reste en RAM entre deux tours.</li>
+            <li><strong>Le passage par le paiement</strong> &#8212; La réservation est conditionnée au paiement : l'API émet un événement de checkout, et l'application ouvre la passerelle SATIM.</li>
+            <li><strong>Émettre le billet, ou maintenir le PNR</strong> &#8212; La réservation passe par le GDS. Si elle ne peut pas être émise, elle se dégrade en PNR maintenu plutôt que d'échouer.</li>
+            <li><strong>La réponse revient en flux</strong> &#8212; La réponse, avec ses cartes de vol, arrive dans l'application en SSE. Les réponses du chat et de la voix sont enregistrées dans le même historique.</li>
+          </ol>
+          <h3>Un tour de voix en temps réel</h3>
+          <ol>
+            <li><strong>L'écran de voix ouvre une WebSocket</strong> &#8212; L'application ouvre une WebSocket vers nginx. L'API a une seule route WebSocket à côté de ses 27 routes HTTP.</li>
+            <li><strong>Encore le routage persistant</strong> &#8212; nginx transmet la connexion à une instance FastAPI, avec le même routage persistant que pour le chat.</li>
+            <li><strong>Le routage par langue vaut aussi pour la voix</strong> &#8212; Le gestionnaire de chat route toujours par intention et par langue. Le classifieur LLM choisit la langue de réponse, et les réponses en derja viennent du lexique à l'oral comme à l'écrit.</li>
+            <li><strong>Passage au pont vocal</strong> &#8212; Le gestionnaire de chat confie la session vocale au pont Gemini Live.</li>
+            <li><strong>Audio en entrée, audio en sortie</strong> &#8212; Le pont envoie l'audio de l'utilisateur à Gemini Live en PCM16 à 16 kHz et reçoit la réponse parlée à 24 kHz.</li>
+            <li><strong>Interruption</strong> &#8212; Si l'utilisateur se met à parler pendant que l'assistant répond, la prise en charge de l'interruption lui permet de couper la parole en pleine phrase.</li>
+            <li><strong>Mêmes cartes, même historique</strong> &#8212; Les réponses vocales portent les mêmes cartes de vol et plans de voyage que le chat et sont enregistrées dans le même historique : passer de l'écrit à l'oral garde un seul fil.</li>
+          </ol>
         </div>
-      </section>
-      <nav class="project-footer-nav">
-        <span></span>
-        <a class="btn btn-secondary" href="hotel-contract-saas.html">Hotel Contract SaaS &#8594;</a>
+      </div>
+      <script type="application/json" id="diagram-data">{"nodes": [{"id": "app", "label": "Flutter app", "sub": "écrans de chat et de voix", "kind": "client", "info": "Le client mobile, bâti avec Flutter, Riverpod, go_router, Dio et Hive. Il envoie le chat en HTTPS et lit les réponses en flux SSE, ouvre une WebSocket pour la voix, et ouvre la passerelle SATIM quand l'API émet un événement de checkout.", "layer": 0}, {"id": "lb", "label": "nginx", "sub": "routage persistant", "kind": "gateway", "info": "Le répartiteur de charge devant le pool FastAPI. Il applique un hachage sur l'identifiant utilisateur et l'adresse distante pour épingler la session, car les catalogues de vols vivent en RAM entre deux tours et une autre instance perdrait le contexte de l'utilisateur.", "layer": 1}, {"id": "scaler", "label": "Autoscaler", "sub": "maison, unités systemd", "kind": "infra", "info": "L'infrastructure s'appuie sur des unités modèles systemd et un autoscaler maison pour maintenir entre 2 et 16 instances FastAPI derrière nginx.", "layer": 1}, {"id": "api", "label": "FastAPI instances", "sub": "2 à 16, autoscalées", "kind": "service", "info": "Python 3.11 avec FastAPI et Uvicorn, qui servent 28 routes : 27 HTTP et 1 WebSocket. Les réponses du chat sont diffusées en SSE. Chaque instance garde le catalogue de vols en RAM entre deux tours, d'où le routage persistant.", "layer": 2}, {"id": "chat", "label": "Chat handler", "sub": "routage par intention et langue", "kind": "service", "info": "Route chaque tour selon l'intention et la langue. Un classifieur LLM choisit la langue de réponse entre anglais, français, arabe et derja tunisien, et ce choix s'applique aussi à la voix.", "layer": 3}, {"id": "db", "label": "Oracle 11g / SQLite", "sub": "couche de données multi-dialecte", "kind": "data", "info": "Oracle 11g en production et SQLite en développement, reliés par une couche de données écrite à la main qui traduit les dialectes SQL : le code applicatif est identique sur les deux.", "layer": 3}, {"id": "agent", "label": "Agent runtime", "sub": "32 outils", "kind": "agent", "info": "Bâti sur le projet open-source Hermes Agent, qui fournit la boucle d'agent, le registre d'outils et la mémoire. Les 32 outils couvrent la recherche et l'affinage de vols, les conditions tarifaires, les tarifs de marque, les dates les moins chères, la réservation, l'annulation, les alertes de prix, la planification, la météo, les devises et le support.", "layer": 4}, {"id": "voice", "label": "Voice bridge", "sub": "Gemini Live, interruption", "kind": "service", "info": "Relie une session vocale à Gemini Live et gère l'interruption : l'utilisateur peut couper la parole à l'assistant. Les réponses vocales portent les mêmes cartes de vol et plans de voyage que le chat et sont enregistrées dans le même historique.", "layer": 4}, {"id": "gds", "label": "WorldSoft GDS", "sub": "vols + tarifs", "kind": "external", "info": "Le GDS en direct derrière la recherche de vols, les conditions tarifaires, les tarifs de marque, les dates les moins chères, la réservation et l'annulation. Une réservation qui ne peut pas être émise se dégrade en PNR maintenu au lieu d'échouer.", "layer": 5}, {"id": "planner", "label": "Trip planner", "sub": "catalogues + photos", "kind": "service", "info": "Construit des plans jour par jour avec photos, gammes de prix, distances et conseils à partir de catalogues mis en cache sur disque. Avec l'ingénierie des prompts, ce cache a ramené la construction d'un plan de 128 s à 44 s.", "layer": 5}, {"id": "llm", "label": "OpenRouter", "sub": "Gemini 2.5 Flash Lite", "kind": "external", "info": "L'accès au modèle de langage : Gemini 2.5 Flash Lite via OpenRouter.", "layer": 5}, {"id": "pay", "label": "SATIM", "sub": "passerelle de paiement", "kind": "external", "info": "La passerelle de paiement. L'API émet un événement de checkout et l'application ouvre SATIM : c'est ainsi que la réservation reste conditionnée au paiement.", "layer": 5}, {"id": "live", "label": "Gemini Live", "sub": "audio natif", "kind": "external", "info": "Le modèle vocal temps réel, en audio natif. Le pont envoie de l'audio PCM16 à 16 kHz et reçoit de l'audio à 24 kHz.", "layer": 5}], "edges": [{"from": "app", "to": "lb", "label": "HTTPS / SSE · WebSocket"}, {"from": "lb", "to": "api", "label": "routage persistant"}, {"from": "scaler", "to": "api", "label": "2 à 16 instances"}, {"from": "api", "to": "chat"}, {"from": "api", "to": "db", "label": "couche multi-dialecte"}, {"from": "chat", "to": "agent"}, {"from": "chat", "to": "voice"}, {"from": "agent", "to": "gds"}, {"from": "agent", "to": "planner"}, {"from": "agent", "to": "llm"}, {"from": "agent", "to": "pay", "label": "événement de checkout"}, {"from": "voice", "to": "live", "label": "PCM16 16 kHz / 24 kHz"}], "flows": [{"title": "Réserver un vol par le chat", "steps": [{"nodes": ["app", "lb"], "edges": [["app", "lb"]], "title": "La demande quitte l'application", "body": "L'écran de chat Flutter envoie le message de l'utilisateur en HTTPS à nginx et attend la réponse sous forme de flux SSE."}, {"nodes": ["lb", "api", "scaler"], "edges": [["lb", "api"], ["scaler", "api"]], "title": "nginx épingle la session", "body": "nginx applique un hachage sur l'identifiant utilisateur et l'adresse distante : le tour atterrit sur l'instance qui garde en RAM le catalogue de vols de cet utilisateur. Le pool est autoscalé entre 2 et 16 instances."}, {"nodes": ["api", "chat"], "edges": [["api", "chat"]], "title": "Routage par intention et langue", "body": "Le gestionnaire de chat détermine ce que veut l'utilisateur, et un classifieur LLM choisit la langue de réponse : anglais, français, arabe ou derja tunisien."}, {"nodes": ["chat", "agent", "llm"], "edges": [["chat", "agent"], ["agent", "llm"]], "title": "L'agent décide", "body": "Le runtime d'agent, bâti sur Hermes Agent, s'appuie sur Gemini 2.5 Flash Lite via OpenRouter et choisit parmi ses 32 outils."}, {"nodes": ["agent", "gds"], "edges": [["agent", "gds"]], "title": "Rechercher et chiffrer le tarif", "body": "Les outils de recherche et d'affinage interrogent le GDS WorldSoft, les résultats sont filtrés selon les préférences apprises, et les outils tarifaires chiffrent les options. Le catalogue reste en RAM entre deux tours."}, {"nodes": ["agent", "pay", "app"], "edges": [["agent", "pay"]], "title": "Le passage par le paiement", "body": "La réservation est conditionnée au paiement : l'API émet un événement de checkout, et l'application ouvre la passerelle SATIM."}, {"nodes": ["agent", "gds"], "edges": [["agent", "gds"]], "title": "Émettre le billet, ou maintenir le PNR", "body": "La réservation passe par le GDS. Si elle ne peut pas être émise, elle se dégrade en PNR maintenu plutôt que d'échouer."}, {"nodes": ["app", "lb", "api"], "edges": [["app", "lb"], ["lb", "api"]], "title": "La réponse revient en flux", "body": "La réponse, avec ses cartes de vol, arrive dans l'application en SSE. Les réponses du chat et de la voix sont enregistrées dans le même historique."}]}, {"title": "Un tour de voix en temps réel", "steps": [{"nodes": ["app", "lb"], "edges": [["app", "lb"]], "title": "L'écran de voix ouvre une WebSocket", "body": "L'application ouvre une WebSocket vers nginx. L'API a une seule route WebSocket à côté de ses 27 routes HTTP."}, {"nodes": ["lb", "api"], "edges": [["lb", "api"]], "title": "Encore le routage persistant", "body": "nginx transmet la connexion à une instance FastAPI, avec le même routage persistant que pour le chat."}, {"nodes": ["api", "chat"], "edges": [["api", "chat"]], "title": "Le routage par langue vaut aussi pour la voix", "body": "Le gestionnaire de chat route toujours par intention et par langue. Le classifieur LLM choisit la langue de réponse, et les réponses en derja viennent du lexique à l'oral comme à l'écrit."}, {"nodes": ["chat", "voice"], "edges": [["chat", "voice"]], "title": "Passage au pont vocal", "body": "Le gestionnaire de chat confie la session vocale au pont Gemini Live."}, {"nodes": ["voice", "live"], "edges": [["voice", "live"]], "title": "Audio en entrée, audio en sortie", "body": "Le pont envoie l'audio de l'utilisateur à Gemini Live en PCM16 à 16 kHz et reçoit la réponse parlée à 24 kHz."}, {"nodes": ["voice", "live"], "edges": [["voice", "live"]], "title": "Interruption", "body": "Si l'utilisateur se met à parler pendant que l'assistant répond, la prise en charge de l'interruption lui permet de couper la parole en pleine phrase."}, {"nodes": ["chat", "voice"], "edges": [["chat", "voice"]], "title": "Mêmes cartes, même historique", "body": "Les réponses vocales portent les mêmes cartes de vol et plans de voyage que le chat et sont enregistrées dans le même historique : passer de l'écrit à l'oral garde un seul fil."}]}], "ui": {"explore": "Explorer", "play": "▶ Lecture", "pause": "❚❚ Pause", "step": "Étape", "of": "sur", "receives": "Reçoit de", "sends": "Envoie à", "involved": "Composants impliqués", "inspector": "Inspecteur", "hint": "Cliquez sur un composant du diagramme pour voir ce qu’il fait, pourquoi il est conçu ainsi et avec quoi il communique.", "diagramLabel": "Diagramme d’architecture", "components": "Composants", "flows": "Parcours de requêtes", "kinds": {"client": "Client", "gateway": "Passerelle", "service": "Service", "agent": "IA / agent", "data": "Stockage", "external": "Service externe", "infra": "Infrastructure"}}}</script>
+    </section>
+    <section class="doc" id="notes" data-file="notes.md">
+      <header class="doc-head">
+        <h2 class="section-title">Notes d’ingénierie</h2>
+        <p class="section-subtitle">Comment ça marche, les choix derrière, et ce qui en est sorti.</p>
+      </header>
+      <div class="notes">
+        <section class="note-section">
+          <h3>Comment ça marche</h3>
+          <ul class="bullet-list"><li>L'application Flutter joint FastAPI via nginx : HTTPS avec streaming SSE pour le chat, WebSocket pour la voix. nginx épingle chaque session sur une instance, et un autoscaler maison maintient entre 2 et 16 instances.</li><li>Un gestionnaire de chat assure le routage par intention et par langue. Un classifieur LLM choisit la langue de réponse entre anglais, français, arabe et derja tunisien, et le derja est rédigé à partir d'un lexique.</li><li>Le runtime d'agent expose 32 outils au-dessus du GDS en direct et du planificateur de voyage : recherche et affinage de vols, conditions tarifaires, tarifs de marque, dates les moins chères, réservation, annulation, alertes de prix, planification, météo, devises et support. Le modèle est Gemini 2.5 Flash Lite via OpenRouter.</li><li>La réservation est conditionnée au paiement : l'API émet un événement de checkout, l'application ouvre la passerelle SATIM, et une réservation qui ne peut pas être émise se dégrade en PNR maintenu au lieu d'échouer.</li><li>La voix passe par un pont Gemini Live (PCM16, 16 kHz en entrée, 24 kHz en sortie) avec interruption. Les réponses vocales portent les mêmes cartes de vol et plans de voyage que le chat et sont enregistrées dans le même historique.</li></ul>
+        </section>
+        <section class="note-section">
+          <h3>Ce que ça fait</h3>
+          <ul class="bullet-list"><li>32 outils d'agent : recherche et affinage de vols, conditions tarifaires, tarifs de marque, dates les moins chères, réservation, annulation, alertes de prix, planification, météo, devises et support</li><li>La réservation est conditionnée au paiement — l'API émet un événement de checkout pour que l'application ouvre la passerelle SATIM, et une réservation non émise se dégrade en PNR maintenu plutôt que d'échouer</li><li>Plans de voyage jour par jour avec photos, gammes de prix, distances et conseils, construits à partir de catalogues mis en cache sur disque pour rester réactifs</li><li>L'ingénierie des prompts et la mise en cache des catalogues ont réduit la construction d'un plan de voyage de 128 s à 44 s — soit 65% de moins</li><li>Voix en temps réel via un pont Gemini Live (PCM16, 16 kHz en entrée / 24 kHz en sortie) avec interruption</li><li>SQLite en développement, Oracle 11g en production, reliés par une couche de données qui traduit les dialectes SQL à la main</li><li>17 scénarios de référence exécutés comme banc d'essai — choix de langue, conditionnement au paiement, isolation des invités, allers-retours, multi-destinations et plus</li></ul>
+        </section>
+        <section class="note-section">
+          <h3>Décisions clés</h3>
+          <div class="card-grid">
+            <article class="note-card"><span class="note-id">D01</span><h4>Épingler chaque session sur une instance</h4><p>Les catalogues de vols vivent en RAM entre deux tours : une requête qui atterrit sur une autre instance perd le contexte de l'utilisateur. nginx applique un hachage sur l'identifiant utilisateur et l'adresse distante pour garder une session sur la même instance. Contrepartie : une instance arrêtée doit être contournée proprement, ce qui est le premier défi ci-dessous.</p></article>
+            <article class="note-card"><span class="note-id">D02</span><h4>Conditionner la réservation au paiement, se dégrader en PNR maintenu</h4><p>La réservation est conditionnée au paiement : l'API émet un événement de checkout et l'application ouvre la passerelle SATIM. Une réservation qui ne peut pas être émise se dégrade en PNR maintenu plutôt que d'échouer, si bien que l'utilisateur garde une réservation au lieu d'une erreur.</p></article>
+            <article class="note-card"><span class="note-id">D03</span><h4>Rédiger le derja à partir d'un lexique</h4><p>Traduire automatiquement l'arabe standard produit un texte que les Tunisiens ne parlent pas. Un classifieur LLM choisit la langue de réponse, et les réponses en derja s'appuient sur un lexique dédié, aussi bien à l'écrit qu'à l'oral.</p></article>
+            <article class="note-card"><span class="note-id">D04</span><h4>Une couche de données, deux bases</h4><p>SQLite sert en développement et Oracle 11g en production, reliés par une couche de données écrite à la main qui traduit les dialectes SQL : le même code applicatif tourne sur les deux.</p></article>
+          </div>
+        </section>
+        <section class="note-section">
+          <h3>Difficultés</h3>
+          <div class="card-grid">
+            <article class="note-card is-challenge"><span class="note-id">C01</span><h4>Une reprise sur incident qui ne suivait pas la taille du pool</h4><p>Une première configuration nginx limitait les reprises à 3 alors que 16 instances tournaient : les utilisateurs dirigés vers un port arrêté échouaient tant que ce nombre ne correspondait pas à la taille du pool.</p></article>
+            <article class="note-card is-challenge"><span class="note-id">C02</span><h4>Des plans de voyage trop longs à construire</h4><p>Les plans jour par jour avec photos, gammes de prix, distances et conseils demandaient 128 s. L'ingénierie des prompts et des catalogues mis en cache sur disque ont ramené une construction à 44 s, soit 65% de moins.</p></article>
+            <article class="note-card is-challenge"><span class="note-id">C03</span><h4>Une voix qui se comporte comme le chat</h4><p>Les réponses vocales portent les mêmes cartes de vol et plans de voyage que le chat et sont enregistrées dans le même historique. Le choix de langue, y compris le derja issu du lexique, s'applique à la voix comme au chat.</p></article>
+          </div>
+        </section>
+        <section class="note-section">
+          <h3>Résultats</h3>
+          <ul class="bullet-list check-list"><li>Temps de construction d'un plan de voyage ramené de 128 s à 44 s (65%) grâce à l'ingénierie des prompts et aux catalogues mis en cache sur disque.</li><li>32 outils d'agent et 28 routes d'API (27 HTTP + 1 WebSocket), environ 26K lignes de Python, servis par jusqu'à 16 instances autoscalées derrière nginx.</li><li>17 scénarios de référence exécutés comme banc d'essai : choix de langue, conditionnement au paiement, isolation des invités, allers-retours, multi-destinations et plus.</li><li>Réponses en anglais, français, arabe et derja tunisien, au chat comme en voix temps réel.</li></ul>
+        </section>
+      </div>
+    </section>
+    <section class="doc" id="stack" data-file="stack.json">
+      <header class="doc-head">
+        <h2 class="section-title">Stack technique</h2>
+        <p class="section-subtitle">Bibliothèques, services et outils, regroupés par couche.</p>
+      </header>
+      <div class="code-window">
+        <div class="code-bar"><span class="fi fi-json">stack.json</span><span class="code-meta">JSON &#183; UTF-8</span></div>
+        <div class="code">
+          <div class="ln"><span class="lc"><span class="tk-p">{</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Backend"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Python 3.11"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"FastAPI"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Uvicorn"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Pydantic"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"WebSockets"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"SSE"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"IA"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"OpenRouter"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Gemini 2.5 Flash Lite"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Gemini Live (native audio)"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Edge TTS"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Données"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Oracle 11g"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"SQLite"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Custom dialect-translating DAL"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Mobile"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Flutter"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Riverpod"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"go_router"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Dio"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Hive"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Infrastructure"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"nginx load balancer"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"systemd template units"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"custom autoscaler"</span><span class="tk-p">]</span></span></div>
+          <div class="ln"><span class="lc"><span class="tk-p">}</span></span></div>
+        </div>
+      </div>
+    </section>
+    <footer class="doc-end">
+      <nav class="case-nav">
+        <a class="next" href="hotel-contract-saas.html"><small>fichier suivant &#183; hotel-contract-saas.py &#8594;</small><strong>Hotel Contract SaaS</strong></a>
       </nav>
-    </div>
-  </main>
-  <footer class="footer">
-    <div class="container">
+      <p class="eof">-- EOF --</p>
       <p>Conçu &amp; développé par <strong>Mohamed Aziz Ben Romdhane</strong> &middot; <span id="footerYear">2026</span></p>
-      <div class="footer-links">
-        <a href="../../index.html">Portfolio</a>
-        <a href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:Benromdhane.Aziz@esprit.tn">Email</a>
-      </div>
+    </footer>
+  </main>
+  <footer class="statusbar">
+    <div class="sbar-left">
+      <span class="sbar-item sbar-branch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>main</span>
+      <span class="sbar-item">Worldsoft</span>
+      <span class="sbar-item sbar-hide-sm">En développement</span>
+    </div>
+    <div class="sbar-right">
+      <span class="sbar-item sbar-hide-sm" id="sbarFile">README.md</span>
+      <span class="sbar-item">FR</span>
+      <span class="sbar-item sbar-hide-sm">UTF-8</span>
     </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-  <script src="../../projects/project.js"></script>
+  <div class="palette" id="palette" hidden>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-input">
+        <span aria-hidden="true">&gt;</span>
+        <input type="text" id="paletteInput" placeholder="Tapez une commande ou cherchez…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" />
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+    </div>
+  </div>
+  <script defer src="../../ide.js"></script>
+  <script defer src="../../projects/diagram.js"></script>
+  <script defer src="../../projects/project.js"></script>
 </body>
 </html>

@@ -1,0 +1,102 @@
+{
+  "bvmt-analytics": [
+    {
+      "file": "assets/screenshots/bvmt-analytics-1.png",
+      "kind": "ui",
+      "caption": {
+        "en": "The “Data Analysis & Visualization” page (market-data index module) of the project's Streamlit app, run locally on the TUNINDEX price history committed in the repository: index selector, column selector and an interactive Plotly series.",
+        "fr": "La page « Data Analysis & Visualization » (module des indices de marché) de l'application Streamlit du projet, lancée en local sur l'historique du TUNINDEX versionné dans le dépôt : choix de l'indice, choix de la colonne et courbe Plotly interactive."
+      },
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "file": "assets/screenshots/bvmt-analytics-2.png",
+      "kind": "ui",
+      "caption": {
+        "en": "Further down the same page: open and close prices of TUNINDEX with a range slider, then the RSI risk indicator the module derives from the price data.",
+        "fr": "Plus bas sur la même page : cours d'ouverture et de clôture du TUNINDEX avec curseur de période, puis l'indicateur de risque RSI que le module calcule à partir des cours."
+      },
+      "width": 1600,
+      "height": 1000
+    }
+  ],
+  "anomaly-detection": [
+    {
+      "file": "assets/screenshots/anomaly-detection-1.png",
+      "kind": "plot",
+      "caption": {
+        "en": "Four figures stored in the outputs of the project's notebooks, arranged on one sheet: ROC curves of five classifiers on DoS attacks, the attack-class distribution of the NSL-KDD training set, the cumulative variance kept by PCA (Gaussian-mixture notebook), and KNN accuracy as the neighbour count varies. The notebooks' own images, not re-run.",
+        "fr": "Quatre figures stockées dans les sorties des notebooks du projet, réunies sur une même planche : courbes ROC de cinq classifieurs sur les attaques DoS, répartition des classes d'attaque du jeu d'entraînement NSL-KDD, variance cumulée conservée par l'ACP (notebook à mélange gaussien) et précision du KNN selon le nombre de voisins. Images des notebooks, non recalculées."
+      },
+      "width": 1600,
+      "height": 1000
+    }
+  ],
+  "time-series-fred": [
+    {
+      "file": "assets/screenshots/time-series-fred-1.png",
+      "kind": "plot",
+      "caption": {
+        "en": "Figure from the project's knitted R report on the book-store retail sales series (MRTSSM451211USN): the monthly series with its ACF and PACF underneath, the starting point for arguing trend and seasonality.",
+        "fr": "Figure issue du rapport R knité du projet sur les ventes au détail des librairies (MRTSSM451211USN) : la série mensuelle avec son ACF et son PACF en dessous, point de départ pour justifier tendance et saisonnalité."
+      },
+      "width": 1536,
+      "height": 960
+    },
+    {
+      "file": "assets/screenshots/time-series-fred-2.png",
+      "kind": "plot",
+      "caption": {
+        "en": "Additive decomposition (observed, trend, seasonal, random) of the Northeast housing-starts series (HOUSTNENSA), produced by R's decompose() in the project's report.",
+        "fr": "Décomposition additive (observée, tendance, saisonnière, aléatoire) de la série des mises en chantier du Nord-Est (HOUSTNENSA), produite par decompose() de R dans le rapport du projet."
+      },
+      "width": 1536,
+      "height": 960
+    },
+    {
+      "file": "assets/screenshots/time-series-fred-3.png",
+      "kind": "plot",
+      "caption": {
+        "en": "Two-year forecast with prediction bands for the housing-starts series, from sarima.for() on the fitted SARIMA(3,0,2)(1,1,2)[12] model, as rendered in the project's report.",
+        "fr": "Prévision sur deux ans avec bandes de prédiction pour la série des mises en chantier, obtenue avec sarima.for() sur le modèle SARIMA(3,0,2)(1,1,2)[12] ajusté, telle que rendue dans le rapport du projet."
+      },
+      "width": 1536,
+      "height": 960
+    }
+  ],
+  "knowledge-graph": [
+    {
+      "file": "assets/screenshots/knowledge-graph-1.png",
+      "kind": "plot",
+      "caption": {
+        "en": "Figure stored in the project's Graph_Embedding notebook: the knowledge-graph node embeddings projected to two dimensions with PCA, with a random sample of nodes labelled.",
+        "fr": "Figure stockée dans le notebook Graph_Embedding du projet : les embeddings des nœuds du graphe de connaissances projetés en deux dimensions par ACP, avec un échantillon aléatoire de nœuds étiquetés."
+      },
+      "width": 1197,
+      "height": 748
+    }
+  ],
+  "simple-api-logger": [
+    {
+      "file": "assets/screenshots/simple-api-logger-1.png",
+      "kind": "ui",
+      "caption": {
+        "en": "The project's own FastAPI dashboard, run locally against the logs.db committed in its repository (about a thousand requests the author logged while developing it, February 2025). The newest rows at the top are the page-load requests of this render.",
+        "fr": "Le tableau de bord FastAPI du projet, lancé en local sur le fichier logs.db versionné dans son dépôt (environ un millier de requêtes consignées par l'auteur pendant le développement, février 2025). Les lignes les plus récentes, en haut, sont les requêtes de chargement de cette capture."
+      },
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "file": "assets/screenshots/simple-api-logger-2.png",
+      "kind": "ui",
+      "caption": {
+        "en": "The same dashboard filtered to status 500: the failures produced on purpose by the trigger500 switch, as logged by the middleware.",
+        "fr": "Le même tableau de bord filtré sur le statut 500 : les erreurs provoquées volontairement par l'interrupteur trigger500, telles que le middleware les a consignées."
+      },
+      "width": 1600,
+      "height": 1000
+    }
+  ]
+}

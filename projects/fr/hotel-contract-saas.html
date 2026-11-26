@@ -12,7 +12,8 @@
   <meta property="og:title" content="Hotel Contract SaaS — Extraction LLM &amp;amp; moteur tarifaire" />
   <meta property="og:description" content="Les contrats hôteliers arrivent en PDF, en Word ou en tableur, chacun avec sa mise en page, et chaque tarif doit être lu à la main avant de pouvoir chiffrer un séjour. Cette platef" />
   <meta property="og:url" content="https://benromdhaneaziz-github-io.vercel.app/projects/fr/hotel-contract-saas.html" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/94076528?v=4" />
+  <meta name="theme-color" content="#0a0b10" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='.5' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='32' font-weight='800' fill='%23fff' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
@@ -24,175 +25,300 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../style.css" />
   <link rel="stylesheet" href="../../projects/project.css" />
 </head>
 <body>
-  <header class="navbar page-nav">
-    <div class="nav-container">
-      <a href="../../index.html#projects" class="back-link">&#8592; Tous les projets</a>
-      <nav>
-        <a href="../../index.html" class="nav-logo">AZ.</a>
-        <div class="lang-switch" role="group" aria-label="Language / Langue">
-          <a class="lang-btn" href="../hotel-contract-saas.html" hreflang="en">EN</a>
-          <a class="lang-btn active" href="hotel-contract-saas.html" hreflang="fr">FR</a>
-        </div>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-        </button>
-      </nav>
+  <script>
+    try {
+      if (localStorage.getItem('theme') !== 'light') document.body.classList.add('dark');
+      if (localStorage.getItem('explorer') === 'closed') document.body.classList.add('sb-collapsed');
+    } catch (e) { document.body.classList.add('dark'); }
+  </script>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="titlebar">
+    <div class="tb-left">
+      <span class="tb-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button type="button" class="tb-icon tb-menu" id="hamburger" aria-label="Toggle explorer" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="../../index.html" class="tb-brand" data-home>aziz<span>@</span>worldsoft<span class="tb-brand-path">: ~/portfolio/projects/worldsoft</span></a>
+    </div>
+    <button type="button" class="tb-search" id="paletteOpen" aria-haspopup="dialog" aria-controls="palette">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="tb-search-label">Rechercher projets, sections, commandes…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="tb-right">
+      <a href="../../assets/cv/Mohamed_Aziz_Ben_Romdhane_CV_FR.pdf" class="tb-cv cv-link" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>CV</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <a class="lang-btn" href="../hotel-contract-saas.html" hreflang="en">EN</a>
+        <a class="lang-btn active" href="hotel-contract-saas.html" hreflang="fr">FR</a>
+      </div>
+      <button type="button" class="tb-icon theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
     </div>
   </header>
-  <section class="project-hero">
-    <div class="container">
-      <div class="hero-badges">
+  <nav class="activitybar" aria-label="Workspace">
+    <button type="button" class="ab-btn is-active" id="explorerToggle" aria-label="Toggle explorer" aria-pressed="true" data-tip="Explorer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg>
+    </button>
+    <button type="button" class="ab-btn" data-action="palette" aria-label="Search" data-tip="Search  Ctrl K">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <a class="ab-btn" href="../../index.html#projects" aria-label="Portfolio" data-tip="projects/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </a>
+    <span class="ab-spacer"></span>
+    <a class="ab-btn ab-avatar" href="../../index.html#about" aria-label="Mohamed Aziz Ben Romdhane" data-tip="about.md">
+      <img src="https://avatars.githubusercontent.com/u/94076528?v=4" alt="" width="28" height="28" />
+    </a>
+  </nav>
+  <aside class="sidebar" id="sidebar" aria-label="Explorer">
+    <div class="sb-title">Explorateur</div>
+    <details class="tree-group" open>
+      <summary>hotel-contract-saas</summary>
+      <ul class="tree" id="navLinks">
+        <li><a href="#overview" class="fi fi-md">README.md</a></li>
+        <li><a href="#architecture" class="fi fi-viz">architecture.viz</a></li>
+        <li><a href="#notes" class="fi fi-md">notes.md</a></li>
+        <li><a href="#stack" class="fi fi-json">stack.json</a></li>
+      </ul>
+    </details>
+    <details class="tree-group" open>
+      <summary>case-studies</summary>
+      <ul class="tree">
+        <li><details class="tree-dir" open><summary class="fi fi-folder">worldsoft</summary><ul>
+          <li><a class="fi fi-py" href="curvatrip.html" data-case="curvatrip" title="CurvaTrip">curvatrip.py</a></li>
+          <li><a aria-current="page" class="fi fi-py active" href="hotel-contract-saas.html" data-case="hotel-contract-saas" title="Hotel Contract SaaS">hotel-contract-saas.py</a></li>
+          <li><a class="fi fi-py" href="travel-crm.html" data-case="travel-crm" title="Travel CRM &amp; Analytics Platform">travel-crm.py</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">internships</summary><ul>
+          <li><a class="fi fi-cs" href="pharmareport.html" data-case="pharmareport" title="PharmaReport">pharmareport.cs</a></li>
+          <li><a class="fi fi-cs" href="dotnet-core-training.html" data-case="dotnet-core-training" title=".NET Core Training Project">dotnet-core-training.cs</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">esprit</summary><ul>
+          <li><a class="fi fi-py" href="bvmt-analytics.html" data-case="bvmt-analytics" title="BVMT Analytics Platform">bvmt-analytics.py</a></li>
+          <li><a class="fi fi-py" href="anomaly-detection.html" data-case="anomaly-detection" title="Anomaly &amp; Intrusion Detection">anomaly-detection.py</a></li>
+          <li><a class="fi fi-r" href="time-series-fred.html" data-case="time-series-fred" title="Time Series — Federal Reserve (FRED)">time-series-fred.r</a></li>
+          <li><a class="fi fi-py" href="knowledge-graph.html" data-case="knowledge-graph" title="Knowledge Graph for Project Management">knowledge-graph.py</a></li>
+          <li><a class="fi fi-java" href="devops-project.html" data-case="devops-project" title="DevOps Project">devops-project.java</a></li>
+          <li><a class="fi fi-cpp" href="smart-real-estate.html" data-case="smart-real-estate" title="Smart Real Estate Agency">smart-real-estate.cpp</a></li>
+          <li><a class="fi fi-php" href="pidev.html" data-case="pidev" title="PiDev Full-Stack Web App">pidev.php</a></li>
+          <li><a class="fi fi-php" href="eschool.html" data-case="eschool" title="eSchool">eschool.php</a></li>
+          <li><a class="fi fi-java" href="javafx-sustainable.html" data-case="javafx-sustainable" title="Sustainable Development App">javafx-sustainable.java</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">personal</summary><ul>
+          <li><a class="fi fi-py" href="simple-api-logger.html" data-case="simple-api-logger" title="Simple API Logger">simple-api-logger.py</a></li>
+          <li><a class="fi fi-py" href="hotel-nearest-places.html" data-case="hotel-nearest-places" title="Hotel Nearest Places">hotel-nearest-places.py</a></li>
+          <li><a class="fi fi-py" href="flight-rag-chatbot.html" data-case="flight-rag-chatbot" title="Flight Invoice RAG Chatbot">flight-rag-chatbot.py</a></li>
+          <li><a class="fi fi-py" href="minecraft-llm-bot.html" data-case="minecraft-llm-bot" title="Minecraft LLM Bot">minecraft-llm-bot.py</a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+    <details class="tree-group" open>
+      <summary>portfolio</summary>
+      <ul class="tree">
+        <li><a class="fi fi-md" href="../../index.html#hero">README.md</a></li>
+        <li><a class="fi fi-md" href="../../index.html#about">about.md</a></li>
+        <li><a class="fi fi-log" href="../../index.html#experience">experience.log</a></li>
+        <li><a class="fi fi-json" href="../../index.html#skills">skills.json</a></li>
+        <li><a class="fi fi-dir" href="../../index.html#projects">projects/</a></li>
+        <li><a class="fi fi-sh" href="../../index.html#contact">contact.sh</a></li>
+      </ul>
+    </details>
+  </aside>
+  <div class="sb-backdrop" id="sbBackdrop" hidden></div>
+  <main class="editor" id="main">
+    <div class="tabs" role="navigation" aria-label="Open files">
+      <div class="tabs-row" id="tabs">
+        <a class="tab fi fi-md is-active" href="#overview">README.md</a>
+        <a class="tab fi fi-viz" href="#architecture">architecture.viz</a>
+        <a class="tab fi fi-md" href="#notes">notes.md</a>
+        <a class="tab fi fi-json" href="#stack">stack.json</a>
+      </div>
+      <div class="crumbs" aria-hidden="true">projects <span>›</span> worldsoft <span>›</span> hotel-contract-saas <span>›</span> <b id="crumbFile">README.md</b></div>
+    </div>
+    <section class="doc doc-overview" id="overview" data-file="README.md">
+      <p class="term"><span class="t-user">aziz@worldsoft</span><span class="t-dim">:~/projects$</span> <span class="t-cmd">cat worldsoft/hotel-contract-saas/README.md</span></p>
+      <div class="case-badges">
         <span class="project-badge company">Worldsoft</span>
         <span class="project-badge wip">En développement</span>
+        <span class="case-period">2026</span>
       </div>
-      <p class="hero-meta">2026</p>
-      <h1><span class="hero-icon">🏨</span>Hotel Contract SaaS</h1>
-      <p class="tagline">Extraction LLM &amp;amp; moteur tarifaire</p>
-      <p class="repo-note">Dépôt privé — le code n'est pas public.</p>
-      <div class="metrics-strip">
-        <div class="metric-box"><b>51</b><span>Endpoints REST</span></div>
-        <div class="metric-box"><b>12</b><span>Outils de l'assistant</span></div>
-        <div class="metric-box"><b>17</b><span>Tables de contrat</span></div>
-        <div class="metric-box"><b>~24K</b><span>Lignes de code</span></div>
+      <h1 class="case-title"><span class="case-icon" aria-hidden="true">🏨</span>Hotel Contract SaaS</h1>
+      <p class="case-tagline">Extraction LLM &amp;amp; moteur tarifaire</p>
+      <p class="case-private">&#128274; Dépôt privé — le code n'est pas public.</p>
+      <div class="case-metrics">
+        <div class="case-metric"><b>51</b><span>Endpoints REST</span></div>
+        <div class="case-metric"><b>12</b><span>Outils de l'assistant</span></div>
+        <div class="case-metric"><b>17</b><span>Tables de contrat</span></div>
+        <div class="case-metric"><b>~24K</b><span>Lignes de code</span></div>
       </div>
-    </div>
-  </section>
-  <main class="project-body">
-    <div class="container">
-      <section class="project-section">
-        <h2>Aperçu</h2>
-        <p>Les contrats hôteliers arrivent en PDF, en Word ou en tableur, chacun avec sa mise en page, et chaque tarif doit être lu à la main avant de pouvoir chiffrer un séjour. Cette plateforme les lit automatiquement : un pipeline d'extraction LLM avec repli OCR transforme un contrat en un schéma Oracle normalisé de 17 tables — saisons, chambres, tarifs, suppléments, réductions, taxes, offres, règles d'annulation et de paiement.</p>
-        <p>La tarification est délibérément tenue à l'écart du modèle. Un moteur déterministe en Python pur calcule le prix de n'importe quel séjour à partir des tables extraites et pré-construit une matrice tarifaire complète par contrat : un devis est reproductible et auditable, pas le fruit d'une supposition d'un modèle de langage.</p>
-        <p>Hermes, l'assistant intégré, s'appuie dessus avec 12 outils. Il répond aux questions sur un contrat, calcule des prix, repère les lacunes dans les données extraites et propose des corrections — toujours derrière un flux simulation puis confirmation, pour que rien ne soit écrit sans relecture.</p>
-      </section>
-      <section class="project-section">
-        <h2>Ce que ça fait</h2>
-        <ul class="highlight-list">
-          <li>Pipeline d'extraction à deux voies (V1 + V2) avec repli OCR pour les contrats scannés, piloté par un schéma JSON de 45 Ko</li>
-          <li>Moteur tarifaire déterministe — aucun LLM dans le calcul du prix — avec construction de matrice, export Excel et détail par séjour</li>
-          <li>Assistant à 12 outils : calcul de prix, recherche d'hôtel, sections de contrat, description des champs, détection de lacunes, suggestions de remplissage, re-scan et reconstruction de matrice</li>
-          <li>Multi-location au niveau ligne : l'identifiant du locataire vient du JWT et est injecté dans chaque requête Oracle, avec des armoires documentaires par locataire</li>
-          <li>File d'import asynchrone adossée à Oracle utilisant FOR UPDATE SKIP LOCKED avec un pool de workers, pour que les imports en lot ne bloquent pas l'API</li>
-          <li>Score de qualité d'extraction, détection des champs manquants, journal d'audit et facturation à l'événement pour les imports et re-scans</li>
-          <li>Garde-fous de production : l'application refuse de démarrer avec un secret JWT par défaut, et la documentation d'API est désactivée hors développement</li>
-        </ul>
-      </section>
-      <section class="project-section">
-        <h2>Architecture</h2>
-        <div class="diagram"><pre class="mermaid">
-flowchart TD
-  A["React 18 SPA&lt;br/&gt;5 pages, 15 contract tabs"] --&gt;|/api| B["nginx"]
-  B --&gt; C["FastAPI backend"]
-  C --&gt; D["Upload queue&lt;br/&gt;SKIP LOCKED + workers"]
-  D --&gt; E["Extraction pipeline&lt;br/&gt;LLM + OCR fallback"]
-  E --&gt; F[("Oracle&lt;br/&gt;17 contract tables")]
-  C --&gt; G["Pricing engine&lt;br/&gt;deterministic, no LLM"]
-  G --&gt; F
-  C --&gt; H["Hermes assistant&lt;br/&gt;12 tools"]
-  H --&gt; G
-  H --&gt; I["OpenRouter&lt;br/&gt;Gemini"]
-  C --&gt; J["Mayan EDMS&lt;br/&gt;per-tenant cabinets"]
-  C --&gt; K["Spring SSO bridge"]
-        </pre></div>
-        <p class="diagram-note">Diagramme établi à partir du code source réel.</p>
-      </section>
-      <section class="project-section">
-        <h2>Stack technique</h2>
-        <div class="stack-groups">
-          <div class="stack-group">
-            <h3>Backend</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Python 3.11</span>
-              <span class="skill-tag">FastAPI</span>
-              <span class="skill-tag">Pydantic</span>
-              <span class="skill-tag">PyJWT</span>
-              <span class="skill-tag">bcrypt</span>
-              <span class="skill-tag">pytest</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>IA</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">OpenRouter</span>
-              <span class="skill-tag">Gemini 2.5 Flash</span>
-              <span class="skill-tag">LangChain</span>
-              <span class="skill-tag">LangGraph</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Documents</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">PyMuPDF</span>
-              <span class="skill-tag">python-docx</span>
-              <span class="skill-tag">openpyxl</span>
-              <span class="skill-tag">Tesseract</span>
-              <span class="skill-tag">EasyOCR</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Frontend</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">React 18</span>
-              <span class="skill-tag">TypeScript</span>
-              <span class="skill-tag">Vite</span>
-              <span class="skill-tag">TailwindCSS</span>
-              <span class="skill-tag">shadcn/ui</span>
-              <span class="skill-tag">Radix UI</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Données</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Oracle (thick mode)</span>
-              <span class="skill-tag">connection pooling</span>
-              <span class="skill-tag">Mayan EDMS</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Infrastructure</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Docker</span>
-              <span class="skill-tag">docker compose</span>
-              <span class="skill-tag">nginx</span>
-              <span class="skill-tag">GitLab CI/CD</span>
-            </div>
-          </div>
+      <div class="case-intro">
+        <div class="case-summary">
+          <h2 class="section-title">Aperçu</h2>
+          <p>Les contrats hôteliers arrivent en PDF, en Word ou en tableur, chacun avec sa mise en page, et chaque tarif doit être lu à la main avant de pouvoir chiffrer un séjour. Cette plateforme les lit automatiquement : un pipeline d'extraction LLM avec repli OCR transforme un contrat en un schéma Oracle normalisé de 17 tables — saisons, chambres, tarifs, suppléments, réductions, taxes, offres, règles d'annulation et de paiement.</p>
+          <p>La tarification est délibérément tenue à l'écart du modèle. Un moteur déterministe en Python pur calcule le prix de n'importe quel séjour à partir des tables extraites et pré-construit une matrice tarifaire complète par contrat : un devis est reproductible et auditable, pas le fruit d'une supposition d'un modèle de langage.</p>
+          <p>Hermes, l'assistant intégré, s'appuie dessus avec 12 outils. Il répond aux questions sur un contrat, calcule des prix, repère les lacunes dans les données extraites et propose des corrections — toujours derrière un flux simulation puis confirmation, pour que rien ne soit écrit sans relecture.</p>
         </div>
-      </section>
-      <section class="project-section">
-        <h2>Notes &amp; décisions</h2>
-        <div class="note-card">
-          <h3>Pourquoi la tarification n'appelle jamais le modèle</h3>
-          <p>Un devis que l'on ne peut pas reproduire ne peut pas être vendu. Le rôle du LLM s'arrête une fois le contrat structuré ; tous les prix ensuite sortent de Python pur appliqué aux tables extraites, ce qui rend chaque montant traçable jusqu'à une règle et une ligne.</p>
+        <aside class="case-facts">
+          <div class="fact-card"><h3>Mon rôle</h3><p>J'ai construit la plateforme de bout en bout chez Worldsoft : le pipeline d'extraction basé sur Gemini, le schéma Oracle normalisé de 17 tables, le moteur tarifaire déterministe, l'assistant Hermes, la file de jobs asynchrone, la couche JWT multi-locataire avec SSO et l'interface React, avec des suites pytest exécutées dans GitLab CI/CD.</p></div>
+          <div class="fact-card"><h3>Le problème</h3><p>Les contrats hôteliers arrivent en PDF, en Word ou en tableur, chacun avec sa mise en page, et chaque tarif doit être lu à la main avant de pouvoir chiffrer un séjour. Cette plateforme les lit automatiquement, à la place de la saisie manuelle, et transforme chaque contrat en un schéma Oracle normalisé de 17 tables. La contrainte la plus exigeante est la confiance : un prix doit être reproductible et auditable, et rien ne doit être écrit dans un contrat sans relecture.</p></div>
+        </aside>
+      </div>
+    </section>
+    <section class="doc" id="architecture" data-file="architecture.viz">
+      <header class="doc-head">
+        <h2 class="section-title">Architecture</h2>
+        <p class="section-subtitle">Cliquez sur un composant pour voir ce qu’il fait et pourquoi — ou lancez un parcours pour suivre une requête à travers le système.</p>
+      </header>
+      <div class="arch" data-diagram>
+        <div class="arch-toolbar" role="group" aria-label="Diagramme d’architecture"></div>
+        <div class="arch-main">
+          <div class="arch-canvas"></div>
+          <aside class="arch-inspector" aria-live="polite"></aside>
         </div>
-        <div class="note-card">
-          <h3>Isolation des locataires par construction</h3>
-          <p>Plutôt que de filtrer dans la couche service, l'identifiant du locataire issu du JWT est propagé jusqu'à la couche de données et appliqué à chaque requête — environ 370 points d'appel — pour qu'un filtre oublié soit une omission visible, pas une fuite silencieuse.</p>
+        <div class="flow-controls" hidden>
+          <button type="button" data-flow="prev" aria-label="Previous step">&#9664;</button>
+          <span class="flow-count"></span>
+          <button type="button" data-flow="next" aria-label="Next step">&#9654;</button>
+          <button type="button" data-flow="play" aria-pressed="false">▶ Lecture</button>
         </div>
-      </section>
-      <nav class="project-footer-nav">
-        <a class="btn btn-secondary" href="curvatrip.html">&#8592; CurvaTrip</a>
-        <a class="btn btn-secondary" href="travel-crm.html">Travel CRM &amp; Analytics Platform &#8594;</a>
+        <ol class="flow-steps" hidden></ol>
+        <div class="arch-fallback">
+          <h3>Composants</h3>
+          <dl>
+            <div><dt>React 18 SPA &#8212; 5 pages · 15 onglets de contrat</dt><dd>Le front-end, bâti avec React 18, TypeScript, Vite, TailwindCSS, shadcn/ui et Radix UI. Il compte cinq pages et une vue détail de contrat à 15 onglets, et parle au backend via /api.</dd></div>
+            <div><dt>nginx &#8212; proxy /api</dt><dd>Le proxy inverse entre les appels /api de la SPA et le backend FastAPI.</dd></div>
+            <div><dt>FastAPI backend &#8212; 51 endpoints REST</dt><dd>Python 3.11 avec Pydantic, PyJWT et bcrypt. L'identifiant du locataire vient du JWT et est appliqué à chaque requête Oracle. Il refuse de démarrer avec un secret JWT par défaut et désactive la documentation d'API hors développement.</dd></div>
+            <div><dt>Upload queue &#8212; SKIP LOCKED + workers</dt><dd>Une file asynchrone adossée à Oracle, vidée par un pool de workers avec FOR UPDATE SKIP LOCKED, pour que les imports en lot ne bloquent pas l'API. Les imports et re-scans sont facturés à l'événement.</dd></div>
+            <div><dt>Pricing engine &#8212; déterministe, sans LLM</dt><dd>Un moteur en Python pur qui chiffre n'importe quel séjour à partir des tables extraites et pré-construit une matrice tarifaire complète par contrat, avec détail par séjour et export Excel. Il est tenu à l'écart du modèle pour qu'un devis soit reproductible et auditable.</dd></div>
+            <div><dt>Hermes assistant &#8212; 12 outils</dt><dd>L'assistant intégré. Ses 12 outils couvrent le calcul de prix, la recherche d'hôtel, les sections de contrat, la description des champs, la détection de lacunes, les suggestions de remplissage, le re-scan et la reconstruction de matrice. Les corrections de champs sont proposées derrière un flux simulation puis confirmation.</dd></div>
+            <div><dt>Mayan EDMS &#8212; armoires par locataire</dt><dd>Le système de gestion documentaire, qui tient des armoires documentaires par locataire pour garder les documents de chaque locataire séparés.</dd></div>
+            <div><dt>Spring SSO bridge &#8212; authentification unique</dt><dd>Le pont Spring qui fournit l'authentification unique en complément du JWT multi-locataire de la plateforme.</dd></div>
+            <div><dt>Extraction pipeline &#8212; LLM + repli OCR</dt><dd>Un pipeline à deux voies (V1 + V2) piloté par un schéma JSON de 45 Ko. Il utilise un extracteur Gemini et se replie sur l'OCR (Tesseract, EasyOCR) pour les contrats scannés, avec PyMuPDF, python-docx et openpyxl dans la pile documentaire.</dd></div>
+            <div><dt>OpenRouter &#8212; Gemini 2.5 Flash</dt><dd>Le modèle de langage, Gemini 2.5 Flash via OpenRouter. Il lit les contrats pendant l'extraction et alimente Hermes, et ne fait jamais partie du calcul du prix.</dd></div>
+            <div><dt>Oracle &#8212; 17 tables de contrat</dt><dd>Le schéma normalisé : saisons, chambres, tarifs, suppléments, réductions, taxes, offres, règles d'annulation et de paiement. Accédé en mode thick avec pool de connexions, l'identifiant du locataire étant appliqué à chaque requête.</dd></div>
+          </dl>
+          <h3>Du contrat importé au séjour chiffré</h3>
+          <ol>
+            <li><strong>Import depuis l'application</strong> &#8212; Un utilisateur importe un contrat PDF, Word ou Excel dans l'application React. nginx transmet l'appel /api à FastAPI, où l'identifiant du locataire est tiré du JWT.</li>
+            <li><strong>Mise en file du job</strong> &#8212; L'import est placé dans une file asynchrone adossée à Oracle. Les workers réclament les jobs avec FOR UPDATE SKIP LOCKED, si bien que les imports en lot ne bloquent pas l'API.</li>
+            <li><strong>Lancer le pipeline d'extraction</strong> &#8212; Un worker lance le pipeline d'extraction à deux voies (V1 + V2), piloté par un schéma JSON de 45 Ko. Les contrats scannés se replient sur l'OCR.</li>
+            <li><strong>Gemini lit le contrat</strong> &#8212; Un extracteur Gemini transforme le contrat en champs structurés conformes au schéma.</li>
+            <li><strong>Normalisation dans Oracle</strong> &#8212; Le résultat est écrit dans 17 tables : saisons, chambres, tarifs, suppléments, réductions, taxes, offres, règles d'annulation et de paiement. La plateforme calcule aussi un score de qualité et détecte les champs manquants.</li>
+            <li><strong>Pré-construire la matrice tarifaire</strong> &#8212; Le moteur tarifaire lit ces tables et pré-construit une matrice tarifaire complète pour le contrat.</li>
+            <li><strong>Chiffrer un séjour, de façon déterministe</strong> &#8212; Pour chiffrer un séjour, le backend appelle le moteur en Python pur. Aucun LLM n'intervient : le devis est reproductible et s'accompagne d'un détail par séjour et d'un export Excel.</li>
+          </ol>
+          <h3>Hermes : simulation, puis confirmation</h3>
+          <ol>
+            <li><strong>Poser la question dans l'application</strong> &#8212; Un utilisateur interroge Hermes sur un contrat depuis l'application. La requête passe par /api jusqu'au backend.</li>
+            <li><strong>Passage à Hermes</strong> &#8212; Le backend transmet la requête à Hermes, l'assistant intégré à 12 outils.</li>
+            <li><strong>Le modèle choisit les outils</strong> &#8212; Hermes s'appuie sur Gemini via OpenRouter pour décider quels outils appeler.</li>
+            <li><strong>Lire le contrat</strong> &#8212; Les outils de sections de contrat, de description des champs et de détection de lacunes lisent les données extraites dans Oracle.</li>
+            <li><strong>Les prix viennent du moteur</strong> &#8212; Les calculs de prix et les reconstructions de matrice vont au moteur tarifaire déterministe, jamais au modèle.</li>
+            <li><strong>Proposer la correction en simulation</strong> &#8212; Quand Hermes suggère une correction de champ ou un remplissage, il la joue d'abord en simulation pour montrer ce qui changerait. Rien n'est encore écrit.</li>
+            <li><strong>Confirmer, puis écrire</strong> &#8212; Ce n'est qu'après la confirmation de l'utilisateur que la correction est écrite dans le contrat : rien ne change sans relecture.</li>
+          </ol>
+        </div>
+      </div>
+      <script type="application/json" id="diagram-data">{"nodes": [{"id": "spa", "label": "React 18 SPA", "sub": "5 pages · 15 onglets de contrat", "kind": "client", "info": "Le front-end, bâti avec React 18, TypeScript, Vite, TailwindCSS, shadcn/ui et Radix UI. Il compte cinq pages et une vue détail de contrat à 15 onglets, et parle au backend via /api.", "layer": 0}, {"id": "nginx", "label": "nginx", "sub": "proxy /api", "kind": "gateway", "info": "Le proxy inverse entre les appels /api de la SPA et le backend FastAPI.", "layer": 1}, {"id": "api", "label": "FastAPI backend", "sub": "51 endpoints REST", "kind": "service", "info": "Python 3.11 avec Pydantic, PyJWT et bcrypt. L'identifiant du locataire vient du JWT et est appliqué à chaque requête Oracle. Il refuse de démarrer avec un secret JWT par défaut et désactive la documentation d'API hors développement.", "layer": 2}, {"id": "queue", "label": "Upload queue", "sub": "SKIP LOCKED + workers", "kind": "service", "info": "Une file asynchrone adossée à Oracle, vidée par un pool de workers avec FOR UPDATE SKIP LOCKED, pour que les imports en lot ne bloquent pas l'API. Les imports et re-scans sont facturés à l'événement.", "layer": 3}, {"id": "price", "label": "Pricing engine", "sub": "déterministe, sans LLM", "kind": "service", "info": "Un moteur en Python pur qui chiffre n'importe quel séjour à partir des tables extraites et pré-construit une matrice tarifaire complète par contrat, avec détail par séjour et export Excel. Il est tenu à l'écart du modèle pour qu'un devis soit reproductible et auditable.", "layer": 3}, {"id": "hermes", "label": "Hermes assistant", "sub": "12 outils", "kind": "agent", "info": "L'assistant intégré. Ses 12 outils couvrent le calcul de prix, la recherche d'hôtel, les sections de contrat, la description des champs, la détection de lacunes, les suggestions de remplissage, le re-scan et la reconstruction de matrice. Les corrections de champs sont proposées derrière un flux simulation puis confirmation.", "layer": 3}, {"id": "mayan", "label": "Mayan EDMS", "sub": "armoires par locataire", "kind": "data", "info": "Le système de gestion documentaire, qui tient des armoires documentaires par locataire pour garder les documents de chaque locataire séparés.", "layer": 3}, {"id": "sso", "label": "Spring SSO bridge", "sub": "authentification unique", "kind": "external", "info": "Le pont Spring qui fournit l'authentification unique en complément du JWT multi-locataire de la plateforme.", "layer": 3}, {"id": "extract", "label": "Extraction pipeline", "sub": "LLM + repli OCR", "kind": "service", "info": "Un pipeline à deux voies (V1 + V2) piloté par un schéma JSON de 45 Ko. Il utilise un extracteur Gemini et se replie sur l'OCR (Tesseract, EasyOCR) pour les contrats scannés, avec PyMuPDF, python-docx et openpyxl dans la pile documentaire.", "layer": 4}, {"id": "llm", "label": "OpenRouter", "sub": "Gemini 2.5 Flash", "kind": "external", "info": "Le modèle de langage, Gemini 2.5 Flash via OpenRouter. Il lit les contrats pendant l'extraction et alimente Hermes, et ne fait jamais partie du calcul du prix.", "layer": 5}, {"id": "db", "label": "Oracle", "sub": "17 tables de contrat", "kind": "data", "info": "Le schéma normalisé : saisons, chambres, tarifs, suppléments, réductions, taxes, offres, règles d'annulation et de paiement. Accédé en mode thick avec pool de connexions, l'identifiant du locataire étant appliqué à chaque requête.", "layer": 5}], "edges": [{"from": "spa", "to": "nginx", "label": "/api"}, {"from": "nginx", "to": "api"}, {"from": "api", "to": "queue"}, {"from": "queue", "to": "extract"}, {"from": "extract", "to": "llm", "label": "extracteur Gemini"}, {"from": "extract", "to": "db"}, {"from": "api", "to": "price"}, {"from": "price", "to": "db"}, {"from": "api", "to": "hermes"}, {"from": "hermes", "to": "price"}, {"from": "hermes", "to": "llm"}, {"from": "hermes", "to": "db"}, {"from": "api", "to": "db", "label": "identifiant locataire sur chaque requête"}, {"from": "api", "to": "mayan"}, {"from": "api", "to": "sso"}], "flows": [{"title": "Du contrat importé au séjour chiffré", "steps": [{"nodes": ["spa", "nginx", "api"], "edges": [["spa", "nginx"], ["nginx", "api"]], "title": "Import depuis l'application", "body": "Un utilisateur importe un contrat PDF, Word ou Excel dans l'application React. nginx transmet l'appel /api à FastAPI, où l'identifiant du locataire est tiré du JWT."}, {"nodes": ["api", "queue"], "edges": [["api", "queue"]], "title": "Mise en file du job", "body": "L'import est placé dans une file asynchrone adossée à Oracle. Les workers réclament les jobs avec FOR UPDATE SKIP LOCKED, si bien que les imports en lot ne bloquent pas l'API."}, {"nodes": ["queue", "extract"], "edges": [["queue", "extract"]], "title": "Lancer le pipeline d'extraction", "body": "Un worker lance le pipeline d'extraction à deux voies (V1 + V2), piloté par un schéma JSON de 45 Ko. Les contrats scannés se replient sur l'OCR."}, {"nodes": ["extract", "llm"], "edges": [["extract", "llm"]], "title": "Gemini lit le contrat", "body": "Un extracteur Gemini transforme le contrat en champs structurés conformes au schéma."}, {"nodes": ["extract", "db"], "edges": [["extract", "db"]], "title": "Normalisation dans Oracle", "body": "Le résultat est écrit dans 17 tables : saisons, chambres, tarifs, suppléments, réductions, taxes, offres, règles d'annulation et de paiement. La plateforme calcule aussi un score de qualité et détecte les champs manquants."}, {"nodes": ["price", "db"], "edges": [["price", "db"]], "title": "Pré-construire la matrice tarifaire", "body": "Le moteur tarifaire lit ces tables et pré-construit une matrice tarifaire complète pour le contrat."}, {"nodes": ["api", "price"], "edges": [["api", "price"]], "title": "Chiffrer un séjour, de façon déterministe", "body": "Pour chiffrer un séjour, le backend appelle le moteur en Python pur. Aucun LLM n'intervient : le devis est reproductible et s'accompagne d'un détail par séjour et d'un export Excel."}]}, {"title": "Hermes : simulation, puis confirmation", "steps": [{"nodes": ["spa", "nginx", "api"], "edges": [["spa", "nginx"], ["nginx", "api"]], "title": "Poser la question dans l'application", "body": "Un utilisateur interroge Hermes sur un contrat depuis l'application. La requête passe par /api jusqu'au backend."}, {"nodes": ["api", "hermes"], "edges": [["api", "hermes"]], "title": "Passage à Hermes", "body": "Le backend transmet la requête à Hermes, l'assistant intégré à 12 outils."}, {"nodes": ["hermes", "llm"], "edges": [["hermes", "llm"]], "title": "Le modèle choisit les outils", "body": "Hermes s'appuie sur Gemini via OpenRouter pour décider quels outils appeler."}, {"nodes": ["hermes", "db"], "edges": [["hermes", "db"]], "title": "Lire le contrat", "body": "Les outils de sections de contrat, de description des champs et de détection de lacunes lisent les données extraites dans Oracle."}, {"nodes": ["hermes", "price", "db"], "edges": [["hermes", "price"], ["price", "db"]], "title": "Les prix viennent du moteur", "body": "Les calculs de prix et les reconstructions de matrice vont au moteur tarifaire déterministe, jamais au modèle."}, {"nodes": ["hermes", "spa"], "edges": [], "title": "Proposer la correction en simulation", "body": "Quand Hermes suggère une correction de champ ou un remplissage, il la joue d'abord en simulation pour montrer ce qui changerait. Rien n'est encore écrit."}, {"nodes": ["hermes", "db"], "edges": [["hermes", "db"]], "title": "Confirmer, puis écrire", "body": "Ce n'est qu'après la confirmation de l'utilisateur que la correction est écrite dans le contrat : rien ne change sans relecture."}]}], "ui": {"explore": "Explorer", "play": "▶ Lecture", "pause": "❚❚ Pause", "step": "Étape", "of": "sur", "receives": "Reçoit de", "sends": "Envoie à", "involved": "Composants impliqués", "inspector": "Inspecteur", "hint": "Cliquez sur un composant du diagramme pour voir ce qu’il fait, pourquoi il est conçu ainsi et avec quoi il communique.", "diagramLabel": "Diagramme d’architecture", "components": "Composants", "flows": "Parcours de requêtes", "kinds": {"client": "Client", "gateway": "Passerelle", "service": "Service", "agent": "IA / agent", "data": "Stockage", "external": "Service externe", "infra": "Infrastructure"}}}</script>
+    </section>
+    <section class="doc" id="notes" data-file="notes.md">
+      <header class="doc-head">
+        <h2 class="section-title">Notes d’ingénierie</h2>
+        <p class="section-subtitle">Comment ça marche, les choix derrière, et ce qui en est sorti.</p>
+      </header>
+      <div class="notes">
+        <section class="note-section">
+          <h3>Comment ça marche</h3>
+          <ul class="bullet-list"><li>Les contrats sont importés depuis l'application React via nginx jusqu'à FastAPI, puis placés dans une file asynchrone adossée à Oracle. Un pool de workers réclame les jobs avec FOR UPDATE SKIP LOCKED, si bien que les imports en lot ne bloquent pas l'API.</li><li>Un pipeline d'extraction à deux voies (V1 + V2), piloté par un schéma JSON de 45 Ko, s'appuie sur un extracteur Gemini et se replie sur l'OCR pour les contrats scannés.</li><li>Le résultat est normalisé dans 17 tables Oracle : saisons, chambres, tarifs, suppléments, réductions, taxes, offres, règles d'annulation et de paiement. Un score de qualité d'extraction et une détection des champs manquants portent sur les données extraites.</li><li>Un moteur déterministe en Python pur chiffre n'importe quel séjour à partir de ces tables et pré-construit une matrice tarifaire complète par contrat, avec détail par séjour et export Excel. Aucun LLM n'intervient dans le calcul du prix.</li><li>Hermes, l'assistant intégré, dispose de 12 outils pour répondre aux questions sur un contrat, calculer des prix, repérer les lacunes, suggérer des remplissages et proposer des corrections de champs derrière un flux simulation puis confirmation.</li></ul>
+        </section>
+        <section class="note-section">
+          <h3>Ce que ça fait</h3>
+          <ul class="bullet-list"><li>Pipeline d'extraction à deux voies (V1 + V2) avec repli OCR pour les contrats scannés, piloté par un schéma JSON de 45 Ko</li><li>Moteur tarifaire déterministe — aucun LLM dans le calcul du prix — avec construction de matrice, export Excel et détail par séjour</li><li>Assistant à 12 outils : calcul de prix, recherche d'hôtel, sections de contrat, description des champs, détection de lacunes, suggestions de remplissage, re-scan et reconstruction de matrice</li><li>Multi-location au niveau ligne : l'identifiant du locataire vient du JWT et est injecté dans chaque requête Oracle, avec des armoires documentaires par locataire</li><li>File d'import asynchrone adossée à Oracle utilisant FOR UPDATE SKIP LOCKED avec un pool de workers, pour que les imports en lot ne bloquent pas l'API</li><li>Score de qualité d'extraction, détection des champs manquants, journal d'audit et facturation à l'événement pour les imports et re-scans</li><li>Garde-fous de production : l'application refuse de démarrer avec un secret JWT par défaut, et la documentation d'API est désactivée hors développement</li></ul>
+        </section>
+        <section class="note-section">
+          <h3>Décisions clés</h3>
+          <div class="card-grid">
+            <article class="note-card"><span class="note-id">D01</span><h4>Tenir le modèle à l'écart de la tarification</h4><p>Un devis que l'on ne peut pas reproduire ne peut pas être vendu. Le rôle du LLM s'arrête une fois le contrat structuré ; tous les prix ensuite sortent de Python pur appliqué aux tables extraites, ce qui rend chaque montant traçable jusqu'à une règle et une ligne. La plateforme y associe un score de qualité d'extraction et une détection des champs manquants.</p></article>
+            <article class="note-card"><span class="note-id">D02</span><h4>Isolation des locataires par construction</h4><p>Plutôt que de filtrer dans la couche service, l'identifiant du locataire issu du JWT est propagé jusqu'à la couche de données et appliqué à chaque requête, environ 370 points d'appel : un filtre oublié est une omission visible, pas une fuite silencieuse. Les documents vivent aussi dans des armoires par locataire.</p></article>
+            <article class="note-card"><span class="note-id">D03</span><h4>Une file d'import dans Oracle</h4><p>Les imports passent par une file asynchrone adossée à Oracle que les workers vident avec FOR UPDATE SKIP LOCKED. Plusieurs workers peuvent réclamer des jobs différents sans se heurter, et un import en lot ne bloque pas l'API.</p></article>
+            <article class="note-card"><span class="note-id">D04</span><h4>Des valeurs par défaut sûres en production</h4><p>L'application refuse de démarrer avec un secret JWT par défaut, et la documentation d'API est désactivée hors développement : un déploiement mal configuré échoue au démarrage au lieu de tourner avec un secret connu et une documentation publique.</p></article>
+          </div>
+        </section>
+        <section class="note-section">
+          <h3>Difficultés</h3>
+          <div class="card-grid">
+            <article class="note-card is-challenge"><span class="note-id">C01</span><h4>Des contrats qui ne se ressemblent pas</h4><p>Les contrats arrivent en PDF, Word et tableur, certains sous forme de scans. Un pipeline d'extraction à deux voies (V1 + V2), piloté par un schéma JSON de 45 Ko, les lit dans un unique schéma normalisé de 17 tables, avec un repli OCR pour les contrats scannés.</p></article>
+            <article class="note-card is-challenge"><span class="note-id">C02</span><h4>Faire confiance à ce que le modèle a extrait</h4><p>L'extraction peut manquer des champs. La plateforme calcule un score de qualité et détecte les champs manquants, Hermes peut repérer les lacunes et suggérer des remplissages, et toute correction qu'il propose passe par un flux simulation puis confirmation : rien n'est écrit sans relecture.</p></article>
+          </div>
+        </section>
+        <section class="note-section">
+          <h3>Résultats</h3>
+          <ul class="bullet-list check-list"><li>51 endpoints REST, 12 outils d'assistant, un schéma normalisé de 17 tables et environ 24K lignes de code.</li><li>Remplace la saisie manuelle des contrats : les contrats PDF, DOCX et XLSX sont lus automatiquement dans des tables structurées.</li><li>Chaque prix sort de Python pur appliqué aux tables extraites : chaque montant est traçable jusqu'à une règle et une ligne.</li><li>Isolation des locataires au niveau ligne sur environ 370 points d'appel, journal d'audit et facturation à l'événement pour les imports et re-scans ; suites pytest exécutées dans GitLab CI/CD.</li></ul>
+        </section>
+      </div>
+    </section>
+    <section class="doc" id="stack" data-file="stack.json">
+      <header class="doc-head">
+        <h2 class="section-title">Stack technique</h2>
+        <p class="section-subtitle">Bibliothèques, services et outils, regroupés par couche.</p>
+      </header>
+      <div class="code-window">
+        <div class="code-bar"><span class="fi fi-json">stack.json</span><span class="code-meta">JSON &#183; UTF-8</span></div>
+        <div class="code">
+          <div class="ln"><span class="lc"><span class="tk-p">{</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Backend"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Python 3.11"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"FastAPI"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Pydantic"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"PyJWT"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"bcrypt"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"pytest"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"IA"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"OpenRouter"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Gemini 2.5 Flash"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"LangChain"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"LangGraph"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Documents"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"PyMuPDF"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"python-docx"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"openpyxl"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Tesseract"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"EasyOCR"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Frontend"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"React 18"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"TypeScript"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Vite"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"TailwindCSS"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"shadcn/ui"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Radix UI"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Données"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Oracle (thick mode)"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"connection pooling"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Mayan EDMS"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Infrastructure"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Docker"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"docker compose"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"nginx"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"GitLab CI/CD"</span><span class="tk-p">]</span></span></div>
+          <div class="ln"><span class="lc"><span class="tk-p">}</span></span></div>
+        </div>
+      </div>
+    </section>
+    <footer class="doc-end">
+      <nav class="case-nav">
+        <a href="curvatrip.html"><small>&#8592; fichier précédent &#183; curvatrip.py</small><strong>CurvaTrip</strong></a>
+        <a class="next" href="travel-crm.html"><small>fichier suivant &#183; travel-crm.py &#8594;</small><strong>Travel CRM &amp; Analytics Platform</strong></a>
       </nav>
-    </div>
-  </main>
-  <footer class="footer">
-    <div class="container">
+      <p class="eof">-- EOF --</p>
       <p>Conçu &amp; développé par <strong>Mohamed Aziz Ben Romdhane</strong> &middot; <span id="footerYear">2026</span></p>
-      <div class="footer-links">
-        <a href="../../index.html">Portfolio</a>
-        <a href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:Benromdhane.Aziz@esprit.tn">Email</a>
-      </div>
+    </footer>
+  </main>
+  <footer class="statusbar">
+    <div class="sbar-left">
+      <span class="sbar-item sbar-branch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>main</span>
+      <span class="sbar-item">Worldsoft</span>
+      <span class="sbar-item sbar-hide-sm">En développement</span>
+    </div>
+    <div class="sbar-right">
+      <span class="sbar-item sbar-hide-sm" id="sbarFile">README.md</span>
+      <span class="sbar-item">FR</span>
+      <span class="sbar-item sbar-hide-sm">UTF-8</span>
     </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-  <script src="../../projects/project.js"></script>
+  <div class="palette" id="palette" hidden>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-input">
+        <span aria-hidden="true">&gt;</span>
+        <input type="text" id="paletteInput" placeholder="Tapez une commande ou cherchez…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" />
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+    </div>
+  </div>
+  <script defer src="../../ide.js"></script>
+  <script defer src="../../projects/diagram.js"></script>
+  <script defer src="../../projects/project.js"></script>
 </body>
 </html>

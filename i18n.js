@@ -21,6 +21,10 @@ const FR = {
   'hero.cta.work': 'Voir mes projets',
   'hero.cta.contact': 'Me contacter',
   'hero.cta.cv': 'Télécharger le CV',
+  'hud.hint': '// cliquez pour stimuler',
+  'hero.lead': 'Je conçois des systèmes IA multi-agents, des pipelines LLM et les backends de production qui les font tourner &#8212; agents à outils, voix temps réel, API sur Oracle.',
+  'ui.search': 'Rechercher projets, sections, commandes…',
+  'status.open': 'Ouvert aux opportunités',
 
 
   /* --- experience --- */
@@ -269,7 +273,7 @@ const FR = {
 
 /* Strings created by script.js at runtime rather than living in the HTML. */
 const FR_DYN = {
-  'type.0': 'Ingénieur IA &amp; Backend @ Worldsoft',
+  'type.0': 'Ingénieur IA & Backend @ Worldsoft',
   'type.1': 'Concepteur de systèmes IA multi-agents',
   'type.2': 'Pipelines LLM · RAG · Agents vocaux',
   'type.3': 'Développeur FastAPI + LangGraph',
@@ -344,6 +348,8 @@ function apply(lang) {
     email: ['john@example.com', 'jean@exemple.com'],
     message: ["Hello! I'd like to talk about...", 'Bonjour ! Je souhaite échanger à propos de…'],
     chatbotInput: ['Ask about projects, skills, experience…', 'Posez une question sur les projets, compétences…'],
+    projectSearch: ['Filter by name, stack or keyword…', 'Filtrer par nom, techno ou mot-clé…'],
+    paletteInput: ['Type a command or search…', 'Tapez une commande ou cherchez…'],
   };
   Object.entries(ph).forEach(([id, [en, fr]]) => {
     const el = document.getElementById(id);
@@ -369,8 +375,8 @@ function apply(lang) {
   });
 
   // Case studies are separate files per language, so the links move too.
-  document.querySelectorAll('a.project-more').forEach(a => {
-    const slug = a.closest('[data-slug]')?.dataset.slug;
+  document.querySelectorAll('a.project-more, a[data-case]').forEach(a => {
+    const slug = a.dataset.case || a.closest('[data-slug]')?.dataset.slug;
     if (slug) a.href = lang === 'fr' ? `projects/fr/${slug}.html` : `projects/${slug}.html`;
   });
 

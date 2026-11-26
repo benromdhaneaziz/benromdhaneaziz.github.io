@@ -1,0 +1,1920 @@
+{
+  "curvatrip": {
+    "role": {
+      "en": "I shipped the AI travel concierge behind the CurvaTrip flight-booking app at Worldsoft. The agent loop, tool registry and memory come from the open-source Hermes Agent (NousResearch, MIT); the 32 tools, trip planner, language stack, voice bridge, server and app are my own code on top of it.",
+      "fr": "J'ai mis en production le concierge de voyage IA derrière l'application de réservation de vols CurvaTrip chez Worldsoft. La boucle d'agent, le registre d'outils et la mémoire viennent du projet open-source Hermes Agent (NousResearch, MIT) ; les 32 outils, le planificateur de voyage, la couche linguistique, le pont vocal, le serveur et l'application sont mon propre code par-dessus."
+    },
+    "problem": {
+      "en": "CurvaTrip is a flight-booking app whose chat and voice screens are run by a conversational agent. A visitor types or speaks a request in plain language, such as “cheapest flight to Paris next weekend for two”, and the agent searches a live GDS, filters by learned preferences, prices the fare and walks the user to payment. It has to do this in English, French, Arabic and Tunisian Derja, by text and by voice, and a booking has to be gated behind payment without failing outright when it cannot be ticketed.",
+      "fr": "CurvaTrip est une application de réservation de vols dont les écrans de chat et de voix sont pilotés par un agent conversationnel. Un visiteur écrit ou dit sa demande en langage naturel, par exemple « le vol le moins cher pour Paris le week-end prochain, pour deux », et l'agent interroge un GDS en direct, filtre selon les préférences apprises, calcule le tarif et accompagne l'utilisateur jusqu'au paiement. Il doit le faire en anglais, français, arabe et derja tunisien, à l'écrit comme à l'oral, et la réservation doit être conditionnée au paiement sans échouer purement et simplement quand elle ne peut pas être émise."
+    },
+    "approach": [
+      {
+        "en": "The Flutter app reaches FastAPI through nginx: HTTPS with SSE streaming for chat, a WebSocket for voice. nginx pins each session to one instance, and a custom autoscaler keeps between 2 and 16 instances running.",
+        "fr": "L'application Flutter joint FastAPI via nginx : HTTPS avec streaming SSE pour le chat, WebSocket pour la voix. nginx épingle chaque session sur une instance, et un autoscaler maison maintient entre 2 et 16 instances."
+      },
+      {
+        "en": "A chat handler does intent and language routing. An LLM classifier picks the reply language among English, French, Arabic and Tunisian Derja, and Derja is written from a phrasebook.",
+        "fr": "Un gestionnaire de chat assure le routage par intention et par langue. Un classifieur LLM choisit la langue de réponse entre anglais, français, arabe et derja tunisien, et le derja est rédigé à partir d'un lexique."
+      },
+      {
+        "en": "The agent runtime exposes 32 tools over the live GDS and the trip planner: flight search and refinement, fare rules, branded fares, cheapest dates, booking, cancellation, price alerts, trip planning, weather, currency and support. The model is Gemini 2.5 Flash Lite through OpenRouter.",
+        "fr": "Le runtime d'agent expose 32 outils au-dessus du GDS en direct et du planificateur de voyage : recherche et affinage de vols, conditions tarifaires, tarifs de marque, dates les moins chères, réservation, annulation, alertes de prix, planification, météo, devises et support. Le modèle est Gemini 2.5 Flash Lite via OpenRouter."
+      },
+      {
+        "en": "Booking is gated behind payment: the API emits a checkout event, the app opens the SATIM gateway, and a booking that cannot be ticketed degrades to a held PNR instead of failing.",
+        "fr": "La réservation est conditionnée au paiement : l'API émet un événement de checkout, l'application ouvre la passerelle SATIM, et une réservation qui ne peut pas être émise se dégrade en PNR maintenu au lieu d'échouer."
+      },
+      {
+        "en": "Voice runs through a Gemini Live bridge (PCM16, 16 kHz in, 24 kHz out) with barge-in. Voice replies carry the same flight cards and trip plans as the chat and persist to the same history.",
+        "fr": "La voix passe par un pont Gemini Live (PCM16, 16 kHz en entrée, 24 kHz en sortie) avec interruption. Les réponses vocales portent les mêmes cartes de vol et plans de voyage que le chat et sont enregistrées dans le même historique."
+      }
+    ],
+    "decisions": [
+      {
+        "title": {
+          "en": "Pin each session to one instance",
+          "fr": "Épingler chaque session sur une instance"
+        },
+        "body": {
+          "en": "Flight catalogs live in RAM between turns, so a request that lands on a different instance loses the user's context. nginx hashes on user id plus remote address to keep a session on the same instance. The trade-off is that a stopped instance has to be failed over cleanly, which is the first challenge below.",
+          "fr": "Les catalogues de vols vivent en RAM entre deux tours : une requête qui atterrit sur une autre instance perd le contexte de l'utilisateur. nginx applique un hachage sur l'identifiant utilisateur et l'adresse distante pour garder une session sur la même instance. Contrepartie : une instance arrêtée doit être contournée proprement, ce qui est le premier défi ci-dessous."
+        }
+      },
+      {
+        "title": {
+          "en": "Gate booking behind payment, degrade to a held PNR",
+          "fr": "Conditionner la réservation au paiement, se dégrader en PNR maintenu"
+        },
+        "body": {
+          "en": "Booking is gated behind payment: the API emits a checkout event and the app opens the SATIM gateway. A booking that cannot be ticketed degrades to a held PNR instead of failing outright, so the user is left with a reservation rather than an error.",
+          "fr": "La réservation est conditionnée au paiement : l'API émet un événement de checkout et l'application ouvre la passerelle SATIM. Une réservation qui ne peut pas être émise se dégrade en PNR maintenu plutôt que d'échouer, si bien que l'utilisateur garde une réservation au lieu d'une erreur."
+        }
+      },
+      {
+        "title": {
+          "en": "Write Derja from a phrasebook",
+          "fr": "Rédiger le derja à partir d'un lexique"
+        },
+        "body": {
+          "en": "Machine-translating Modern Standard Arabic produces text Tunisians do not speak. An LLM classifier picks the reply language, and Derja replies are written from a dedicated phrasebook, in both chat and voice.",
+          "fr": "Traduire automatiquement l'arabe standard produit un texte que les Tunisiens ne parlent pas. Un classifieur LLM choisit la langue de réponse, et les réponses en derja s'appuient sur un lexique dédié, aussi bien à l'écrit qu'à l'oral."
+        }
+      },
+      {
+        "title": {
+          "en": "One data layer, two databases",
+          "fr": "Une couche de données, deux bases"
+        },
+        "body": {
+          "en": "SQLite is used in development and Oracle 11g in production, bridged by a hand-written dialect-translating data layer, so the same application code runs against both.",
+          "fr": "SQLite sert en développement et Oracle 11g en production, reliés par une couche de données écrite à la main qui traduit les dialectes SQL : le même code applicatif tourne sur les deux."
+        }
+      }
+    ],
+    "challenges": [
+      {
+        "title": {
+          "en": "Failover that did not match the pool",
+          "fr": "Une reprise sur incident qui ne suivait pas la taille du pool"
+        },
+        "body": {
+          "en": "An early nginx config capped failover retries at 3 while 16 instances were running, so users hashed to a stopped port failed until the retry count matched the pool size.",
+          "fr": "Une première configuration nginx limitait les reprises à 3 alors que 16 instances tournaient : les utilisateurs dirigés vers un port arrêté échouaient tant que ce nombre ne correspondait pas à la taille du pool."
+        }
+      },
+      {
+        "title": {
+          "en": "Trip plans that took too long to build",
+          "fr": "Des plans de voyage trop longs à construire"
+        },
+        "body": {
+          "en": "Day-by-day plans with photos, price bands, distances and tips took 128 s to build. Prompt engineering and disk-cached catalogs brought a build down to 44 s, a 65% reduction.",
+          "fr": "Les plans jour par jour avec photos, gammes de prix, distances et conseils demandaient 128 s. L'ingénierie des prompts et des catalogues mis en cache sur disque ont ramené une construction à 44 s, soit 65% de moins."
+        }
+      },
+      {
+        "title": {
+          "en": "Voice that behaves like chat",
+          "fr": "Une voix qui se comporte comme le chat"
+        },
+        "body": {
+          "en": "Voice replies carry the same flight cards and trip plans as the chat and persist to the same history. The language choice, including Derja from the phrasebook, applies in voice as well as in chat.",
+          "fr": "Les réponses vocales portent les mêmes cartes de vol et plans de voyage que le chat et sont enregistrées dans le même historique. Le choix de langue, y compris le derja issu du lexique, s'applique à la voix comme au chat."
+        }
+      }
+    ],
+    "results": [
+      {
+        "en": "Trip-plan build time cut from 128 s to 44 s (65%) with prompt engineering and disk-cached catalogs.",
+        "fr": "Temps de construction d'un plan de voyage ramené de 128 s à 44 s (65%) grâce à l'ingénierie des prompts et aux catalogues mis en cache sur disque."
+      },
+      {
+        "en": "32 agent tools and 28 API routes (27 HTTP + 1 WebSocket), about 26K lines of Python, served by up to 16 autoscaled instances behind nginx.",
+        "fr": "32 outils d'agent et 28 routes d'API (27 HTTP + 1 WebSocket), environ 26K lignes de Python, servis par jusqu'à 16 instances autoscalées derrière nginx."
+      },
+      {
+        "en": "17 golden behaviour scenarios run as an eval harness: language choice, payment gating, guest isolation, round-trip legs, multi-city and more.",
+        "fr": "17 scénarios de référence exécutés comme banc d'essai : choix de langue, conditionnement au paiement, isolation des invités, allers-retours, multi-destinations et plus."
+      },
+      {
+        "en": "Replies in English, French, Arabic and Tunisian Derja, in chat and in realtime voice.",
+        "fr": "Réponses en anglais, français, arabe et derja tunisien, au chat comme en voix temps réel."
+      }
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "app",
+          "label": "Flutter app",
+          "sub": {
+            "en": "chat + voice screens",
+            "fr": "écrans de chat et de voix"
+          },
+          "kind": "client",
+          "layer": 0,
+          "info": {
+            "en": "The mobile client, built with Flutter, Riverpod, go_router, Dio and Hive. It sends chat over HTTPS and reads replies as an SSE stream, opens a WebSocket for voice, and opens the SATIM gateway when the API emits a checkout event.",
+            "fr": "Le client mobile, bâti avec Flutter, Riverpod, go_router, Dio et Hive. Il envoie le chat en HTTPS et lit les réponses en flux SSE, ouvre une WebSocket pour la voix, et ouvre la passerelle SATIM quand l'API émet un événement de checkout."
+          }
+        },
+        {
+          "id": "lb",
+          "label": "nginx",
+          "sub": {
+            "en": "sticky routing",
+            "fr": "routage persistant"
+          },
+          "kind": "gateway",
+          "layer": 1,
+          "info": {
+            "en": "The load balancer in front of the FastAPI pool. It hashes on user id plus remote address to keep a session pinned, because flight catalogs live in RAM between turns and a different instance would lose the user's context.",
+            "fr": "Le répartiteur de charge devant le pool FastAPI. Il applique un hachage sur l'identifiant utilisateur et l'adresse distante pour épingler la session, car les catalogues de vols vivent en RAM entre deux tours et une autre instance perdrait le contexte de l'utilisateur."
+          }
+        },
+        {
+          "id": "scaler",
+          "label": "Autoscaler",
+          "sub": {
+            "en": "custom, systemd units",
+            "fr": "maison, unités systemd"
+          },
+          "kind": "infra",
+          "layer": 1,
+          "info": {
+            "en": "The infrastructure stack uses systemd template units and a custom autoscaler to keep between 2 and 16 FastAPI instances running behind nginx.",
+            "fr": "L'infrastructure s'appuie sur des unités modèles systemd et un autoscaler maison pour maintenir entre 2 et 16 instances FastAPI derrière nginx."
+          }
+        },
+        {
+          "id": "api",
+          "label": "FastAPI instances",
+          "sub": {
+            "en": "2–16, autoscaled",
+            "fr": "2 à 16, autoscalées"
+          },
+          "kind": "service",
+          "layer": 2,
+          "info": {
+            "en": "Python 3.11 with FastAPI and Uvicorn, serving 28 routes: 27 HTTP and 1 WebSocket. Chat replies stream over SSE. Each instance keeps the flight catalog in RAM between turns, which is why routing is sticky.",
+            "fr": "Python 3.11 avec FastAPI et Uvicorn, qui servent 28 routes : 27 HTTP et 1 WebSocket. Les réponses du chat sont diffusées en SSE. Chaque instance garde le catalogue de vols en RAM entre deux tours, d'où le routage persistant."
+          }
+        },
+        {
+          "id": "chat",
+          "label": "Chat handler",
+          "sub": {
+            "en": "intent + language routing",
+            "fr": "routage par intention et langue"
+          },
+          "kind": "service",
+          "layer": 3,
+          "info": {
+            "en": "Routes each turn by intent and language. An LLM classifier chooses the reply language between English, French, Arabic and Tunisian Derja, and the same choice applies in voice.",
+            "fr": "Route chaque tour selon l'intention et la langue. Un classifieur LLM choisit la langue de réponse entre anglais, français, arabe et derja tunisien, et ce choix s'applique aussi à la voix."
+          }
+        },
+        {
+          "id": "db",
+          "label": "Oracle 11g / SQLite",
+          "sub": {
+            "en": "dialect-translating DAL",
+            "fr": "couche de données multi-dialecte"
+          },
+          "kind": "data",
+          "layer": 3,
+          "info": {
+            "en": "Oracle 11g in production and SQLite in development, bridged by a hand-written data layer that translates between SQL dialects, so the application code is the same on both.",
+            "fr": "Oracle 11g en production et SQLite en développement, reliés par une couche de données écrite à la main qui traduit les dialectes SQL : le code applicatif est identique sur les deux."
+          }
+        },
+        {
+          "id": "agent",
+          "label": "Agent runtime",
+          "sub": {
+            "en": "32 tools",
+            "fr": "32 outils"
+          },
+          "kind": "agent",
+          "layer": 4,
+          "info": {
+            "en": "Built on the open-source Hermes Agent, which provides the agent loop, tool registry and memory. The 32 tools cover flight search and refinement, fare rules, branded fares, cheapest dates, booking, cancellation, price alerts, trip planning, weather, currency and support.",
+            "fr": "Bâti sur le projet open-source Hermes Agent, qui fournit la boucle d'agent, le registre d'outils et la mémoire. Les 32 outils couvrent la recherche et l'affinage de vols, les conditions tarifaires, les tarifs de marque, les dates les moins chères, la réservation, l'annulation, les alertes de prix, la planification, la météo, les devises et le support."
+          }
+        },
+        {
+          "id": "voice",
+          "label": "Voice bridge",
+          "sub": {
+            "en": "Gemini Live, barge-in",
+            "fr": "Gemini Live, interruption"
+          },
+          "kind": "service",
+          "layer": 4,
+          "info": {
+            "en": "Connects a voice session to Gemini Live and supports barge-in, so a caller can interrupt mid-sentence. Voice replies carry the same flight cards and trip plans as the chat and persist to the same history.",
+            "fr": "Relie une session vocale à Gemini Live et gère l'interruption : l'utilisateur peut couper la parole à l'assistant. Les réponses vocales portent les mêmes cartes de vol et plans de voyage que le chat et sont enregistrées dans le même historique."
+          }
+        },
+        {
+          "id": "gds",
+          "label": "WorldSoft GDS",
+          "sub": {
+            "en": "flights + fares",
+            "fr": "vols + tarifs"
+          },
+          "kind": "external",
+          "layer": 5,
+          "info": {
+            "en": "The live GDS behind flight search, fare rules, branded fares, cheapest dates, booking and cancellation. A booking that cannot be ticketed degrades to a held PNR instead of failing.",
+            "fr": "Le GDS en direct derrière la recherche de vols, les conditions tarifaires, les tarifs de marque, les dates les moins chères, la réservation et l'annulation. Une réservation qui ne peut pas être émise se dégrade en PNR maintenu au lieu d'échouer."
+          }
+        },
+        {
+          "id": "planner",
+          "label": "Trip planner",
+          "sub": {
+            "en": "catalogs + photos",
+            "fr": "catalogues + photos"
+          },
+          "kind": "service",
+          "layer": 5,
+          "info": {
+            "en": "Builds day-by-day plans with photos, price bands, distances and tips from disk-cached catalogs. Together with prompt engineering, the caching cut a plan build from 128 s to 44 s.",
+            "fr": "Construit des plans jour par jour avec photos, gammes de prix, distances et conseils à partir de catalogues mis en cache sur disque. Avec l'ingénierie des prompts, ce cache a ramené la construction d'un plan de 128 s à 44 s."
+          }
+        },
+        {
+          "id": "llm",
+          "label": "OpenRouter",
+          "sub": {
+            "en": "Gemini 2.5 Flash Lite",
+            "fr": "Gemini 2.5 Flash Lite"
+          },
+          "kind": "external",
+          "layer": 5,
+          "info": {
+            "en": "The route to the language model: Gemini 2.5 Flash Lite through OpenRouter.",
+            "fr": "L'accès au modèle de langage : Gemini 2.5 Flash Lite via OpenRouter."
+          }
+        },
+        {
+          "id": "pay",
+          "label": "SATIM",
+          "sub": {
+            "en": "payment checkout",
+            "fr": "passerelle de paiement"
+          },
+          "kind": "external",
+          "layer": 5,
+          "info": {
+            "en": "The payment gateway. The API emits a checkout event and the app opens SATIM, which is how booking stays gated behind payment.",
+            "fr": "La passerelle de paiement. L'API émet un événement de checkout et l'application ouvre SATIM : c'est ainsi que la réservation reste conditionnée au paiement."
+          }
+        },
+        {
+          "id": "live",
+          "label": "Gemini Live",
+          "sub": {
+            "en": "native audio",
+            "fr": "audio natif"
+          },
+          "kind": "external",
+          "layer": 5,
+          "info": {
+            "en": "The realtime voice model, with native audio. The bridge sends PCM16 audio at 16 kHz and receives audio at 24 kHz.",
+            "fr": "Le modèle vocal temps réel, en audio natif. Le pont envoie de l'audio PCM16 à 16 kHz et reçoit de l'audio à 24 kHz."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "lb",
+          "label": {
+            "en": "HTTPS / SSE · WebSocket",
+            "fr": "HTTPS / SSE · WebSocket"
+          }
+        },
+        {
+          "from": "lb",
+          "to": "api",
+          "label": {
+            "en": "sticky routing",
+            "fr": "routage persistant"
+          }
+        },
+        {
+          "from": "scaler",
+          "to": "api",
+          "label": {
+            "en": "2–16 instances",
+            "fr": "2 à 16 instances"
+          }
+        },
+        {
+          "from": "api",
+          "to": "chat"
+        },
+        {
+          "from": "api",
+          "to": "db",
+          "label": {
+            "en": "dialect-translating DAL",
+            "fr": "couche multi-dialecte"
+          }
+        },
+        {
+          "from": "chat",
+          "to": "agent"
+        },
+        {
+          "from": "chat",
+          "to": "voice"
+        },
+        {
+          "from": "agent",
+          "to": "gds"
+        },
+        {
+          "from": "agent",
+          "to": "planner"
+        },
+        {
+          "from": "agent",
+          "to": "llm"
+        },
+        {
+          "from": "agent",
+          "to": "pay",
+          "label": {
+            "en": "checkout event",
+            "fr": "événement de checkout"
+          }
+        },
+        {
+          "from": "voice",
+          "to": "live",
+          "label": {
+            "en": "PCM16 16 kHz / 24 kHz",
+            "fr": "PCM16 16 kHz / 24 kHz"
+          }
+        }
+      ]
+    },
+    "flows": [
+      {
+        "title": {
+          "en": "Booking a flight by chat",
+          "fr": "Réserver un vol par le chat"
+        },
+        "steps": [
+          {
+            "nodes": [
+              "app",
+              "lb"
+            ],
+            "edges": [
+              [
+                "app",
+                "lb"
+              ]
+            ],
+            "title": {
+              "en": "The request leaves the app",
+              "fr": "La demande quitte l'application"
+            },
+            "body": {
+              "en": "The Flutter chat screen sends the user's message over HTTPS to nginx and listens for the reply as an SSE stream.",
+              "fr": "L'écran de chat Flutter envoie le message de l'utilisateur en HTTPS à nginx et attend la réponse sous forme de flux SSE."
+            }
+          },
+          {
+            "nodes": [
+              "lb",
+              "api",
+              "scaler"
+            ],
+            "edges": [
+              [
+                "lb",
+                "api"
+              ],
+              [
+                "scaler",
+                "api"
+              ]
+            ],
+            "title": {
+              "en": "nginx pins the session",
+              "fr": "nginx épingle la session"
+            },
+            "body": {
+              "en": "nginx hashes user id plus remote address, so the turn lands on the instance that holds this user's flight catalog in RAM. The pool is autoscaled between 2 and 16 instances.",
+              "fr": "nginx applique un hachage sur l'identifiant utilisateur et l'adresse distante : le tour atterrit sur l'instance qui garde en RAM le catalogue de vols de cet utilisateur. Le pool est autoscalé entre 2 et 16 instances."
+            }
+          },
+          {
+            "nodes": [
+              "api",
+              "chat"
+            ],
+            "edges": [
+              [
+                "api",
+                "chat"
+              ]
+            ],
+            "title": {
+              "en": "Intent and language routing",
+              "fr": "Routage par intention et langue"
+            },
+            "body": {
+              "en": "The chat handler works out what the user wants, and an LLM classifier picks the reply language: English, French, Arabic or Tunisian Derja.",
+              "fr": "Le gestionnaire de chat détermine ce que veut l'utilisateur, et un classifieur LLM choisit la langue de réponse : anglais, français, arabe ou derja tunisien."
+            }
+          },
+          {
+            "nodes": [
+              "chat",
+              "agent",
+              "llm"
+            ],
+            "edges": [
+              [
+                "chat",
+                "agent"
+              ],
+              [
+                "agent",
+                "llm"
+              ]
+            ],
+            "title": {
+              "en": "The agent decides",
+              "fr": "L'agent décide"
+            },
+            "body": {
+              "en": "The agent runtime, built on Hermes Agent, uses Gemini 2.5 Flash Lite through OpenRouter and chooses among its 32 tools.",
+              "fr": "Le runtime d'agent, bâti sur Hermes Agent, s'appuie sur Gemini 2.5 Flash Lite via OpenRouter et choisit parmi ses 32 outils."
+            }
+          },
+          {
+            "nodes": [
+              "agent",
+              "gds"
+            ],
+            "edges": [
+              [
+                "agent",
+                "gds"
+              ]
+            ],
+            "title": {
+              "en": "Search and price the fare",
+              "fr": "Rechercher et chiffrer le tarif"
+            },
+            "body": {
+              "en": "Search and refinement tools query the WorldSoft GDS, results are filtered by learned preferences, and fare tools price the options. The catalog stays in RAM between turns.",
+              "fr": "Les outils de recherche et d'affinage interrogent le GDS WorldSoft, les résultats sont filtrés selon les préférences apprises, et les outils tarifaires chiffrent les options. Le catalogue reste en RAM entre deux tours."
+            }
+          },
+          {
+            "nodes": [
+              "agent",
+              "pay",
+              "app"
+            ],
+            "edges": [
+              [
+                "agent",
+                "pay"
+              ]
+            ],
+            "title": {
+              "en": "The payment gate",
+              "fr": "Le passage par le paiement"
+            },
+            "body": {
+              "en": "Booking is gated behind payment: the API emits a checkout event, and the app opens the SATIM gateway.",
+              "fr": "La réservation est conditionnée au paiement : l'API émet un événement de checkout, et l'application ouvre la passerelle SATIM."
+            }
+          },
+          {
+            "nodes": [
+              "agent",
+              "gds"
+            ],
+            "edges": [
+              [
+                "agent",
+                "gds"
+              ]
+            ],
+            "title": {
+              "en": "Ticket it, or hold the PNR",
+              "fr": "Émettre le billet, ou maintenir le PNR"
+            },
+            "body": {
+              "en": "The booking goes through the GDS. If it cannot be ticketed, it degrades to a held PNR instead of failing outright.",
+              "fr": "La réservation passe par le GDS. Si elle ne peut pas être émise, elle se dégrade en PNR maintenu plutôt que d'échouer."
+            }
+          },
+          {
+            "nodes": [
+              "app",
+              "lb",
+              "api"
+            ],
+            "edges": [
+              [
+                "app",
+                "lb"
+              ],
+              [
+                "lb",
+                "api"
+              ]
+            ],
+            "title": {
+              "en": "The reply streams back",
+              "fr": "La réponse revient en flux"
+            },
+            "body": {
+              "en": "The answer, with its flight cards, reaches the app over SSE. Chat and voice replies persist to the same history.",
+              "fr": "La réponse, avec ses cartes de vol, arrive dans l'application en SSE. Les réponses du chat et de la voix sont enregistrées dans le même historique."
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "A realtime voice turn",
+          "fr": "Un tour de voix en temps réel"
+        },
+        "steps": [
+          {
+            "nodes": [
+              "app",
+              "lb"
+            ],
+            "edges": [
+              [
+                "app",
+                "lb"
+              ]
+            ],
+            "title": {
+              "en": "The voice screen opens a WebSocket",
+              "fr": "L'écran de voix ouvre une WebSocket"
+            },
+            "body": {
+              "en": "The app opens a WebSocket to nginx. The API has one WebSocket route next to its 27 HTTP routes.",
+              "fr": "L'application ouvre une WebSocket vers nginx. L'API a une seule route WebSocket à côté de ses 27 routes HTTP."
+            }
+          },
+          {
+            "nodes": [
+              "lb",
+              "api"
+            ],
+            "edges": [
+              [
+                "lb",
+                "api"
+              ]
+            ],
+            "title": {
+              "en": "Sticky routing again",
+              "fr": "Encore le routage persistant"
+            },
+            "body": {
+              "en": "nginx forwards the connection to a FastAPI instance, with the same sticky routing as chat.",
+              "fr": "nginx transmet la connexion à une instance FastAPI, avec le même routage persistant que pour le chat."
+            }
+          },
+          {
+            "nodes": [
+              "api",
+              "chat"
+            ],
+            "edges": [
+              [
+                "api",
+                "chat"
+              ]
+            ],
+            "title": {
+              "en": "Language routing applies to voice too",
+              "fr": "Le routage par langue vaut aussi pour la voix"
+            },
+            "body": {
+              "en": "The chat handler still routes by intent and language. The LLM classifier picks the reply language, and Derja replies come from the phrasebook in voice as well as in chat.",
+              "fr": "Le gestionnaire de chat route toujours par intention et par langue. Le classifieur LLM choisit la langue de réponse, et les réponses en derja viennent du lexique à l'oral comme à l'écrit."
+            }
+          },
+          {
+            "nodes": [
+              "chat",
+              "voice"
+            ],
+            "edges": [
+              [
+                "chat",
+                "voice"
+              ]
+            ],
+            "title": {
+              "en": "Hand-off to the voice bridge",
+              "fr": "Passage au pont vocal"
+            },
+            "body": {
+              "en": "The chat handler hands the voice session to the Gemini Live bridge.",
+              "fr": "Le gestionnaire de chat confie la session vocale au pont Gemini Live."
+            }
+          },
+          {
+            "nodes": [
+              "voice",
+              "live"
+            ],
+            "edges": [
+              [
+                "voice",
+                "live"
+              ]
+            ],
+            "title": {
+              "en": "Audio in, audio out",
+              "fr": "Audio en entrée, audio en sortie"
+            },
+            "body": {
+              "en": "The bridge sends the caller's audio to Gemini Live as PCM16 at 16 kHz and receives the spoken reply at 24 kHz.",
+              "fr": "Le pont envoie l'audio de l'utilisateur à Gemini Live en PCM16 à 16 kHz et reçoit la réponse parlée à 24 kHz."
+            }
+          },
+          {
+            "nodes": [
+              "voice",
+              "live"
+            ],
+            "edges": [
+              [
+                "voice",
+                "live"
+              ]
+            ],
+            "title": {
+              "en": "Barge-in",
+              "fr": "Interruption"
+            },
+            "body": {
+              "en": "If the caller starts talking while the assistant is speaking, barge-in support lets them cut in mid-sentence.",
+              "fr": "Si l'utilisateur se met à parler pendant que l'assistant répond, la prise en charge de l'interruption lui permet de couper la parole en pleine phrase."
+            }
+          },
+          {
+            "nodes": [
+              "chat",
+              "voice"
+            ],
+            "edges": [
+              [
+                "chat",
+                "voice"
+              ]
+            ],
+            "title": {
+              "en": "Same cards, same history",
+              "fr": "Mêmes cartes, même historique"
+            },
+            "body": {
+              "en": "Voice replies carry the same flight cards and trip plans as the chat and persist to the same history, so moving between typing and speaking keeps one thread.",
+              "fr": "Les réponses vocales portent les mêmes cartes de vol et plans de voyage que le chat et sont enregistrées dans le même historique : passer de l'écrit à l'oral garde un seul fil."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hotel-contract-saas": {
+    "role": {
+      "en": "I built the platform end to end at Worldsoft: the Gemini-based extraction pipeline, the normalised 17-table Oracle schema, the deterministic pricing engine, the Hermes assistant, the async job queue, the multi-tenant JWT layer with SSO and the React UI, with pytest suites running in GitLab CI/CD.",
+      "fr": "J'ai construit la plateforme de bout en bout chez Worldsoft : le pipeline d'extraction basé sur Gemini, le schéma Oracle normalisé de 17 tables, le moteur tarifaire déterministe, l'assistant Hermes, la file de jobs asynchrone, la couche JWT multi-locataire avec SSO et l'interface React, avec des suites pytest exécutées dans GitLab CI/CD."
+    },
+    "problem": {
+      "en": "Hotel contracts arrive as PDFs, Word files and spreadsheets, each laid out differently, and every rate in them has to be read by hand before a stay can be quoted. This platform reads them automatically, replacing manual contract entry, and turns each contract into a normalised Oracle schema of 17 tables. The harder constraint is trust: a price has to be reproducible and auditable, and nothing may be written to a contract without review.",
+      "fr": "Les contrats hôteliers arrivent en PDF, en Word ou en tableur, chacun avec sa mise en page, et chaque tarif doit être lu à la main avant de pouvoir chiffrer un séjour. Cette plateforme les lit automatiquement, à la place de la saisie manuelle, et transforme chaque contrat en un schéma Oracle normalisé de 17 tables. La contrainte la plus exigeante est la confiance : un prix doit être reproductible et auditable, et rien ne doit être écrit dans un contrat sans relecture."
+    },
+    "approach": [
+      {
+        "en": "Contracts are uploaded from the React app through nginx to FastAPI, then queued in an Oracle-backed async queue. A worker pool claims jobs with FOR UPDATE SKIP LOCKED, so batch ingests do not block the API.",
+        "fr": "Les contrats sont importés depuis l'application React via nginx jusqu'à FastAPI, puis placés dans une file asynchrone adossée à Oracle. Un pool de workers réclame les jobs avec FOR UPDATE SKIP LOCKED, si bien que les imports en lot ne bloquent pas l'API."
+      },
+      {
+        "en": "A dual-path extraction pipeline (V1 + V2), driven by a 45 KB JSON schema, uses a Gemini extractor and falls back to OCR for scanned contracts.",
+        "fr": "Un pipeline d'extraction à deux voies (V1 + V2), piloté par un schéma JSON de 45 Ko, s'appuie sur un extracteur Gemini et se replie sur l'OCR pour les contrats scannés."
+      },
+      {
+        "en": "The result is normalised into 17 Oracle tables: seasons, rooms, rates, supplements, reductions, taxes, offers, cancellation and payment rules. Parse-quality scoring and missing-field detection run on the extracted data.",
+        "fr": "Le résultat est normalisé dans 17 tables Oracle : saisons, chambres, tarifs, suppléments, réductions, taxes, offres, règles d'annulation et de paiement. Un score de qualité d'extraction et une détection des champs manquants portent sur les données extraites."
+      },
+      {
+        "en": "A deterministic pure-Python engine prices any stay from those tables and pre-builds a full pricing matrix per contract, with a per-stay breakdown and Excel export. No LLM is in the pricing path.",
+        "fr": "Un moteur déterministe en Python pur chiffre n'importe quel séjour à partir de ces tables et pré-construit une matrice tarifaire complète par contrat, avec détail par séjour et export Excel. Aucun LLM n'intervient dans le calcul du prix."
+      },
+      {
+        "en": "Hermes, the in-app assistant, has 12 tools to answer questions about a contract, compute prices, find gaps, suggest autofills and propose field edits behind a dry-run then confirm flow.",
+        "fr": "Hermes, l'assistant intégré, dispose de 12 outils pour répondre aux questions sur un contrat, calculer des prix, repérer les lacunes, suggérer des remplissages et proposer des corrections de champs derrière un flux simulation puis confirmation."
+      }
+    ],
+    "decisions": [
+      {
+        "title": {
+          "en": "Keep the model out of pricing",
+          "fr": "Tenir le modèle à l'écart de la tarification"
+        },
+        "body": {
+          "en": "A quote that cannot be reproduced cannot be sold. The LLM's job ends once the contract is structured; every price after that comes from plain Python over the extracted tables, so each figure traces back to a rule and a row. The platform pairs this with parse-quality scoring and missing-field detection on the extracted data.",
+          "fr": "Un devis que l'on ne peut pas reproduire ne peut pas être vendu. Le rôle du LLM s'arrête une fois le contrat structuré ; tous les prix ensuite sortent de Python pur appliqué aux tables extraites, ce qui rend chaque montant traçable jusqu'à une règle et une ligne. La plateforme y associe un score de qualité d'extraction et une détection des champs manquants."
+        }
+      },
+      {
+        "title": {
+          "en": "Tenant isolation by construction",
+          "fr": "Isolation des locataires par construction"
+        },
+        "body": {
+          "en": "Rather than filtering in the service layer, the tenant id from the JWT is threaded into the data layer and applied to every query, around 370 call sites, so a missing filter is a visible omission rather than a silent leak. Documents also live in per-tenant cabinets.",
+          "fr": "Plutôt que de filtrer dans la couche service, l'identifiant du locataire issu du JWT est propagé jusqu'à la couche de données et appliqué à chaque requête, environ 370 points d'appel : un filtre oublié est une omission visible, pas une fuite silencieuse. Les documents vivent aussi dans des armoires par locataire."
+        }
+      },
+      {
+        "title": {
+          "en": "An upload queue inside Oracle",
+          "fr": "Une file d'import dans Oracle"
+        },
+        "body": {
+          "en": "Uploads go through an Oracle-backed async queue that workers drain with FOR UPDATE SKIP LOCKED. Several workers can claim different jobs without colliding, and a batch ingest does not block the API.",
+          "fr": "Les imports passent par une file asynchrone adossée à Oracle que les workers vident avec FOR UPDATE SKIP LOCKED. Plusieurs workers peuvent réclamer des jobs différents sans se heurter, et un import en lot ne bloque pas l'API."
+        }
+      },
+      {
+        "title": {
+          "en": "Safe defaults in production",
+          "fr": "Des valeurs par défaut sûres en production"
+        },
+        "body": {
+          "en": "The app refuses to boot on a default JWT secret, and the API docs are disabled outside development, so a misconfigured deployment fails at start-up rather than running with a known secret and public docs.",
+          "fr": "L'application refuse de démarrer avec un secret JWT par défaut, et la documentation d'API est désactivée hors développement : un déploiement mal configuré échoue au démarrage au lieu de tourner avec un secret connu et une documentation publique."
+        }
+      }
+    ],
+    "challenges": [
+      {
+        "title": {
+          "en": "Contracts that all look different",
+          "fr": "Des contrats qui ne se ressemblent pas"
+        },
+        "body": {
+          "en": "Contracts arrive as PDF, Word and spreadsheet files, some of them scans. A dual-path extraction pipeline (V1 + V2) driven by a 45 KB JSON schema reads them into one normalised 17-table schema, with an OCR fallback for scanned contracts.",
+          "fr": "Les contrats arrivent en PDF, Word et tableur, certains sous forme de scans. Un pipeline d'extraction à deux voies (V1 + V2), piloté par un schéma JSON de 45 Ko, les lit dans un unique schéma normalisé de 17 tables, avec un repli OCR pour les contrats scannés."
+        }
+      },
+      {
+        "title": {
+          "en": "Trusting what the model extracted",
+          "fr": "Faire confiance à ce que le modèle a extrait"
+        },
+        "body": {
+          "en": "Extraction can miss fields. The platform scores parse quality and detects missing fields, Hermes can find gaps and suggest autofills, and any edit it proposes goes through a dry-run then confirm flow so nothing is written without review.",
+          "fr": "L'extraction peut manquer des champs. La plateforme calcule un score de qualité et détecte les champs manquants, Hermes peut repérer les lacunes et suggérer des remplissages, et toute correction qu'il propose passe par un flux simulation puis confirmation : rien n'est écrit sans relecture."
+        }
+      }
+    ],
+    "results": [
+      {
+        "en": "51 REST endpoints, 12 assistant tools, a 17-table normalised schema and about 24K lines of code.",
+        "fr": "51 endpoints REST, 12 outils d'assistant, un schéma normalisé de 17 tables et environ 24K lignes de code."
+      },
+      {
+        "en": "Replaces manual contract entry: PDF, DOCX and XLSX contracts are read into structured tables automatically.",
+        "fr": "Remplace la saisie manuelle des contrats : les contrats PDF, DOCX et XLSX sont lus automatiquement dans des tables structurées."
+      },
+      {
+        "en": "Every price comes from plain Python over the extracted tables, so each figure traces back to a rule and a row.",
+        "fr": "Chaque prix sort de Python pur appliqué aux tables extraites : chaque montant est traçable jusqu'à une règle et une ligne."
+      },
+      {
+        "en": "Row-level tenant isolation across around 370 call sites, an audit log, and per-event billing for uploads and rescans; pytest suites run in GitLab CI/CD.",
+        "fr": "Isolation des locataires au niveau ligne sur environ 370 points d'appel, journal d'audit et facturation à l'événement pour les imports et re-scans ; suites pytest exécutées dans GitLab CI/CD."
+      }
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "spa",
+          "label": "React 18 SPA",
+          "sub": {
+            "en": "5 pages · 15 contract tabs",
+            "fr": "5 pages · 15 onglets de contrat"
+          },
+          "kind": "client",
+          "layer": 0,
+          "info": {
+            "en": "The front end, built with React 18, TypeScript, Vite, TailwindCSS, shadcn/ui and Radix UI. It has five pages and a 15-tab contract detail view, and talks to the backend through /api.",
+            "fr": "Le front-end, bâti avec React 18, TypeScript, Vite, TailwindCSS, shadcn/ui et Radix UI. Il compte cinq pages et une vue détail de contrat à 15 onglets, et parle au backend via /api."
+          }
+        },
+        {
+          "id": "nginx",
+          "label": "nginx",
+          "sub": {
+            "en": "/api proxy",
+            "fr": "proxy /api"
+          },
+          "kind": "gateway",
+          "layer": 1,
+          "info": {
+            "en": "The reverse proxy between the SPA's /api calls and the FastAPI backend.",
+            "fr": "Le proxy inverse entre les appels /api de la SPA et le backend FastAPI."
+          }
+        },
+        {
+          "id": "api",
+          "label": "FastAPI backend",
+          "sub": {
+            "en": "51 REST endpoints",
+            "fr": "51 endpoints REST"
+          },
+          "kind": "service",
+          "layer": 2,
+          "info": {
+            "en": "Python 3.11 with Pydantic, PyJWT and bcrypt. The tenant id comes from the JWT and is applied to every Oracle query. It refuses to boot on a default JWT secret and disables API docs outside development.",
+            "fr": "Python 3.11 avec Pydantic, PyJWT et bcrypt. L'identifiant du locataire vient du JWT et est appliqué à chaque requête Oracle. Il refuse de démarrer avec un secret JWT par défaut et désactive la documentation d'API hors développement."
+          }
+        },
+        {
+          "id": "queue",
+          "label": "Upload queue",
+          "sub": {
+            "en": "SKIP LOCKED + workers",
+            "fr": "SKIP LOCKED + workers"
+          },
+          "kind": "service",
+          "layer": 3,
+          "info": {
+            "en": "An Oracle-backed async queue drained by a worker pool using FOR UPDATE SKIP LOCKED, so batch ingests do not block the API. Uploads and rescans are billed per event.",
+            "fr": "Une file asynchrone adossée à Oracle, vidée par un pool de workers avec FOR UPDATE SKIP LOCKED, pour que les imports en lot ne bloquent pas l'API. Les imports et re-scans sont facturés à l'événement."
+          }
+        },
+        {
+          "id": "price",
+          "label": "Pricing engine",
+          "sub": {
+            "en": "deterministic, no LLM",
+            "fr": "déterministe, sans LLM"
+          },
+          "kind": "service",
+          "layer": 3,
+          "info": {
+            "en": "A pure-Python engine that prices any stay from the extracted tables and pre-builds a full pricing matrix per contract, with a per-stay breakdown and Excel export. It is kept away from the model so a quote is reproducible and auditable.",
+            "fr": "Un moteur en Python pur qui chiffre n'importe quel séjour à partir des tables extraites et pré-construit une matrice tarifaire complète par contrat, avec détail par séjour et export Excel. Il est tenu à l'écart du modèle pour qu'un devis soit reproductible et auditable."
+          }
+        },
+        {
+          "id": "hermes",
+          "label": "Hermes assistant",
+          "sub": {
+            "en": "12 tools",
+            "fr": "12 outils"
+          },
+          "kind": "agent",
+          "layer": 3,
+          "info": {
+            "en": "The in-app assistant. Its 12 tools cover price calculation, hotel lookup, contract sections, field descriptions, gap finding, autofill suggestions, rescan and matrix rebuild. Field edits are proposed behind a dry-run then confirm flow.",
+            "fr": "L'assistant intégré. Ses 12 outils couvrent le calcul de prix, la recherche d'hôtel, les sections de contrat, la description des champs, la détection de lacunes, les suggestions de remplissage, le re-scan et la reconstruction de matrice. Les corrections de champs sont proposées derrière un flux simulation puis confirmation."
+          }
+        },
+        {
+          "id": "mayan",
+          "label": "Mayan EDMS",
+          "sub": {
+            "en": "per-tenant cabinets",
+            "fr": "armoires par locataire"
+          },
+          "kind": "data",
+          "layer": 3,
+          "info": {
+            "en": "The document management system, holding per-tenant document cabinets so each tenant's documents stay separate.",
+            "fr": "Le système de gestion documentaire, qui tient des armoires documentaires par locataire pour garder les documents de chaque locataire séparés."
+          }
+        },
+        {
+          "id": "sso",
+          "label": "Spring SSO bridge",
+          "sub": {
+            "en": "single sign-on",
+            "fr": "authentification unique"
+          },
+          "kind": "external",
+          "layer": 3,
+          "info": {
+            "en": "The Spring-based bridge that provides single sign-on alongside the platform's multi-tenant JWT.",
+            "fr": "Le pont Spring qui fournit l'authentification unique en complément du JWT multi-locataire de la plateforme."
+          }
+        },
+        {
+          "id": "extract",
+          "label": "Extraction pipeline",
+          "sub": {
+            "en": "LLM + OCR fallback",
+            "fr": "LLM + repli OCR"
+          },
+          "kind": "service",
+          "layer": 4,
+          "info": {
+            "en": "A dual-path (V1 + V2) pipeline driven by a 45 KB JSON schema. It uses a Gemini extractor and falls back to OCR (Tesseract, EasyOCR) for scanned contracts, with PyMuPDF, python-docx and openpyxl in the document stack.",
+            "fr": "Un pipeline à deux voies (V1 + V2) piloté par un schéma JSON de 45 Ko. Il utilise un extracteur Gemini et se replie sur l'OCR (Tesseract, EasyOCR) pour les contrats scannés, avec PyMuPDF, python-docx et openpyxl dans la pile documentaire."
+          }
+        },
+        {
+          "id": "llm",
+          "label": "OpenRouter",
+          "sub": {
+            "en": "Gemini 2.5 Flash",
+            "fr": "Gemini 2.5 Flash"
+          },
+          "kind": "external",
+          "layer": 5,
+          "info": {
+            "en": "The language model, Gemini 2.5 Flash through OpenRouter. It reads contracts during extraction and powers Hermes, and it is never part of the pricing path.",
+            "fr": "Le modèle de langage, Gemini 2.5 Flash via OpenRouter. Il lit les contrats pendant l'extraction et alimente Hermes, et ne fait jamais partie du calcul du prix."
+          }
+        },
+        {
+          "id": "db",
+          "label": "Oracle",
+          "sub": {
+            "en": "17 contract tables",
+            "fr": "17 tables de contrat"
+          },
+          "kind": "data",
+          "layer": 5,
+          "info": {
+            "en": "The normalised schema: seasons, rooms, rates, supplements, reductions, taxes, offers, cancellation and payment rules. Accessed in thick mode with connection pooling, with the tenant id applied to every query.",
+            "fr": "Le schéma normalisé : saisons, chambres, tarifs, suppléments, réductions, taxes, offres, règles d'annulation et de paiement. Accédé en mode thick avec pool de connexions, l'identifiant du locataire étant appliqué à chaque requête."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "spa",
+          "to": "nginx",
+          "label": {
+            "en": "/api",
+            "fr": "/api"
+          }
+        },
+        {
+          "from": "nginx",
+          "to": "api"
+        },
+        {
+          "from": "api",
+          "to": "queue"
+        },
+        {
+          "from": "queue",
+          "to": "extract"
+        },
+        {
+          "from": "extract",
+          "to": "llm",
+          "label": {
+            "en": "Gemini extractor",
+            "fr": "extracteur Gemini"
+          }
+        },
+        {
+          "from": "extract",
+          "to": "db"
+        },
+        {
+          "from": "api",
+          "to": "price"
+        },
+        {
+          "from": "price",
+          "to": "db"
+        },
+        {
+          "from": "api",
+          "to": "hermes"
+        },
+        {
+          "from": "hermes",
+          "to": "price"
+        },
+        {
+          "from": "hermes",
+          "to": "llm"
+        },
+        {
+          "from": "hermes",
+          "to": "db"
+        },
+        {
+          "from": "api",
+          "to": "db",
+          "label": {
+            "en": "tenant id on every query",
+            "fr": "identifiant locataire sur chaque requête"
+          }
+        },
+        {
+          "from": "api",
+          "to": "mayan"
+        },
+        {
+          "from": "api",
+          "to": "sso"
+        }
+      ]
+    },
+    "flows": [
+      {
+        "title": {
+          "en": "From contract upload to a priced stay",
+          "fr": "Du contrat importé au séjour chiffré"
+        },
+        "steps": [
+          {
+            "nodes": [
+              "spa",
+              "nginx",
+              "api"
+            ],
+            "edges": [
+              [
+                "spa",
+                "nginx"
+              ],
+              [
+                "nginx",
+                "api"
+              ]
+            ],
+            "title": {
+              "en": "Upload from the app",
+              "fr": "Import depuis l'application"
+            },
+            "body": {
+              "en": "A user uploads a PDF, Word or Excel contract in the React app. nginx forwards the /api call to FastAPI, where the tenant id is taken from the JWT.",
+              "fr": "Un utilisateur importe un contrat PDF, Word ou Excel dans l'application React. nginx transmet l'appel /api à FastAPI, où l'identifiant du locataire est tiré du JWT."
+            }
+          },
+          {
+            "nodes": [
+              "api",
+              "queue"
+            ],
+            "edges": [
+              [
+                "api",
+                "queue"
+              ]
+            ],
+            "title": {
+              "en": "Queue the job",
+              "fr": "Mise en file du job"
+            },
+            "body": {
+              "en": "The upload goes onto an Oracle-backed async queue. Workers claim jobs with FOR UPDATE SKIP LOCKED, so batch ingests do not block the API.",
+              "fr": "L'import est placé dans une file asynchrone adossée à Oracle. Les workers réclament les jobs avec FOR UPDATE SKIP LOCKED, si bien que les imports en lot ne bloquent pas l'API."
+            }
+          },
+          {
+            "nodes": [
+              "queue",
+              "extract"
+            ],
+            "edges": [
+              [
+                "queue",
+                "extract"
+              ]
+            ],
+            "title": {
+              "en": "Run the extraction pipeline",
+              "fr": "Lancer le pipeline d'extraction"
+            },
+            "body": {
+              "en": "A worker runs the dual-path (V1 + V2) extraction pipeline, driven by a 45 KB JSON schema. Scanned contracts fall back to OCR.",
+              "fr": "Un worker lance le pipeline d'extraction à deux voies (V1 + V2), piloté par un schéma JSON de 45 Ko. Les contrats scannés se replient sur l'OCR."
+            }
+          },
+          {
+            "nodes": [
+              "extract",
+              "llm"
+            ],
+            "edges": [
+              [
+                "extract",
+                "llm"
+              ]
+            ],
+            "title": {
+              "en": "Gemini reads the contract",
+              "fr": "Gemini lit le contrat"
+            },
+            "body": {
+              "en": "A Gemini extractor turns the contract into structured fields that follow the schema.",
+              "fr": "Un extracteur Gemini transforme le contrat en champs structurés conformes au schéma."
+            }
+          },
+          {
+            "nodes": [
+              "extract",
+              "db"
+            ],
+            "edges": [
+              [
+                "extract",
+                "db"
+              ]
+            ],
+            "title": {
+              "en": "Normalised into Oracle",
+              "fr": "Normalisation dans Oracle"
+            },
+            "body": {
+              "en": "The result lands in 17 tables: seasons, rooms, rates, supplements, reductions, taxes, offers, cancellation and payment rules. The platform also scores parse quality and detects missing fields.",
+              "fr": "Le résultat est écrit dans 17 tables : saisons, chambres, tarifs, suppléments, réductions, taxes, offres, règles d'annulation et de paiement. La plateforme calcule aussi un score de qualité et détecte les champs manquants."
+            }
+          },
+          {
+            "nodes": [
+              "price",
+              "db"
+            ],
+            "edges": [
+              [
+                "price",
+                "db"
+              ]
+            ],
+            "title": {
+              "en": "Pre-build the pricing matrix",
+              "fr": "Pré-construire la matrice tarifaire"
+            },
+            "body": {
+              "en": "The pricing engine reads those tables and pre-builds a full pricing matrix for the contract.",
+              "fr": "Le moteur tarifaire lit ces tables et pré-construit une matrice tarifaire complète pour le contrat."
+            }
+          },
+          {
+            "nodes": [
+              "api",
+              "price"
+            ],
+            "edges": [
+              [
+                "api",
+                "price"
+              ]
+            ],
+            "title": {
+              "en": "Price a stay, deterministically",
+              "fr": "Chiffrer un séjour, de façon déterministe"
+            },
+            "body": {
+              "en": "To quote a stay, the backend calls the pure-Python engine. No LLM is involved, so the quote is reproducible and comes with a per-stay breakdown and an Excel export.",
+              "fr": "Pour chiffrer un séjour, le backend appelle le moteur en Python pur. Aucun LLM n'intervient : le devis est reproductible et s'accompagne d'un détail par séjour et d'un export Excel."
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Hermes: dry-run, then confirm",
+          "fr": "Hermes : simulation, puis confirmation"
+        },
+        "steps": [
+          {
+            "nodes": [
+              "spa",
+              "nginx",
+              "api"
+            ],
+            "edges": [
+              [
+                "spa",
+                "nginx"
+              ],
+              [
+                "nginx",
+                "api"
+              ]
+            ],
+            "title": {
+              "en": "Ask in the app",
+              "fr": "Poser la question dans l'application"
+            },
+            "body": {
+              "en": "A user asks Hermes about a contract from inside the app. The request goes through /api to the backend.",
+              "fr": "Un utilisateur interroge Hermes sur un contrat depuis l'application. La requête passe par /api jusqu'au backend."
+            }
+          },
+          {
+            "nodes": [
+              "api",
+              "hermes"
+            ],
+            "edges": [
+              [
+                "api",
+                "hermes"
+              ]
+            ],
+            "title": {
+              "en": "Hand-off to Hermes",
+              "fr": "Passage à Hermes"
+            },
+            "body": {
+              "en": "The backend passes the request to Hermes, the in-app assistant with 12 tools.",
+              "fr": "Le backend transmet la requête à Hermes, l'assistant intégré à 12 outils."
+            }
+          },
+          {
+            "nodes": [
+              "hermes",
+              "llm"
+            ],
+            "edges": [
+              [
+                "hermes",
+                "llm"
+              ]
+            ],
+            "title": {
+              "en": "The model picks the tools",
+              "fr": "Le modèle choisit les outils"
+            },
+            "body": {
+              "en": "Hermes uses Gemini through OpenRouter to decide which of its tools to call.",
+              "fr": "Hermes s'appuie sur Gemini via OpenRouter pour décider quels outils appeler."
+            }
+          },
+          {
+            "nodes": [
+              "hermes",
+              "db"
+            ],
+            "edges": [
+              [
+                "hermes",
+                "db"
+              ]
+            ],
+            "title": {
+              "en": "Read the contract",
+              "fr": "Lire le contrat"
+            },
+            "body": {
+              "en": "Tools for contract sections, field descriptions and gap finding read the extracted data from Oracle.",
+              "fr": "Les outils de sections de contrat, de description des champs et de détection de lacunes lisent les données extraites dans Oracle."
+            }
+          },
+          {
+            "nodes": [
+              "hermes",
+              "price",
+              "db"
+            ],
+            "edges": [
+              [
+                "hermes",
+                "price"
+              ],
+              [
+                "price",
+                "db"
+              ]
+            ],
+            "title": {
+              "en": "Prices come from the engine",
+              "fr": "Les prix viennent du moteur"
+            },
+            "body": {
+              "en": "Price calculations and matrix rebuilds go to the deterministic pricing engine, never to the model.",
+              "fr": "Les calculs de prix et les reconstructions de matrice vont au moteur tarifaire déterministe, jamais au modèle."
+            }
+          },
+          {
+            "nodes": [
+              "hermes",
+              "spa"
+            ],
+            "edges": [],
+            "title": {
+              "en": "Propose the edit as a dry-run",
+              "fr": "Proposer la correction en simulation"
+            },
+            "body": {
+              "en": "When Hermes suggests a field edit or an autofill, it first runs it as a dry-run that shows what would change. Nothing is written yet.",
+              "fr": "Quand Hermes suggère une correction de champ ou un remplissage, il la joue d'abord en simulation pour montrer ce qui changerait. Rien n'est encore écrit."
+            }
+          },
+          {
+            "nodes": [
+              "hermes",
+              "db"
+            ],
+            "edges": [
+              [
+                "hermes",
+                "db"
+              ]
+            ],
+            "title": {
+              "en": "Confirm, then write",
+              "fr": "Confirmer, puis écrire"
+            },
+            "body": {
+              "en": "Only after the user confirms is the edit written to the contract, so nothing changes without review.",
+              "fr": "Ce n'est qu'après la confirmation de l'utilisateur que la correction est écrite dans le contrat : rien ne change sans relecture."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "travel-crm": {
+    "role": {
+      "en": "I delivered this platform at Worldsoft, starting during my internship there: the 8-agent LangGraph system, the 52 FastAPI endpoints over Oracle, the SSE streaming and the Angular 17 dashboard.",
+      "fr": "J'ai livré cette plateforme chez Worldsoft, en la démarrant pendant mon stage : le système de 8 agents LangGraph, les 52 endpoints FastAPI sur Oracle, le streaming SSE et le tableau de bord Angular 17."
+    },
+    "problem": {
+      "en": "This is an enterprise travel CRM where reporting used to mean hand-built SQL reports. Instead of clicking through dashboards, a manager now asks a question and an 8-agent system decides which specialist should answer it. The challenge is keeping a multi-agent system accurate as its toolset grows, and keeping long analyses responsive.",
+      "fr": "Il s'agit d'un CRM voyage d'entreprise où le reporting passait par des rapports SQL construits à la main. Au lieu de naviguer dans des tableaux de bord, un manager pose désormais sa question et un système à 8 agents décide quel spécialiste doit y répondre. L'enjeu est de garder un système multi-agents fiable à mesure que sa boîte à outils grandit, et de garder les analyses longues réactives."
+    },
+    "approach": [
+      {
+        "en": "The Angular 17 dashboard sends a question to FastAPI, which exposes 52 REST endpoints over Oracle 11.2g. Answers stream back over SSE.",
+        "fr": "Le tableau de bord Angular 17 envoie une question à FastAPI, qui expose 52 endpoints REST sur Oracle 11.2g. Les réponses reviennent en streaming SSE."
+      },
+      {
+        "en": "An orchestrator agent, running on LangGraph with DeepSeek through OpenRouter, decides which specialist should answer.",
+        "fr": "Un agent orchestrateur, qui tourne sur LangGraph avec DeepSeek via OpenRouter, décide quel spécialiste doit répondre."
+      },
+      {
+        "en": "Seven specialists sit behind it, each with its own tools and prompt: SQL, Analyst, Forecast, Anomaly, Segmentation, Hotel and Flight.",
+        "fr": "Sept spécialistes se tiennent derrière lui, chacun avec ses outils et son prompt : SQL, Analyste, Prévision, Anomalie, Segmentation, Hôtel et Vol."
+      },
+      {
+        "en": "The SQL agent works against Oracle 11.2g, the Hotel agent is wired to PDF and OCR parsing of hotel contracts, and the Flight agent to the Amadeus API for flight and fare data.",
+        "fr": "L'agent SQL travaille sur Oracle 11.2g, l'agent Hôtel est relié à l'analyse PDF et OCR des contrats hôteliers, et l'agent Vol à l'API Amadeus pour les données de vols et de tarifs."
+      },
+      {
+        "en": "Results are rendered by the dashboard as interactive charts (ApexCharts) and real-time route maps (MapLibre GL); a Streamlit UI is used for testing.",
+        "fr": "Le tableau de bord restitue les résultats en graphiques interactifs (ApexCharts) et en cartes d'itinéraires en temps réel (MapLibre GL) ; une interface Streamlit sert aux tests."
+      }
+    ],
+    "decisions": [
+      {
+        "title": {
+          "en": "Route instead of one big prompt",
+          "fr": "Router plutôt qu'un seul gros prompt"
+        },
+        "body": {
+          "en": "A single agent holding every tool degrades as the toolset grows. Splitting the work into specialists behind an orchestrator keeps each prompt small and makes a wrong answer traceable to one agent.",
+          "fr": "Un agent unique portant tous les outils se dégrade à mesure que la boîte à outils grandit. Découper le travail en spécialistes derrière un orchestrateur garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent."
+        }
+      },
+      {
+        "title": {
+          "en": "Each specialist owns its own source",
+          "fr": "Chaque spécialiste possède sa propre source"
+        },
+        "body": {
+          "en": "Every specialist has its own tools and prompt, and the integrations hang off the agent that needs them: the Hotel agent is wired to PDF and OCR parsing, and the Flight agent to the Amadeus API.",
+          "fr": "Chaque spécialiste a ses propres outils et son prompt, et les intégrations sont rattachées à l'agent qui en a besoin : l'agent Hôtel est relié à l'analyse PDF et OCR, et l'agent Vol à l'API Amadeus."
+        }
+      }
+    ],
+    "challenges": [
+      {
+        "title": {
+          "en": "Long analyses that must not block",
+          "fr": "Des analyses longues qui ne doivent pas bloquer"
+        },
+        "body": {
+          "en": "Multi-step analyses take time to produce. Answers are streamed over SSE, so long analyses render progressively in the dashboard instead of blocking until the end.",
+          "fr": "Les analyses en plusieurs étapes prennent du temps à produire. Les réponses sont diffusées en SSE, si bien que les analyses longues s'affichent progressivement dans le tableau de bord au lieu de bloquer jusqu'à la fin."
+        }
+      }
+    ],
+    "results": [
+      {
+        "en": "8 specialised agents coordinated by an orchestrator, each with its own tools and prompt.",
+        "fr": "8 agents spécialisés coordonnés par un orchestrateur, chacun avec ses outils et son prompt."
+      },
+      {
+        "en": "52 FastAPI endpoints over Oracle 11.2g, with SSE streaming of answers.",
+        "fr": "52 endpoints FastAPI sur Oracle 11.2g, avec streaming SSE des réponses."
+      },
+      {
+        "en": "Self-service KPIs, charts and maps in an Angular 17 dashboard, replacing hand-built SQL reports.",
+        "fr": "KPI, graphiques et cartes en libre-service dans un tableau de bord Angular 17, à la place des rapports SQL construits à la main."
+      },
+      {
+        "en": "Delivered, with Amadeus flight and fare data and hotel contract PDF parsing with OCR integrated.",
+        "fr": "Livré, avec les données de vols et de tarifs Amadeus et l'analyse des contrats hôteliers en PDF avec OCR intégrées."
+      }
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "dash",
+          "label": "Angular 17 dashboard",
+          "sub": {
+            "en": "charts + route maps",
+            "fr": "graphiques + cartes d'itinéraires"
+          },
+          "kind": "client",
+          "layer": 0,
+          "info": {
+            "en": "The front end, built with Angular 17. It sends the manager's question to the API and renders answers as interactive ApexCharts charts and real-time MapLibre GL route maps as they stream in over SSE.",
+            "fr": "Le front-end, bâti avec Angular 17. Il envoie la question du manager à l'API et restitue les réponses en graphiques ApexCharts interactifs et en cartes d'itinéraires MapLibre GL en temps réel, au fil du flux SSE."
+          }
+        },
+        {
+          "id": "api",
+          "label": "FastAPI",
+          "sub": {
+            "en": "52 endpoints",
+            "fr": "52 endpoints"
+          },
+          "kind": "service",
+          "layer": 1,
+          "info": {
+            "en": "The backend, with 52 REST endpoints over Oracle 11.2g. Answers stream back over SSE so long analyses render progressively instead of blocking.",
+            "fr": "Le backend, avec 52 endpoints REST sur Oracle 11.2g. Les réponses reviennent en SSE pour que les analyses longues s'affichent progressivement au lieu de bloquer."
+          }
+        },
+        {
+          "id": "orch",
+          "label": "Orchestrator agent",
+          "sub": {
+            "en": "routes between specialists",
+            "fr": "arbitre entre les spécialistes"
+          },
+          "kind": "agent",
+          "layer": 2,
+          "info": {
+            "en": "Receives each question and decides which specialist should answer it. Routing keeps each specialist's prompt small, instead of one agent holding every tool.",
+            "fr": "Reçoit chaque question et décide quel spécialiste doit y répondre. Le routage garde le prompt de chaque spécialiste court, au lieu d'un seul agent portant tous les outils."
+          }
+        },
+        {
+          "id": "sql",
+          "label": "SQL agent",
+          "sub": {
+            "en": "queries Oracle",
+            "fr": "interroge Oracle"
+          },
+          "kind": "agent",
+          "layer": 3,
+          "info": {
+            "en": "Works against the Oracle 11.2g database. Specialist agent with its own tools and prompt. Keeping it separate keeps each prompt small and makes a wrong answer traceable to one agent.",
+            "fr": "Travaille sur la base Oracle 11.2g. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent."
+          }
+        },
+        {
+          "id": "analyst",
+          "label": "Analyst agent",
+          "sub": {
+            "en": "analysis questions",
+            "fr": "questions d'analyse"
+          },
+          "kind": "agent",
+          "layer": 3,
+          "info": {
+            "en": "The Analyst specialist. Specialist agent with its own tools and prompt. Keeping it separate keeps each prompt small and makes a wrong answer traceable to one agent.",
+            "fr": "Le spécialiste Analyste. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent."
+          }
+        },
+        {
+          "id": "forecast",
+          "label": "Forecast agent",
+          "sub": {
+            "en": "forecasting questions",
+            "fr": "questions de prévision"
+          },
+          "kind": "agent",
+          "layer": 3,
+          "info": {
+            "en": "The Forecast specialist. Specialist agent with its own tools and prompt. Keeping it separate keeps each prompt small and makes a wrong answer traceable to one agent.",
+            "fr": "Le spécialiste Prévision. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent."
+          }
+        },
+        {
+          "id": "anomaly",
+          "label": "Anomaly agent",
+          "sub": {
+            "en": "anomaly questions",
+            "fr": "questions d'anomalies"
+          },
+          "kind": "agent",
+          "layer": 3,
+          "info": {
+            "en": "The Anomaly specialist. Specialist agent with its own tools and prompt. Keeping it separate keeps each prompt small and makes a wrong answer traceable to one agent.",
+            "fr": "Le spécialiste Anomalie. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent."
+          }
+        },
+        {
+          "id": "segment",
+          "label": "Segmentation agent",
+          "sub": {
+            "en": "segmentation questions",
+            "fr": "questions de segmentation"
+          },
+          "kind": "agent",
+          "layer": 3,
+          "info": {
+            "en": "The Segmentation specialist. Specialist agent with its own tools and prompt. Keeping it separate keeps each prompt small and makes a wrong answer traceable to one agent.",
+            "fr": "Le spécialiste Segmentation. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent."
+          }
+        },
+        {
+          "id": "hotel",
+          "label": "Hotel agent",
+          "sub": {
+            "en": "hotel contracts",
+            "fr": "contrats hôteliers"
+          },
+          "kind": "agent",
+          "layer": 3,
+          "info": {
+            "en": "Wired to the PDF and OCR parsing of hotel contracts. Specialist agent with its own tools and prompt. Keeping it separate keeps each prompt small and makes a wrong answer traceable to one agent.",
+            "fr": "Relié à l'analyse PDF et OCR des contrats hôteliers. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent."
+          }
+        },
+        {
+          "id": "flight",
+          "label": "Flight agent",
+          "sub": {
+            "en": "flights + fares",
+            "fr": "vols + tarifs"
+          },
+          "kind": "agent",
+          "layer": 3,
+          "info": {
+            "en": "Wired to the Amadeus API for flight and fare data. Specialist agent with its own tools and prompt. Keeping it separate keeps each prompt small and makes a wrong answer traceable to one agent.",
+            "fr": "Relié à l'API Amadeus pour les données de vols et de tarifs. Agent spécialiste avec ses propres outils et son propre prompt. Le garder séparé garde chaque prompt court et rend une mauvaise réponse imputable à un seul agent."
+          }
+        },
+        {
+          "id": "graph",
+          "label": "LangGraph + DeepSeek",
+          "sub": {
+            "en": "via OpenRouter",
+            "fr": "via OpenRouter"
+          },
+          "kind": "agent",
+          "layer": 3,
+          "info": {
+            "en": "The agent runtime: the agents run on LangGraph (with LangChain), and the model is DeepSeek through OpenRouter.",
+            "fr": "Le runtime d'agents : les agents tournent sur LangGraph (avec LangChain), et le modèle est DeepSeek via OpenRouter."
+          }
+        },
+        {
+          "id": "db",
+          "label": "Oracle 11.2g",
+          "sub": {
+            "en": "database",
+            "fr": "base de données"
+          },
+          "kind": "data",
+          "layer": 4,
+          "info": {
+            "en": "The Oracle 11.2g database exposed by the FastAPI endpoints and queried by the SQL agent.",
+            "fr": "La base Oracle 11.2g exposée par les endpoints FastAPI et interrogée par l'agent SQL."
+          }
+        },
+        {
+          "id": "ocr",
+          "label": "PDF + OCR parsing",
+          "sub": {
+            "en": "hotel contracts",
+            "fr": "contrats hôteliers"
+          },
+          "kind": "service",
+          "layer": 4,
+          "info": {
+            "en": "A separate ingestion path that parses hotel contract PDFs with OCR, used by the Hotel agent.",
+            "fr": "Une chaîne d'ingestion séparée qui analyse les contrats hôteliers en PDF avec OCR, utilisée par l'agent Hôtel."
+          }
+        },
+        {
+          "id": "amadeus",
+          "label": "Amadeus API",
+          "sub": {
+            "en": "flights + fares",
+            "fr": "vols + tarifs"
+          },
+          "kind": "external",
+          "layer": 4,
+          "info": {
+            "en": "The external API behind the Flight agent for flight and fare data.",
+            "fr": "L'API externe derrière l'agent Vol pour les données de vols et de tarifs."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "dash",
+          "to": "api",
+          "label": {
+            "en": "SSE",
+            "fr": "SSE"
+          }
+        },
+        {
+          "from": "api",
+          "to": "orch"
+        },
+        {
+          "from": "orch",
+          "to": "graph",
+          "label": {
+            "en": "runs on",
+            "fr": "tourne sur"
+          }
+        },
+        {
+          "from": "orch",
+          "to": "sql"
+        },
+        {
+          "from": "orch",
+          "to": "analyst"
+        },
+        {
+          "from": "orch",
+          "to": "forecast"
+        },
+        {
+          "from": "orch",
+          "to": "anomaly"
+        },
+        {
+          "from": "orch",
+          "to": "segment"
+        },
+        {
+          "from": "orch",
+          "to": "hotel"
+        },
+        {
+          "from": "orch",
+          "to": "flight"
+        },
+        {
+          "from": "sql",
+          "to": "db"
+        },
+        {
+          "from": "hotel",
+          "to": "ocr"
+        },
+        {
+          "from": "flight",
+          "to": "amadeus"
+        }
+      ]
+    },
+    "flows": [
+      {
+        "title": {
+          "en": "A question, routed to the right specialist",
+          "fr": "Une question, routée vers le bon spécialiste"
+        },
+        "steps": [
+          {
+            "nodes": [
+              "dash",
+              "api"
+            ],
+            "edges": [
+              [
+                "dash",
+                "api"
+              ]
+            ],
+            "title": {
+              "en": "The manager asks",
+              "fr": "Le manager pose sa question"
+            },
+            "body": {
+              "en": "The question is asked in the Angular 17 dashboard and sent to FastAPI, which has 52 REST endpoints over Oracle 11.2g. The reply will come back as an SSE stream.",
+              "fr": "La question est posée dans le tableau de bord Angular 17 et envoyée à FastAPI, qui expose 52 endpoints REST sur Oracle 11.2g. La réponse reviendra sous forme de flux SSE."
+            }
+          },
+          {
+            "nodes": [
+              "api",
+              "orch"
+            ],
+            "edges": [
+              [
+                "api",
+                "orch"
+              ]
+            ],
+            "title": {
+              "en": "Hand-off to the orchestrator",
+              "fr": "Passage à l'orchestrateur"
+            },
+            "body": {
+              "en": "FastAPI hands the question to the orchestrator agent.",
+              "fr": "FastAPI confie la question à l'agent orchestrateur."
+            }
+          },
+          {
+            "nodes": [
+              "orch",
+              "graph"
+            ],
+            "edges": [
+              [
+                "orch",
+                "graph"
+              ]
+            ],
+            "title": {
+              "en": "The orchestrator picks a specialist",
+              "fr": "L'orchestrateur choisit un spécialiste"
+            },
+            "body": {
+              "en": "Running on LangGraph with DeepSeek through OpenRouter, the orchestrator decides which of the seven specialists should answer.",
+              "fr": "Tournant sur LangGraph avec DeepSeek via OpenRouter, l'orchestrateur décide lequel des sept spécialistes doit répondre."
+            }
+          },
+          {
+            "nodes": [
+              "orch",
+              "sql"
+            ],
+            "edges": [
+              [
+                "orch",
+                "sql"
+              ]
+            ],
+            "title": {
+              "en": "Data questions go to the SQL agent",
+              "fr": "Les questions de données vont à l'agent SQL"
+            },
+            "body": {
+              "en": "When the answer lives in the database, the route is the SQL agent, which has its own tools and prompt.",
+              "fr": "Quand la réponse se trouve dans la base, la route passe par l'agent SQL, qui a ses propres outils et son prompt."
+            }
+          },
+          {
+            "nodes": [
+              "sql",
+              "db"
+            ],
+            "edges": [
+              [
+                "sql",
+                "db"
+              ]
+            ],
+            "title": {
+              "en": "The SQL agent queries Oracle",
+              "fr": "L'agent SQL interroge Oracle"
+            },
+            "body": {
+              "en": "The SQL agent works against Oracle 11.2g and returns its result to the orchestrator.",
+              "fr": "L'agent SQL travaille sur Oracle 11.2g et renvoie son résultat à l'orchestrateur."
+            }
+          },
+          {
+            "nodes": [
+              "orch",
+              "analyst",
+              "forecast",
+              "anomaly",
+              "segment"
+            ],
+            "edges": [
+              [
+                "orch",
+                "analyst"
+              ],
+              [
+                "orch",
+                "forecast"
+              ],
+              [
+                "orch",
+                "anomaly"
+              ],
+              [
+                "orch",
+                "segment"
+              ]
+            ],
+            "title": {
+              "en": "Analytical questions go to the other specialists",
+              "fr": "Les questions analytiques vont aux autres spécialistes"
+            },
+            "body": {
+              "en": "Analyst, Forecast, Anomaly and Segmentation are separate agents, each with its own tools and prompt, so a wrong answer can be traced to one of them.",
+              "fr": "Analyste, Prévision, Anomalie et Segmentation sont des agents distincts, chacun avec ses outils et son prompt : une mauvaise réponse est imputable à l'un d'eux."
+            }
+          },
+          {
+            "nodes": [
+              "orch",
+              "hotel",
+              "ocr",
+              "flight",
+              "amadeus"
+            ],
+            "edges": [
+              [
+                "orch",
+                "hotel"
+              ],
+              [
+                "hotel",
+                "ocr"
+              ],
+              [
+                "orch",
+                "flight"
+              ],
+              [
+                "flight",
+                "amadeus"
+              ]
+            ],
+            "title": {
+              "en": "Hotel and flight questions",
+              "fr": "Les questions hôtel et vol"
+            },
+            "body": {
+              "en": "The Hotel agent is wired to PDF and OCR parsing of hotel contracts, and the Flight agent to the Amadeus API for flight and fare data.",
+              "fr": "L'agent Hôtel est relié à l'analyse PDF et OCR des contrats hôteliers, et l'agent Vol à l'API Amadeus pour les données de vols et de tarifs."
+            }
+          },
+          {
+            "nodes": [
+              "dash",
+              "api"
+            ],
+            "edges": [
+              [
+                "dash",
+                "api"
+              ]
+            ],
+            "title": {
+              "en": "The answer streams back",
+              "fr": "La réponse revient en flux"
+            },
+            "body": {
+              "en": "Answers stream over SSE, so multi-step analyses appear as they are produced. The dashboard renders them as interactive charts and real-time route maps.",
+              "fr": "Les réponses sont diffusées en SSE, si bien que les analyses en plusieurs étapes s'affichent au fil de l'eau. Le tableau de bord les restitue en graphiques interactifs et en cartes d'itinéraires en temps réel."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -11,7 +11,7 @@
       ]
     },
     {
-      "source": "/(style.css|script.js)",
+      "source": "/(style.css|script.js|neural.js|ide.js|i18n.js|projects/project.css|projects/project.js|projects/diagram.js)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     }
   ]

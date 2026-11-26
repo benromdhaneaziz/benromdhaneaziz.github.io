@@ -1,63 +1,12 @@
-/* ===== NAVBAR: scroll & active link ===== */
-(function () {
-  const navbar = document.getElementById('navbar');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  const sections = document.querySelectorAll('section[id]');
-  if (!navbar) return;
+/* Landing page behaviour: typed role, project filters, contact form, AI
+   assistant, card effects. The workspace shell (theme, explorer, tabs, command
+   palette) lives in ide.js, translations in i18n.js (window.T) and the network
+   animation in neural.js. */
 
-  let ticking = false;
+const t = (id, en) => (window.T ? window.T(id, en) : en);
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function onScroll() {
-    navbar.classList.toggle('scrolled', window.scrollY > 20);
-
-    let current = '';
-    sections.forEach(sec => {
-      if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
-    });
-    navLinks.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-    });
-    ticking = false;
-  }
-
-  // rAF throttle: layout reads happen once per frame, not once per scroll event.
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(onScroll);
-    }
-  }, { passive: true });
-
-  onScroll();
-})();
-
-/* ===== HAMBURGER MENU ===== */
-(function () {
-  const hamburger = document.getElementById('hamburger');
-  const navLinksEl = document.getElementById('navLinks');
-  if (!hamburger || !navLinksEl) return;
-
-  function setOpen(open) {
-    navLinksEl.classList.toggle('open', open);
-    hamburger.classList.toggle('open', open);
-    hamburger.setAttribute('aria-expanded', String(open));
-  }
-
-  hamburger.setAttribute('aria-expanded', 'false');
-  hamburger.addEventListener('click', () => setOpen(!navLinksEl.classList.contains('open')));
-  navLinksEl.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && navLinksEl.classList.contains('open')) setOpen(false);
-  });
-})();
-
-/* ===== FOOTER YEAR ===== */
-(function () {
-  const el = document.getElementById('footerYear');
-  if (el) el.textContent = String(new Date().getFullYear());
-})();
-
-/* ===== TYPING ANIMATION ===== */
+/* ===== TYPED ROLE ===== */
 (function () {
   const typedEl = document.getElementById('typedText');
   if (!typedEl) return;
@@ -70,21 +19,16 @@
     'Data Science Engineer — ESPRIT Graduate',
     'Python · Java · C# Developer',
   ];
-  // window.T comes from i18n.js and falls back to English when it is absent.
-  const t = (id, en) => (window.T ? window.T(id, en) : en);
   let phrases = EN_PHRASES.map((en, i) => t('type.' + i, en));
   let phraseIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
-  let typingDelay = 80;
-
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Switching language mid-phrase would type French into an English word, so
   // the current phrase restarts from scratch.
   document.addEventListener('langchange', () => {
     phrases = EN_PHRASES.map((en, i) => t('type.' + i, en));
-    if (reduced) {
+    if (reducedMotion) {
       typedEl.textContent = phrases[0];
       return;
     }
@@ -92,36 +36,33 @@
     isDeleting = false;
   });
 
-  if (reduced) {
+  if (reducedMotion) {
     typedEl.textContent = phrases[0];
     return;
   }
 
   function typeEffect() {
-    const currentPhrase = phrases[phraseIndex];
-
+    const phrase = phrases[phraseIndex];
+    let delay;
     if (isDeleting) {
-      typedEl.textContent = currentPhrase.slice(0, charIndex - 1);
       charIndex--;
-      typingDelay = 40;
+      delay = 35;
     } else {
-      typedEl.textContent = currentPhrase.slice(0, charIndex + 1);
       charIndex++;
-      typingDelay = 80;
+      delay = 70;
     }
+    typedEl.textContent = phrase.slice(0, charIndex);
 
-    if (!isDeleting && charIndex === currentPhrase.length) {
-      typingDelay = 1800;
+    if (!isDeleting && charIndex >= phrase.length) {
+      delay = 1900;
       isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
+    } else if (isDeleting && charIndex <= 0) {
       isDeleting = false;
       phraseIndex = (phraseIndex + 1) % phrases.length;
-      typingDelay = 300;
+      delay = 320;
     }
-
-    setTimeout(typeEffect, typingDelay);
+    setTimeout(typeEffect, delay);
   }
-
   typeEffect();
 })();
 
@@ -131,40 +72,47 @@ const revealCard = (() => {
     entries => {
       entries.forEach((entry, i) => {
         if (!entry.isIntersecting) return;
-        setTimeout(() => entry.target.classList.add('visible'), i * 70);
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
         observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.1 }
+    { threshold: 0.08 }
   );
-
   document.querySelectorAll('.project-card').forEach(card => observer.observe(card));
   return card => observer.observe(card);
 })();
 
-/* ===== PROJECT FILTERS (two axes: type + domain) ===== */
+/* ===== PROJECT FILTERS (type + domain + free text) ===== */
 (function () {
   const bar = document.getElementById('projectsFilter');
   const grid = document.getElementById('projectsGrid');
   const empty = document.getElementById('filterEmpty');
   const reset = document.getElementById('filterReset');
+  const search = document.getElementById('projectSearch');
   if (!bar || !grid) return;
 
   const cards = Array.from(grid.querySelectorAll('.project-card'));
   const buttons = Array.from(bar.querySelectorAll('.filter-btn'));
-  const active = { type: 'all', cat: 'all' };
+  const active = { type: 'all', cat: 'all', q: '' };
 
-  const matches = (card, axis, value) =>
+  const matchesAxis = (card, axis, value) =>
     value === 'all' ||
     (axis === 'type'
       ? card.dataset.type === value
       : (card.dataset.cat || '').split(' ').includes(value));
 
-  const visibleWith = (type, cat) =>
-    cards.filter(c => matches(c, 'type', type) && matches(c, 'cat', cat));
+  // Every word typed must appear somewhere in the card (title, text, stack…).
+  const matchesQuery = card => {
+    if (!active.q) return true;
+    const text = card.textContent.toLowerCase();
+    return active.q.split(/\s+/).every(word => text.includes(word));
+  };
 
-  // Counts are relative to the other axis, so a button never promises results
-  // the combination cannot deliver.
+  const visibleWith = (type, cat) =>
+    cards.filter(c => matchesAxis(c, 'type', type) && matchesAxis(c, 'cat', cat) && matchesQuery(c));
+
+  // Counts are relative to the other filters, so a button never promises
+  // results the combination cannot deliver.
   function refreshCounts() {
     buttons.forEach(btn => {
       const { axis, filter } = btn.dataset;
@@ -176,7 +124,6 @@ const revealCard = (() => {
       if (!label) {
         label = document.createElement('span');
         label.className = 'count';
-        btn.appendChild(document.createTextNode(' '));
         btn.appendChild(label);
       }
       label.textContent = n;
@@ -187,7 +134,7 @@ const revealCard = (() => {
   function apply() {
     let shown = 0;
     cards.forEach(card => {
-      const show = matches(card, 'type', active.type) && matches(card, 'cat', active.cat);
+      const show = matchesAxis(card, 'type', active.type) && matchesAxis(card, 'cat', active.cat) && matchesQuery(card);
       card.classList.toggle('hidden', !show);
       if (show) {
         shown++;
@@ -213,17 +160,27 @@ const revealCard = (() => {
     if (reset && e.target === reset) {
       active.type = 'all';
       active.cat = 'all';
+      active.q = '';
+      if (search) search.value = '';
       buttons.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
       apply();
     }
   });
 
+  if (search) {
+    search.addEventListener('input', () => {
+      active.q = search.value.trim().toLowerCase();
+      apply();
+    });
+  }
+
+  // Counts are numbers inside translated buttons; re-add them after a language switch.
+  document.addEventListener('langchange', apply);
   apply();
 })();
 
 /* ===== CONTACT FORM ===== */
 (function () {
-  const t = (id, en) => (window.T ? window.T(id, en) : en);
   const contactForm = document.getElementById('contactForm');
   const formNote = document.getElementById('formNote');
   const submitBtn = document.getElementById('contactSubmit');
@@ -303,46 +260,8 @@ const revealCard = (() => {
   });
 })();
 
-/* ===== SMOOTH SCROLL for all anchor links ===== */
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    const href = this.getAttribute('href');
-    if (href === '#') return;
-    const target = document.querySelector(href);
-    if (!target) return;
-
-    e.preventDefault();
-    const offset = document.getElementById('navbar').offsetHeight + 16;
-    const top = target.getBoundingClientRect().top + window.scrollY - offset;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
-  });
-});
-
-/* ===== DARK MODE TOGGLE ===== */
+/* ===== AI ASSISTANT ===== */
 (function () {
-  const t = (id, en) => (window.T ? window.T(id, en) : en);
-  const btn = document.getElementById('themeToggle');
-  const DARK = 'dark';
-
-  // Apply saved preference or system preference on load
-  const saved = localStorage.getItem('theme');
-  if (saved === DARK || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    document.body.classList.add(DARK);
-  }
-  if (!btn) return;
-
-  btn.addEventListener('click', () => {
-    document.body.classList.toggle(DARK);
-    const isDark = document.body.classList.contains(DARK);
-    localStorage.setItem('theme', isDark ? DARK : 'light');
-    btn.setAttribute('aria-label', isDark ? t('aria.light', 'Switch to light mode') : t('aria.dark', 'Switch to dark mode'));
-  });
-})();
-
-/* ===== AI CHATBOT ===== */
-(function () {
-  const t = (id, en) => (window.T ? window.T(id, en) : en);
   const fab       = document.getElementById('chatbotFab');
   const panel     = document.getElementById('chatbotPanel');
   const closeBtn  = document.getElementById('chatbotCloseBtn');
@@ -357,7 +276,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   let isOpen = false;
   let isLoading = false;
 
-  if (notif && localStorage.getItem('chatSeen') === '1') notif.style.display = 'none';
+  try {
+    if (notif && localStorage.getItem('chatSeen') === '1') notif.style.display = 'none';
+  } catch (_) { /* storage blocked */ }
 
   function togglePanel(force) {
     isOpen = typeof force === 'boolean' ? force : !isOpen;
@@ -370,11 +291,12 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     if (isOpen) {
       setTimeout(() => input.focus(), 300);
       if (notif) notif.style.display = 'none';
-      localStorage.setItem('chatSeen', '1');
+      try { localStorage.setItem('chatSeen', '1'); } catch (_) { /* storage blocked */ }
     } else {
       fab.focus();
     }
   }
+  window.toggleAssistant = togglePanel;
 
   fab.addEventListener('click', () => togglePanel());
   if (closeBtn) closeBtn.addEventListener('click', () => togglePanel(false));
@@ -469,5 +391,101 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       e.preventDefault();
       sendMessage();
     }
+  });
+})();
+
+/* ===== SPOTLIGHT CARDS ===== */
+// Feeds the pointer position to the card under it; the glow itself is CSS.
+(function () {
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  const SELECTOR = '.stat-card, .project-card, .cert-card, .contact-card, .commit-body';
+  let pending = null;
+  let frame = 0;
+
+  function paint() {
+    frame = 0;
+    const target = pending.target;
+    const card = target instanceof Element ? target.closest(SELECTOR) : null;
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${pending.clientX - r.left}px`);
+    card.style.setProperty('--my', `${pending.clientY - r.top}px`);
+  }
+
+  document.addEventListener('pointermove', e => {
+    pending = e;
+    if (!frame) frame = requestAnimationFrame(paint);
+  }, { passive: true });
+})();
+
+/* ===== STAT COUNTERS ===== */
+// The real figures stay in the HTML for crawlers and no-JS visitors; with JS
+// they count up from zero the first time they scroll into view.
+(function () {
+  const stats = Array.from(document.querySelectorAll('.stat-number'));
+  if (!stats.length || reducedMotion) return;
+
+  const DURATION = 1400;
+  const easeOut = x => 1 - Math.pow(1 - x, 4);
+
+  function countUp(el) {
+    const { target, suffix } = el.dataset;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min(1, (now - start) / DURATION);
+      el.textContent = Math.round(Number(target) * easeOut(progress)) + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      countUp(entry.target);
+    });
+  }, { threshold: 0.6 });
+
+  stats.forEach(el => {
+    const match = el.textContent.trim().match(/^(\d+)(.*)$/);
+    if (!match) return;
+    el.dataset.target = match[1];
+    el.dataset.suffix = match[2];
+    el.textContent = '0' + match[2];
+    observer.observe(el);
+  });
+})();
+
+/* ===== SCROLL REVEAL ===== */
+// Documents rise into place as they enter the viewport. The classes are removed
+// afterwards so each element's own hover transitions take over again.
+(function () {
+  if (reducedMotion) return;
+  const targets = document.querySelectorAll(
+    '.doc-head, .about-text, .about-side, .gitlog .commit, .code-window, .cert-card, .contact-card, .term-window'
+  );
+  const STEP = 60;     // stagger between elements entering together
+  const MAX_DELAY = 360;
+
+  const observer = new IntersectionObserver(entries => {
+    let order = 0;
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      observer.unobserve(el);
+      const delay = Math.min(order++ * STEP, MAX_DELAY);
+      el.style.setProperty('--reveal-delay', `${delay}ms`);
+      el.classList.add('revealed');
+      setTimeout(() => {
+        el.classList.remove('reveal', 'revealed');
+        el.style.removeProperty('--reveal-delay');
+      }, delay + 800);
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+  targets.forEach(el => {
+    el.classList.add('reveal');
+    observer.observe(el);
   });
 })();

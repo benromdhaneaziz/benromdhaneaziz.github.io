@@ -12,7 +12,8 @@
   <meta property="og:title" content="Minecraft LLM Bot — Natural-language server operation" />
   <meta property="og:description" content="An LLM connected to a Minecraft server over RCON. It moderates chat, answers player questions in-game, and turns operator instructions written in plain English into the right serve" />
   <meta property="og:url" content="https://benromdhaneaziz-github-io.vercel.app/projects/minecraft-llm-bot.html" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/94076528?v=4" />
+  <meta name="theme-color" content="#0a0b10" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='.5' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='32' font-weight='800' fill='%23fff' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
@@ -24,121 +25,286 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
-  <link rel="stylesheet" href="project.css" />
+  <link rel="stylesheet" href="../projects/project.css" />
 </head>
 <body>
-  <header class="navbar page-nav">
-    <div class="nav-container">
-      <a href="../index.html#projects" class="back-link">&#8592; All projects</a>
-      <nav>
-        <a href="../index.html" class="nav-logo">AZ.</a>
-        <div class="lang-switch" role="group" aria-label="Language / Langue">
-          <a class="lang-btn active" href="minecraft-llm-bot.html" hreflang="en">EN</a>
-          <a class="lang-btn" href="fr/minecraft-llm-bot.html" hreflang="fr">FR</a>
-        </div>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-        </button>
-      </nav>
+  <script>
+    try {
+      if (localStorage.getItem('theme') !== 'light') document.body.classList.add('dark');
+      if (localStorage.getItem('explorer') === 'closed') document.body.classList.add('sb-collapsed');
+    } catch (e) { document.body.classList.add('dark'); }
+  </script>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="titlebar">
+    <div class="tb-left">
+      <span class="tb-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button type="button" class="tb-icon tb-menu" id="hamburger" aria-label="Toggle explorer" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="../index.html" class="tb-brand" data-home>aziz<span>@</span>worldsoft<span class="tb-brand-path">: ~/portfolio/projects/personal</span></a>
+    </div>
+    <button type="button" class="tb-search" id="paletteOpen" aria-haspopup="dialog" aria-controls="palette">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="tb-search-label">Search projects, sections, commands…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="tb-right">
+      <a href="../assets/cv/Mohamed_Aziz_Ben_Romdhane_CV.pdf" class="tb-cv cv-link" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>CV</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <a class="lang-btn active" href="minecraft-llm-bot.html" hreflang="en">EN</a>
+        <a class="lang-btn" href="fr/minecraft-llm-bot.html" hreflang="fr">FR</a>
+      </div>
+      <button type="button" class="tb-icon theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
     </div>
   </header>
-  <section class="project-hero">
-    <div class="container">
-      <div class="hero-badges">
+  <nav class="activitybar" aria-label="Workspace">
+    <button type="button" class="ab-btn is-active" id="explorerToggle" aria-label="Toggle explorer" aria-pressed="true" data-tip="Explorer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg>
+    </button>
+    <button type="button" class="ab-btn" data-action="palette" aria-label="Search" data-tip="Search  Ctrl K">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <a class="ab-btn" href="../index.html#projects" aria-label="Portfolio" data-tip="projects/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </a>
+    <a class="ab-btn" href="https://github.com/DefNotScreaMy/minecraft-llm-bot" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+    </a>
+    <span class="ab-spacer"></span>
+    <a class="ab-btn ab-avatar" href="../index.html#about" aria-label="Mohamed Aziz Ben Romdhane" data-tip="about.md">
+      <img src="https://avatars.githubusercontent.com/u/94076528?v=4" alt="" width="28" height="28" />
+    </a>
+  </nav>
+  <aside class="sidebar" id="sidebar" aria-label="Explorer">
+    <div class="sb-title">Explorer</div>
+    <details class="tree-group" open>
+      <summary>minecraft-llm-bot</summary>
+      <ul class="tree" id="navLinks">
+        <li><a href="#overview" class="fi fi-md">README.md</a></li>
+        <li><a href="#architecture" class="fi fi-viz">architecture.viz</a></li>
+        <li><a href="#notes" class="fi fi-md">notes.md</a></li>
+        <li><a href="#stack" class="fi fi-json">stack.json</a></li>
+      </ul>
+    </details>
+    <details class="tree-group" open>
+      <summary>case-studies</summary>
+      <ul class="tree">
+        <li><details class="tree-dir" open><summary class="fi fi-folder">worldsoft</summary><ul>
+          <li><a class="fi fi-py" href="curvatrip.html" data-case="curvatrip" title="CurvaTrip">curvatrip.py</a></li>
+          <li><a class="fi fi-py" href="hotel-contract-saas.html" data-case="hotel-contract-saas" title="Hotel Contract SaaS">hotel-contract-saas.py</a></li>
+          <li><a class="fi fi-py" href="travel-crm.html" data-case="travel-crm" title="Travel CRM &amp; Analytics Platform">travel-crm.py</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">internships</summary><ul>
+          <li><a class="fi fi-cs" href="pharmareport.html" data-case="pharmareport" title="PharmaReport">pharmareport.cs</a></li>
+          <li><a class="fi fi-cs" href="dotnet-core-training.html" data-case="dotnet-core-training" title=".NET Core Training Project">dotnet-core-training.cs</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">esprit</summary><ul>
+          <li><a class="fi fi-py" href="bvmt-analytics.html" data-case="bvmt-analytics" title="BVMT Analytics Platform">bvmt-analytics.py</a></li>
+          <li><a class="fi fi-py" href="anomaly-detection.html" data-case="anomaly-detection" title="Anomaly &amp; Intrusion Detection">anomaly-detection.py</a></li>
+          <li><a class="fi fi-r" href="time-series-fred.html" data-case="time-series-fred" title="Time Series — Federal Reserve (FRED)">time-series-fred.r</a></li>
+          <li><a class="fi fi-py" href="knowledge-graph.html" data-case="knowledge-graph" title="Knowledge Graph for Project Management">knowledge-graph.py</a></li>
+          <li><a class="fi fi-java" href="devops-project.html" data-case="devops-project" title="DevOps Project">devops-project.java</a></li>
+          <li><a class="fi fi-cpp" href="smart-real-estate.html" data-case="smart-real-estate" title="Smart Real Estate Agency">smart-real-estate.cpp</a></li>
+          <li><a class="fi fi-php" href="pidev.html" data-case="pidev" title="PiDev Full-Stack Web App">pidev.php</a></li>
+          <li><a class="fi fi-php" href="eschool.html" data-case="eschool" title="eSchool">eschool.php</a></li>
+          <li><a class="fi fi-java" href="javafx-sustainable.html" data-case="javafx-sustainable" title="Sustainable Development App">javafx-sustainable.java</a></li>
+        </ul></details></li>
+        <li><details class="tree-dir" open><summary class="fi fi-folder">personal</summary><ul>
+          <li><a class="fi fi-py" href="simple-api-logger.html" data-case="simple-api-logger" title="Simple API Logger">simple-api-logger.py</a></li>
+          <li><a class="fi fi-py" href="hotel-nearest-places.html" data-case="hotel-nearest-places" title="Hotel Nearest Places">hotel-nearest-places.py</a></li>
+          <li><a class="fi fi-py" href="flight-rag-chatbot.html" data-case="flight-rag-chatbot" title="Flight Invoice RAG Chatbot">flight-rag-chatbot.py</a></li>
+          <li><a aria-current="page" class="fi fi-py active" href="minecraft-llm-bot.html" data-case="minecraft-llm-bot" title="Minecraft LLM Bot">minecraft-llm-bot.py</a></li>
+        </ul></details></li>
+      </ul>
+    </details>
+    <details class="tree-group" open>
+      <summary>portfolio</summary>
+      <ul class="tree">
+        <li><a class="fi fi-md" href="../index.html#hero">README.md</a></li>
+        <li><a class="fi fi-md" href="../index.html#about">about.md</a></li>
+        <li><a class="fi fi-log" href="../index.html#experience">experience.log</a></li>
+        <li><a class="fi fi-json" href="../index.html#skills">skills.json</a></li>
+        <li><a class="fi fi-dir" href="../index.html#projects">projects/</a></li>
+        <li><a class="fi fi-sh" href="../index.html#contact">contact.sh</a></li>
+      </ul>
+    </details>
+  </aside>
+  <div class="sb-backdrop" id="sbBackdrop" hidden></div>
+  <main class="editor" id="main">
+    <div class="tabs" role="navigation" aria-label="Open files">
+      <div class="tabs-row" id="tabs">
+        <a class="tab fi fi-md is-active" href="#overview">README.md</a>
+        <a class="tab fi fi-viz" href="#architecture">architecture.viz</a>
+        <a class="tab fi fi-md" href="#notes">notes.md</a>
+        <a class="tab fi fi-json" href="#stack">stack.json</a>
+      </div>
+      <div class="crumbs" aria-hidden="true">projects <span>›</span> personal <span>›</span> minecraft-llm-bot <span>›</span> <b id="crumbFile">README.md</b></div>
+    </div>
+    <section class="doc doc-overview" id="overview" data-file="README.md">
+      <p class="term"><span class="t-user">aziz@worldsoft</span><span class="t-dim">:~/projects$</span> <span class="t-cmd">cat personal/minecraft-llm-bot/README.md</span></p>
+      <div class="case-badges">
         <span class="project-badge ">Personal project</span>
         <span class="project-badge wip">Complete</span>
+        <span class="case-period">2025</span>
       </div>
-      <p class="hero-meta">2025</p>
-      <h1><span class="hero-icon">🎮</span>Minecraft LLM Bot</h1>
-      <p class="tagline">Natural-language server operation</p>
-      <div class="hero-links">
-        <a class="btn btn-secondary" href="https://github.com/DefNotScreaMy/minecraft-llm-bot" target="_blank" rel="noopener">GitHub &#8599;</a>
+      <h1 class="case-title"><span class="case-icon" aria-hidden="true">🎮</span>Minecraft LLM Bot</h1>
+      <p class="case-tagline">Natural-language server operation</p>
+      <div class="case-links">
+        <a class="btn btn-run" href="https://github.com/DefNotScreaMy/minecraft-llm-bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg><span>GitHub</span> &#8599;</a>
       </div>
-    </div>
-  </section>
-  <main class="project-body">
-    <div class="container">
-      <section class="project-section">
-        <h2>Overview</h2>
-        <p>An LLM connected to a Minecraft server over RCON. It moderates chat, answers player questions in-game, and turns operator instructions written in plain English into the right server commands.</p>
-        <p>Commands are never executed blind: the model proposes the command, the operator confirms it, and only then does it run. A raw prefix bypasses the model entirely when you already know the exact syntax.</p>
-      </section>
-      <section class="project-section">
-        <h2>What it does</h2>
-        <ul class="highlight-list">
-          <li>Chat moderation: every message is analysed, with escalation from warning to kick to ban</li>
-          <li>Players ask questions with ?bot and get an in-game reply</li>
-          <li>Natural language to server command, with an explicit confirmation step before execution</li>
-          <li>!raw prefix to send a command directly, bypassing the model</li>
-          <li>RCON connection to a standard Minecraft server</li>
-          <li>Provider switchable between OpenRouter and a local Ollama model</li>
-        </ul>
-      </section>
-      <section class="project-section">
-        <h2>Architecture</h2>
-        <div class="diagram"><pre class="mermaid">
-flowchart LR
-  A["Minecraft server"] --&gt;|chat events| B["Bot listener"]
-  B --&gt; C["LLM&lt;br/&gt;OpenRouter / Ollama"]
-  C --&gt; D{"Intent"}
-  D --&gt;|bad language| E["Warn / kick / ban"]
-  D --&gt;|question| F["In-game answer"]
-  G["Operator CLI&lt;br/&gt;plain English"] --&gt; C
-  C --&gt; H["Proposed command&lt;br/&gt;awaiting confirmation"]
-  H --&gt;|confirmed| I["RCON execute"]
-  E --&gt; I
-  F --&gt; I
-        </pre></div>
-        <p class="diagram-note">Diagram drawn from the actual codebase.</p>
-      </section>
-      <section class="project-section">
-        <h2>Tech stack</h2>
-        <div class="stack-groups">
-          <div class="stack-group">
-            <h3>Bot</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">RCON</span>
-              <span class="skill-tag">CLI</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>AI</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">OpenRouter</span>
-              <span class="skill-tag">Gemini 2.5 Flash</span>
-              <span class="skill-tag">Ollama (local option)</span>
-            </div>
-          </div>
-          <div class="stack-group">
-            <h3>Features</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Chat moderation</span>
-              <span class="skill-tag">Event engine</span>
-              <span class="skill-tag">Structure building</span>
-            </div>
-          </div>
+      <div class="case-intro">
+        <div class="case-summary">
+          <h2 class="section-title">Overview</h2>
+          <p>An LLM connected to a Minecraft server over RCON. It moderates chat, answers player questions in-game, and turns operator instructions written in plain English into the right server commands.</p>
+          <p>Commands are never executed blind: the model proposes the command, the operator confirms it, and only then does it run. A raw prefix bypasses the model entirely when you already know the exact syntax.</p>
         </div>
-      </section>
-      <nav class="project-footer-nav">
-        <a class="btn btn-secondary" href="flight-rag-chatbot.html">&#8592; Flight Invoice RAG Chatbot</a>
-      </nav>
-    </div>
-  </main>
-  <footer class="footer">
-    <div class="container">
-      <p>Designed &amp; built by <strong>Mohamed Aziz Ben Romdhane</strong> &middot; <span id="footerYear">2026</span></p>
-      <div class="footer-links">
-        <a href="../index.html">Portfolio</a>
-        <a href="https://github.com/benromdhaneaziz" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:Benromdhane.Aziz@esprit.tn">Email</a>
+        <aside class="case-facts">
+          <div class="fact-card"><h3>My role</h3><p>Personal project (GitHub account DefNotScreaMy). I built all of it: the log watcher, the moderation logic, the LLM prompts, the operator console and the build, event and datapack tooling.</p></div>
+          <div class="fact-card"><h3>The problem</h3><p>A modded Minecraft server (Forge 1.20.1 with 198 mods) generates a constant stream of crafting and mod questions, needs its chat moderated, and expects the admin to remember RCON syntax, including the commands that mods add.</p></div>
+        </aside>
       </div>
+    </section>
+    <section class="doc" id="architecture" data-file="architecture.viz">
+      <header class="doc-head">
+        <h2 class="section-title">Architecture</h2>
+        <p class="section-subtitle">Click any component to see what it does and why — or play a flow to watch a request travel through the system.</p>
+      </header>
+      <div class="arch" data-diagram>
+        <div class="arch-toolbar" role="group" aria-label="Architecture diagram"></div>
+        <div class="arch-main">
+          <div class="arch-canvas"></div>
+          <aside class="arch-inspector" aria-live="polite"></aside>
+        </div>
+        <div class="flow-controls" hidden>
+          <button type="button" data-flow="prev" aria-label="Previous step">&#9664;</button>
+          <span class="flow-count"></span>
+          <button type="button" data-flow="next" aria-label="Next step">&#9654;</button>
+          <button type="button" data-flow="play" aria-pressed="false">▶ Play</button>
+        </div>
+        <ol class="flow-steps" hidden></ol>
+        <div class="arch-fallback">
+          <h3>Components</h3>
+          <dl>
+            <div><dt>Minecraft server &#8212; Forge 1.20.1, latest.log + RCON</dt><dd>The modded Forge 1.20.1 server the bot attaches to. It writes every chat, join and death line to latest.log, and accepts commands over RCON.</dd></div>
+            <div><dt>Operator CLI &#8212; minecraft&gt; prompt, plain English</dt><dd>The interactive terminal where the admin types plain English, !raw commands, !event, !atmo, !build or !agent. Nothing the model proposes runs without a confirmation.</dd></div>
+            <div><dt>LogWatcher &#8212; tails latest.log in a thread</dt><dd>A daemon thread that follows the end of the server log (0.3 s polling) and extracts chat, join/leave and death lines with regular expressions loose enough to survive format variations.</dd></div>
+            <div><dt>ChatModerator &#8212; routes chat, counts strikes</dt><dd>Receives every chat line, handles the ?help, ?search and ?bug shortcuts, sends everything else to the LLM, answers questions in game and keeps a per-player strike counter.</dd></div>
+            <div><dt>Server knowledge &#8212; 198 mods, wikis, recipes, web search</dt><dd>What the prompts are enriched with: the mod list, a hand-edited server_knowledge.txt, per-mod wikis built on demand, a recipe cache extracted from the mod JARs, and DuckDuckGo results for mechanics questions.</dd></div>
+            <div><dt>llm_handler &#8212; OpenRouter, Gemini 2.5 Flash</dt><dd>Every LLM call goes through one OpenAI-compatible client pointed at OpenRouter. It does chat analysis, intent classification, command translation, event and atmosphere planning, books and the agent steps.</dd></div>
+            <div><dt>Action engines &#8212; events, atmosphere, books, builds, agent</dt><dd>The modules behind the operator intents: timed events that run on a background thread, atmosphere presets, written books, datapack functions, schematic and procedural builders, and the 12-step agent loop.</dd></div>
+            <div><dt>RCON client &#8212; mcrcon wrapper</dt><dd>The only way the bot touches the game: a thin wrapper over mcrcon with helpers for private tellraw messages, broadcasts, warnings, kick and ban.</dd></div>
+          </dl>
+          <h3>A player asks a question in chat</h3>
+          <ol>
+            <li><strong>Chat reaches the log</strong> &#8212; A player types ?bot how do I make a beacon? The server appends it to latest.log and the LogWatcher thread matches it with its chat regular expression.</li>
+            <li><strong>Routed by ChatModerator</strong> &#8212; The line is printed in the admin terminal, then ?help, ?search and ?bug are handled by dedicated paths. Anything else goes to the single analysis call.</li>
+            <li><strong>The prompt is enriched</strong> &#8212; Besides the mod list and server notes, matching recipes are pulled from the local cache for crafting questions, the relevant mod wiki is injected, and a web search result is added for mechanics questions.</li>
+            <li><strong>One call, one JSON</strong> &#8212; analyse_message returns is_question, a reply of at most 220 characters, is_violation, severity and a reason, so Q&amp;A and moderation share one round trip.</li>
+            <li><strong>Reply and strike handling</strong> &#8212; The answer is sent to the player with a private tellraw. If the message was a violation, the player's strike count rises and an in-game warning is sent. At the kick and ban levels the admin gets an alert with a ready-to-paste !raw command.</li>
+            <li><strong>Delivered in game</strong> &#8212; The RCON client delivers the coloured [LLM-Bot] message to the player. The bot itself never kicks or bans anyone.</li>
+          </ol>
+          <h3>The operator types plain English</h3>
+          <ol>
+            <li><strong>Intent is classified</strong> &#8212; classify_intent labels the instruction as command, event, atmosphere, book, function, build or agent. Anything unclear falls back to a single command.</li>
+            <li><strong>Translated to one command</strong> &#8212; For a plain command the model is told to answer with exactly one Forge 1.20.1 console command, mod-aware, with no slash and no explanation.</li>
+            <li><strong>The operator confirms</strong> &#8212; The proposed command is printed, for example give Alex minecraft:diamond_pickaxe 1, followed by Run this command? [Y/n]. Nothing is sent before the answer.</li>
+            <li><strong>Executed over RCON</strong> &#8212; On yes the command goes through the RCON client to the server and the server's response is printed. The !raw prefix skips the first three steps entirely.</li>
+          </ol>
+        </div>
+      </div>
+      <script type="application/json" id="diagram-data">{"nodes": [{"id": "mc", "label": "Minecraft server", "sub": "Forge 1.20.1, latest.log + RCON", "kind": "external", "info": "The modded Forge 1.20.1 server the bot attaches to. It writes every chat, join and death line to latest.log, and accepts commands over RCON.", "layer": 0}, {"id": "cli", "label": "Operator CLI", "sub": "minecraft> prompt, plain English", "kind": "client", "info": "The interactive terminal where the admin types plain English, !raw commands, !event, !atmo, !build or !agent. Nothing the model proposes runs without a confirmation.", "layer": 0}, {"id": "watcher", "label": "LogWatcher", "sub": "tails latest.log in a thread", "kind": "service", "info": "A daemon thread that follows the end of the server log (0.3 s polling) and extracts chat, join/leave and death lines with regular expressions loose enough to survive format variations.", "layer": 1}, {"id": "mod", "label": "ChatModerator", "sub": "routes chat, counts strikes", "kind": "service", "info": "Receives every chat line, handles the ?help, ?search and ?bug shortcuts, sends everything else to the LLM, answers questions in game and keeps a per-player strike counter.", "layer": 2}, {"id": "kb", "label": "Server knowledge", "sub": "198 mods, wikis, recipes, web search", "kind": "data", "info": "What the prompts are enriched with: the mod list, a hand-edited server_knowledge.txt, per-mod wikis built on demand, a recipe cache extracted from the mod JARs, and DuckDuckGo results for mechanics questions.", "layer": 2}, {"id": "llm", "label": "llm_handler", "sub": "OpenRouter, Gemini 2.5 Flash", "kind": "agent", "info": "Every LLM call goes through one OpenAI-compatible client pointed at OpenRouter. It does chat analysis, intent classification, command translation, event and atmosphere planning, books and the agent steps.", "layer": 3}, {"id": "engines", "label": "Action engines", "sub": "events, atmosphere, books, builds, agent", "kind": "service", "info": "The modules behind the operator intents: timed events that run on a background thread, atmosphere presets, written books, datapack functions, schematic and procedural builders, and the 12-step agent loop.", "layer": 4}, {"id": "rcon", "label": "RCON client", "sub": "mcrcon wrapper", "kind": "gateway", "info": "The only way the bot touches the game: a thin wrapper over mcrcon with helpers for private tellraw messages, broadcasts, warnings, kick and ban.", "layer": 5}], "edges": [{"from": "mc", "to": "watcher", "label": "latest.log lines"}, {"from": "watcher", "to": "mod", "label": "chat, join, death"}, {"from": "kb", "to": "llm", "label": "context"}, {"from": "mod", "to": "llm", "label": "analyse_message"}, {"from": "cli", "to": "llm", "label": "intent, command"}, {"from": "llm", "to": "engines", "label": "plans"}, {"from": "mod", "to": "rcon", "label": "replies, warnings"}, {"from": "engines", "to": "rcon", "label": "commands"}, {"from": "cli", "to": "rcon", "label": "!raw"}, {"from": "rcon", "to": "mc", "label": "tellraw, commands"}], "flows": [{"title": "A player asks a question in chat", "steps": [{"nodes": ["mc", "watcher"], "edges": [["mc", "watcher"]], "title": "Chat reaches the log", "body": "A player types ?bot how do I make a beacon? The server appends it to latest.log and the LogWatcher thread matches it with its chat regular expression."}, {"nodes": ["watcher", "mod"], "edges": [["watcher", "mod"]], "title": "Routed by ChatModerator", "body": "The line is printed in the admin terminal, then ?help, ?search and ?bug are handled by dedicated paths. Anything else goes to the single analysis call."}, {"nodes": ["kb", "llm"], "edges": [["kb", "llm"]], "title": "The prompt is enriched", "body": "Besides the mod list and server notes, matching recipes are pulled from the local cache for crafting questions, the relevant mod wiki is injected, and a web search result is added for mechanics questions."}, {"nodes": ["mod", "llm"], "edges": [["mod", "llm"]], "title": "One call, one JSON", "body": "analyse_message returns is_question, a reply of at most 220 characters, is_violation, severity and a reason, so Q&A and moderation share one round trip."}, {"nodes": ["mod", "rcon"], "edges": [["mod", "rcon"]], "title": "Reply and strike handling", "body": "The answer is sent to the player with a private tellraw. If the message was a violation, the player's strike count rises and an in-game warning is sent. At the kick and ban levels the admin gets an alert with a ready-to-paste !raw command."}, {"nodes": ["rcon", "mc"], "edges": [["rcon", "mc"]], "title": "Delivered in game", "body": "The RCON client delivers the coloured [LLM-Bot] message to the player. The bot itself never kicks or bans anyone."}]}, {"title": "The operator types plain English", "steps": [{"nodes": ["cli", "llm"], "edges": [["cli", "llm"]], "title": "Intent is classified", "body": "classify_intent labels the instruction as command, event, atmosphere, book, function, build or agent. Anything unclear falls back to a single command."}, {"nodes": ["cli", "llm"], "edges": [["cli", "llm"]], "title": "Translated to one command", "body": "For a plain command the model is told to answer with exactly one Forge 1.20.1 console command, mod-aware, with no slash and no explanation."}, {"nodes": ["cli"], "edges": [], "title": "The operator confirms", "body": "The proposed command is printed, for example give Alex minecraft:diamond_pickaxe 1, followed by Run this command? [Y/n]. Nothing is sent before the answer."}, {"nodes": ["cli", "rcon", "mc"], "edges": [["cli", "rcon"], ["rcon", "mc"]], "title": "Executed over RCON", "body": "On yes the command goes through the RCON client to the server and the server's response is printed. The !raw prefix skips the first three steps entirely."}]}], "ui": {"explore": "Explore", "play": "▶ Play", "pause": "❚❚ Pause", "step": "Step", "of": "of", "receives": "Receives from", "sends": "Sends to", "involved": "Involved", "inspector": "Inspector", "hint": "Click a component in the diagram to see what it does, why it is built that way and what it talks to.", "diagramLabel": "Architecture diagram", "components": "Components", "flows": "Request flows", "kinds": {"client": "Client", "gateway": "Gateway", "service": "Service", "agent": "AI / agent", "data": "Data store", "external": "External service", "infra": "Infrastructure"}}}</script>
+    </section>
+    <section class="doc" id="notes" data-file="notes.md">
+      <header class="doc-head">
+        <h2 class="section-title">Engineering notes</h2>
+        <p class="section-subtitle">How it works, the decisions behind it and what came out of it.</p>
+      </header>
+      <div class="notes">
+        <section class="note-section">
+          <h3>How it works</h3>
+          <ul class="bullet-list"><li>A LogWatcher thread follows the end of the server's latest.log every 0.3 s and parses chat, join/leave and death lines with regular expressions; the bot attaches to the server without any plugin.</li><li>Each chat message costs one LLM call: analyse_message returns JSON (is_question, answer, is_violation, severity, reason). The prompt is enriched with the mod list, per-mod wikis, a recipe cache of about 13,000 lines extracted from the mod JARs and, for mechanics questions, DuckDuckGo results.</li><li>Moderation counts strikes per player and always warns in game. At the kick and ban thresholds (2 and 3 by default) it prints an admin alert with a ready-to-paste !raw command instead of acting by itself.</li><li>The operator console classifies free text into command, event, atmosphere, book, datapack function, build or multi-step agent. Single commands are proposed by the model and run over RCON only after a [Y/n] confirmation; !raw bypasses the model.</li><li>Heavier actions have their own engines: LLM-planned timed events saved as JSON and run on a background thread, atmosphere presets, written books, hot-reloaded .mcfunction files, schematic or procedural builders, and an agent loop capped at 12 steps with a confirmation per step.</li></ul>
+        </section>
+        <section class="note-section">
+          <h3>What it does</h3>
+          <ul class="bullet-list"><li>Chat moderation: every message is analysed, with escalation from warning to kick to ban</li><li>Players ask questions with ?bot and get an in-game reply</li><li>Natural language to server command, with an explicit confirmation step before execution</li><li>!raw prefix to send a command directly, bypassing the model</li><li>RCON connection to a standard Minecraft server</li><li>Provider switchable between OpenRouter and a local Ollama model</li></ul>
+        </section>
+        <section class="note-section">
+          <h3>Key decisions</h3>
+          <div class="card-grid">
+            <article class="note-card"><span class="note-id">D01</span><h4>The human stays in the loop</h4><p>Every command the model proposes is shown and confirmed before it runs, and the agent asks again at each step. Even moderation is advisory: a code comment states the bot must never auto-kick or auto-ban because the admin decides.</p></article>
+            <article class="note-card"><span class="note-id">D02</span><h4>One combined call for chat</h4><p>Moderation and question answering share a single analyse_message call, documented as a way to make sure no message is missed in a single round trip, instead of one call for each concern.</p></article>
+            <article class="note-card"><span class="note-id">D03</span><h4>Retrieve per mod instead of stuffing the prompt</h4><p>mod_lookup avoids injecting the knowledge of all 198 mods into every call. It identifies the mods a message is about (keyword match first, LLM fallback) and injects only their cached wikis, which are generated on first use and stored in mod_wiki/.</p></article>
+          </div>
+        </section>
+        <section class="note-section">
+          <h3>Challenges</h3>
+          <div class="card-grid">
+            <article class="note-card is-challenge"><span class="note-id">C01</span><h4>LLM-improvised building was unreliable</h4><p>structure_builder.py states that it replaces the unreliable LLM agent for building, and the intent classifier is told never to send build requests to the agent. Structures now come from hard-coded blueprints, procedural builders (castle, pagoda, tower, cathedral) or community schematics converted to vanilla NBT and placed through a datapack.</p></article>
+            <article class="note-card is-challenge"><span class="note-id">C02</span><h4>Undoing a build within the fill limit</h4><p>Builds record a bounding box, and !demolish clears it with fill commands sliced along the Y axis so that each one stays under Minecraft's 32,768-block limit.</p></article>
+          </div>
+        </section>
+        <section class="note-section">
+          <h3>Results</h3>
+          <ul class="bullet-list check-list"><li>One terminal covers chat Q&amp;A, moderation, timed events, atmosphere presets, written books, datapack functions and structure placement.</li><li>The knowledge base indexes 198 mods and about 13,000 crafting recipes extracted from their JAR files.</li><li>Event plans are saved as JSON and replayable; two example events (Piglin diamond hunt, cow slaughter challenge) are in the repository.</li></ul>
+        </section>
+      </div>
+    </section>
+    <section class="doc" id="stack" data-file="stack.json">
+      <header class="doc-head">
+        <h2 class="section-title">Tech stack</h2>
+        <p class="section-subtitle">Libraries, services and tools, grouped by layer.</p>
+      </header>
+      <div class="code-window">
+        <div class="code-bar"><span class="fi fi-json">stack.json</span><span class="code-meta">JSON &#183; UTF-8</span></div>
+        <div class="code">
+          <div class="ln"><span class="lc"><span class="tk-p">{</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Bot"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Python"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"RCON"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"CLI"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"AI"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"OpenRouter"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Gemini 2.5 Flash"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Ollama (local option)"</span><span class="tk-p">],</span></span></div>
+          <div class="ln"><span class="lc in"><span class="tk-k">"Features"</span><span class="tk-p">: [</span><span class="tk-s skill-tag">"Chat moderation"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Event engine"</span><span class="tk-p">, </span><span class="tk-s skill-tag">"Structure building"</span><span class="tk-p">]</span></span></div>
+          <div class="ln"><span class="lc"><span class="tk-p">}</span></span></div>
+        </div>
+      </div>
+    </section>
+    <footer class="doc-end">
+      <nav class="case-nav">
+        <a href="flight-rag-chatbot.html"><small>&#8592; previous file &#183; flight-rag-chatbot.py</small><strong>Flight Invoice RAG Chatbot</strong></a>
+      </nav>
+      <p class="eof">-- EOF --</p>
+      <p>Designed &amp; built by <strong>Mohamed Aziz Ben Romdhane</strong> &middot; <span id="footerYear">2026</span></p>
+    </footer>
+  </main>
+  <footer class="statusbar">
+    <div class="sbar-left">
+      <span class="sbar-item sbar-branch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>main</span>
+      <span class="sbar-item">Personal project</span>
+      <span class="sbar-item sbar-hide-sm">Complete</span>
+    </div>
+    <div class="sbar-right">
+      <span class="sbar-item sbar-hide-sm" id="sbarFile">README.md</span>
+      <span class="sbar-item">EN</span>
+      <span class="sbar-item sbar-hide-sm">UTF-8</span>
     </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-  <script src="project.js"></script>
+  <div class="palette" id="palette" hidden>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-input">
+        <span aria-hidden="true">&gt;</span>
+        <input type="text" id="paletteInput" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" />
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+    </div>
+  </div>
+  <script defer src="../ide.js"></script>
+  <script defer src="../projects/diagram.js"></script>
+  <script defer src="../projects/project.js"></script>
 </body>
 </html>
